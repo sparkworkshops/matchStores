@@ -27,20 +27,20 @@ const TX={
  tick2:[' ♡ いちご抹茶 ♡ A love story in every sip ♡ Rolled with love',' ♡ いちご抹茶 ♡ قصة حب في كل رشفة ♡ ملفوف بحب'],
  stampJp:['抹茶','抹茶'],pct:['100%','100%'],real:['real matcha','ماتشا أصلي'],seasonJp:['季節 限定','季節 限定'],
  say:['come have a sip! ♡','تعال ذوق! ♡'],oval:['not too sweet ♡','مو حالي مرّة ♡'],
- lead:['Spin the menu, pump your flavours, and watch your smiley cup come to life.','لفّ المنيو، اضغط نكهاتك، وشوف كوبك المبتسم يصحى قدامك.'],
+ lead:['Pick a drink, *pump your flavours* ♡','اختار مشروبك و*ضيف نكهاتك* ♡'],
  start:['Start my order ♡','ابدأ طلبي ♡'],
  todays:["today's",'اليوم'],peekH:['Menu peek','لمحة من المنيو'],easy:['easy peasy','سهلة مرّة'],howH:['How it works','كيف تطلب'],
- h1b:['Spin the menu','لفّ المنيو'],h1p:['Swipe the cards and tap the drink you love.','اسحب البطاقات واضغط على المشروب اللي تحبه.'],
- h2b:['Pump the machine','اضغط المضخة'],h2p:['Each pump pours a flavour into your cup.','كل ضغطة تصب نكهة في كوبك.'],
- h3b:['Tap to order','اضغط واطلب'],h3p:['Add as many drinks as you like, then send your order and Mochi says thank you.','أضف كم مشروب تبي، أرسل طلبك، وموتشي يقولك شكراً.'],
- note:['Psst… this shop is full of secrets. Tap things. And keep an eye out for Mochi the cat, he loves to repaint things ♡','بسّ… هالمحل مليان أسرار. اضغط على الأشياء. وانتبه لموتشي القطو، يحب يلوّن الأشياء ♡'],
+ h1b:['Spin the menu','لفّ المنيو'],h1p:['*Swipe* and tap','*اسحب* واختار'],
+ h2b:['Pump the machine','اضغط المضخة'],h2p:['One pump = *one flavour*','كل ضغطة = *نكهة*'],
+ h3b:['Tap to order','اضغط واطلب'],h3p:['*One tap* and done','*ضغطة وحدة* وخلاص'],
+ note:['Psst… *tap everything*, and catch Mochi ♡','بسّ… *اضغط على كل شي*، وامسك موتشي ♡'],
  foot:['Made with love · {shop} ♡','مسوّى بحب · {shop} ♡'],
  pick:['Pick','اختر'],make:['Make','حضّر'],cartS:['Cart','السلة'],payS:['Order','اطلب'],
  swipe:['swipe me~','اسحبني~'],pickH:['Pick your drink','اختر مشروبك'],
  newT:['季節限定 new','季節限定 جديد'],fav:['♡ favourite','♡ مفضّل'],
  startsAt:['Starts at','يبدأ من'],thisOne:['This one! ♡','هذا هو! ♡'],yourTotal:['Your total','مجموعك'],cur:['SAR {n}','{n} ر.س'],
  poof:['Poof! Hi, I’m your {drink} ♡','بوف! هلا، أنا {drink} حقّك ♡'],into:['Into the machine ✦','يلا على المكينة ✦'],
- machJp:['抹茶マシン','抹茶マシン'],tip:['Press a pump to pour a flavour ♡ up to {max} each','اضغط المضخة عشان تصب نكهة ♡ لين {max} من كل وحدة'],
+ machJp:['抹茶マシン','抹茶マシン'],tip:['Press *Pump* ♡ up to {max} each','اضغط *ضخ* ♡ لين {max} من كل نكهة'],
  pump:['Pump','ضخ'],noTags:['Press a pump to add a flavour','اضغط مضخة عشان تضيف نكهة'],
  size:['Size','الحجم'],milk:['Milk','الحليب'],free:['free','مجاناً'],
  addToCart:['Add to cart ♡','أضف للسلة ♡'],saveItem:['Update my drink ♡','حدّث مشروبي ♡'],
@@ -52,16 +52,16 @@ const TX={
  etaWill:['⏱ Will take around 30m to be ready','⏱ بياخذ حوالي 30 دقيقة ويجهز'],etaReady:['Ready around {from} to {to}','جاهز تقريباً من {from} إلى {to}'],
  stampCard:['Your stamp card','بطاقة الأختام'],cardFull:['Card full! Your next drink is on Mochi ♡','البطاقة كملت! مشروبك الجاي على حساب موتشي ♡'],
  more:['{count} more stamps for a free drink','باقي {count} أختام وتاخذ مشروب مجاني'],again:['Order another ♡','اطلب مرة ثانية ♡'],
- almost:['Almost yours! Tell me where to send it ♡','قرّب يصير لك! قولي وين أرسله ♡'],
+ almost:['*Almost yours!* ♡','*قرّب يصير لك!* ♡'],
  howWant:['How do you want it?','كيف تبيه؟'],pickup:['Pickup','استلام'],delivery:['Delivery','توصيل'],
  name:['Your name','الاسم'],namePh:['Sara','سارة'],phone:['Phone','الجوال'],phonePh:['05x xxx xxxx','05x xxx xxxx'],
  addr:['Delivery address','عنوان التوصيل'],addrPh:['Street, building, district','الشارع، المبنى، الحي'],
- pickNote:['Pick up at the {shop} counter. We’ll text you when it’s ready ♡','استلم من كاونتر {shop}. بنرسل لك رسالة لما يجهز ♡'],
+ pickNote:['Pick up at the *counter* ♡','استلم من *الكاونتر* ♡'],
  notes:['Notes for us (optional)','ملاحظات لنا (اختياري)'],notesPh:['Less ice, extra hot, a birthday message…','ثلج خفيف، حار زيادة، رسالة عيد ميلاد…'],
  payWith:['How will you pay?','كيف بتدفع؟'],cash:['Cash','كاش'],card:['Card / mada','بطاقة / مدى'],
- payNote:['You pay when you receive your order ♡','تدفع لما تستلم طلبك ♡'],
+ payNote:['You pay *when you receive* ♡','تدفع *لما تستلم* ♡'],
  placeBtn:['Send my order · {total} ♡','أرسل طلبي · {total} ♡'],placing:['Sending… ♡','جاري الإرسال… ♡'],
- holdNote:['Tap or hold the button to send your order.','اضغط الزر أو اضغط عليه مطوّل عشان ترسل طلبك.'],
+ holdNote:['*One tap* sends it','*ضغطة وحدة* وينرسل'],
  eName:['Please add your name ♡','اكتب اسمك لو سمحت ♡'],ePhone:['Please add a phone number so we can text you','اكتب رقم جوالك عشان نرسل لك'],eAddr:['Where should we deliver it?','وين نوصّله؟'],
  eMenu:['The menu just changed, please check your cart again ♡','المنيو تغيّر الحين، راجع سلتك مرة ثانية ♡'],eServer:['We couldn’t send your order. Check your internet and try again.','ما قدرنا نرسل طلبك. تأكد من الإنترنت وجرّب مرة ثانية.'],
  missing:['Hmm, one tiny thing is missing~','امم، ناقص شي صغير~'],nearly:['Ooh, almost there!! ♡','أوه، قرّبنا!! ♡'],
@@ -79,7 +79,7 @@ const TX={
  subtotal:['Drinks','المشروبات'],feeL:['Delivery fee','رسوم التوصيل'],feeNote:['Delivery fee: {fee}, added to your total','رسوم التوصيل: {fee}، تنضاف على مجموعك'],
  transfer:['Bank transfer','تحويل بنكي'],applepay:['Apple Pay','Apple Pay'],transferNote:['Please transfer the total to:','حوّل المبلغ على:'],
  whereH:['Pick up from here ♡','استلم طلبك من هنا ♡'],openG:['Google Maps','قوقل ماب'],openA:['Apple Maps','خرائط أبل'],
- outside:['I’m outside 🚗','أنا برا المحل 🚗'],outsideHint:['When you arrive, tap the button and we’ll bring your order out to you ♡','لما توصل اضغط الزر ونطلع لك طلبك ♡'],
+ outside:['I’m outside 🚗','أنا برا المحل 🚗'],outsideHint:['Arrived? *Tap* and we bring it out ♡','وصلت؟ *اضغط* ونطلعه لك ♡'],
  notified:['Store notified ✓','وصل الخبر للمحل ✓'],outsideErr:['We couldn’t reach the store. Try again.','ما قدرنا نوصل للمحل. جرّب مرة ثانية.'],
  myOrder:['Your order {order}','طلبك {order}'],seeOrder:['See my order','شوف طلبي'],
  eSettings:['The shop just updated its options, please check your order again ♡','المحل غيّر الخيارات الحين، راجع طلبك مرة ثانية ♡'],
@@ -89,6 +89,11 @@ const TX={
  cpNone:['We couldn’t find this code. Check how it’s written ♡','ما لقينا هذا الكود. تأكد من كتابته ♡'],cpEnded:['Sorry, this code has ended','للأسف هذا الكود انتهى'],
  cpUsed:['Sorry, this code has been used up','للأسف هذا الكود خلص'],cpOnce:['You already used this code before','استخدمت هذا الكود من قبل'],
  cpMin:['This code works when your drinks add up to {n} or more','هذا الكود يشتغل لما تكون مشروباتك بـ {n} أو أكثر'],
+ xScript:['something sweet?','شي حلو؟'],xH:['Add a little extra','ضيف لمسة حلوة'],xSub:['A card, cookies, a candle… *optional* ♡','بطاقة، كوكيز، شمعة… *اختياري* ♡'],xSkip:['No thanks, checkout','لا شكراً، كمّل'],xTotal:['Extras','الإضافات الخاصة'],
+ stampHint:['Your stamps are saved to *this number* ♡','أختامك تنحفظ على *هذا الرقم* ♡'],
+ waStore:['Message the store on WhatsApp','كلّم المحل واتساب'],waMsg:['Hi! About my order {order}','هلا! بخصوص طلبي {order}'],
+ promo:['Want a store like this? Contact us','تبين متجر زي كذا؟ تواصلي معنا'],
+ mapNote:['Move the map so the pin sits on your door ♡','حرّك الخريطة لين الدبوس يصير على بابك ♡'],mapLoading:['Finding the address…','نجيب العنوان…'],mapOff:['The map didn’t load. Type your address ♡','الخريطة ما فتحت. اكتب عنوانك ♡'],mapMe:['My location','موقعي'],
  cpGone:['Your discount code was removed and your total changed. Please check it and send again.','انشال كود الخصم وتغيّر المجموع. راجعه وأرسل مرة ثانية.']};
 
 /* what each {word} means, for the admin text editor */
@@ -110,8 +115,9 @@ const orderNo=no=>'#'+(code()?code()+'-':'')+no;
 const rawL=(k,i)=>{const o=OV[k];if(o&&typeof o[i]==='string')return brandFill(o[i],i);const v=TX[k];return v?brandFill(v[i],i):k};
 const fill=(s,vars,wrap)=>s.replace(/\{(\w+)\}/g,(m,n)=>vars&&n in vars?wrap(vars[n]):m);
 /* t: safe HTML; tp: plain text */
-const t=(k,vars,bold)=>fill(esc(rawL(k,ix())),vars,v=>bold?`<b>${esc(v)}</b>`:String(v));
-const tp=(k,vars)=>fill(rawL(k,ix()),vars,v=>String(v));
+const HL=s=>s.replace(/\*([^*\n]+)\*/g,'<mark class="hl">$1</mark>');
+const t=(k,vars,bold)=>fill(HL(esc(rawL(k,ix()))),vars,v=>bold?`<b>${esc(v)}</b>`:String(v));
+const tp=(k,vars)=>fill(rawL(k,ix()).replace(/\*([^*\n]+)\*/g,'$1'),vars,v=>String(v));
 /* in the editor preview every text says which one it is, so arrows can point at it */
 const X=k=>EDIT?` data-tx="${k}"`:'';
 const XP=k=>EDIT?` data-txph="${k}"`:'';
@@ -124,12 +130,38 @@ if(!LIB)applyLang();
 
 /* ================= how the store takes orders (set by the owner in the admin) ================= */
 const PAYS=['cash','card','transfer','applepay'];
-let SET={pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1};
+let SET={pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
 const modesOn=()=>{const m=['pickup','delivery'].filter(k=>SET[k]);return m.length?m:['pickup']};
 const paysOn=()=>{const p=PAYS.filter(k=>(SET.pay||[]).includes(k));return p.length?p:['cash']};
 /* the logo is drawn at the size the owner picked, everywhere it shows */
 const setLogoSize=n=>{n=Math.min(1.6,Math.max(.7,+n||1));document.documentElement.style.setProperty('--lgs',String(n))};
-function setSettings(s){SET=Object.assign({pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1},s||{});setLogoSize(SET.logoSize)}
+function setSettings(s){SET=Object.assign({pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null},s||{});setLogoSize(SET.logoSize);setTheme(SET.theme)}
+/* ================= store colours: the template's pinks and greens are re-tinted from the owner's two colours =================
+   Only lowercase #hex colours are re-tinted. Colours the owner picked for drinks, milks and add-ons are kept in CAPITALS so they stay as picked. */
+const hx2hsl=h=>{h=String(h).replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S2=0;if(mx!==mn){const d=mx-mn;S2=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return [H,S2*100,l*100]};
+const hsl2hx=(h,s,l)=>{h=((h%360)+360)%360;s=Math.max(0,Math.min(100,s))/100;l=Math.max(0,Math.min(100,l))/100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,9-k(n),1));return '#'+[f(0),f(8),f(4)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')};
+const REFC={p:hx2hsl('#ff8fb1'),g:hx2hsl('#8cc152')};
+const PALS=[['#FF8FB1','#8CC152'],['#B9A3F5','#7FD1C3'],['#7FB7F0','#F5C46B'],['#A9744F','#E2C9A6'],['#E4573D','#2F4B7C'],['#FFA48C','#9DBF8A']];
+const HEXC=/^#[0-9a-f]{6}$/i;
+function mkTheme(T){if(!T||!HEXC.test(T.c1||''))return null;const c2=HEXC.test(T.c2||'')?T.c2:T.c1,bg=HEXC.test(T.bg||'')?T.bg.toLowerCase():'';
+ if(T.c1.toUpperCase()==='#FF8FB1'&&c2.toUpperCase()==='#8CC152'&&!bg)return null;return {p:hx2hsl(T.c1),g:hx2hsl(c2),bg,k:[T.c1,c2,bg].join().toUpperCase(),c:{}}}
+function rc1(th,hex){if(th.c[hex])return th.c[hex];const [h,s,l]=hx2hsl(hex);let f=null,out=hex;if(s>=25&&(h>=290||h<=20))f='p';else if(s>=25&&h>=60&&h<=140)f='g';
+ if(f){const R0=REFC[f],N=th[f];const dh=((h-R0[0]+540)%360)-180;const L2=l>=R0[2]?N[2]+(l-R0[2])*(100-N[2])/(100-R0[2]):l*N[2]/R0[2];out=hsl2hx(N[0]+dh*.5,s*N[1]/R0[1],L2).slice(1)}
+ return th.c[hex]=out}
+const recolor=(th,s)=>th?String(s).replace(/#([0-9a-f]{6})([0-9a-f]{2})?(?![0-9a-zA-Z])/g,(m,h,a)=>'#'+(th.bg&&h==='fff6f9'?th.bg.slice(1):rc1(th,h))+(a||'')):s;
+let TH=null;
+const RC=s=>recolor(TH,s);
+/* any theme, for the admin's previews */
+const RCT=(T,s)=>recolor(mkTheme(T),s);
+let CSS0=null,cssN=0;
+function setTheme(T){const th=mkTheme(T);if((th&&th.k)===(TH&&TH.k))return;TH=th;for(const k in artCache)delete artCache[k];if(!LIB)themeCSS()}
+/* the shop's stylesheet is read once and re-tinted in place */
+async function themeCSS(){const n=++cssN,link=document.querySelector('link[href="/shop.css"]');let st=document.getElementById('thcss');
+ if(!TH){if(st)st.remove();if(link)link.disabled=false;wallDraw();return}
+ try{if(CSS0===null)CSS0=await (await fetch('/shop.css')).text()}catch(e){return}if(n!==cssN||!TH)return;
+ if(!st){st=document.createElement('style');st.id='thcss';document.head.appendChild(st)}st.textContent=RC(CSS0);if(link)link.disabled=true;
+ const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=TH.bg||RC('#fff6f9');wallDraw()}
+let wallDraw=()=>{};
 /* the store's pin: a little map and buttons that open the phone's maps app */
 const mapLinks=l=>({g:`https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`,a:`https://maps.apple.com/?ll=${l.lat},${l.lng}&q=${encodeURIComponent(bName(LANG==='ar'?1:0))}`});
 /* a still map: the few map squares around the pin, drawn right on the page */
@@ -155,15 +187,21 @@ const readyWin=()=>{const a=new Date(Date.now()+30*60000);a.setSeconds(0,0);a.se
 function newOrder(drink){const d=D(drink),ss=dSizes(d);return {drink:drink||null,size:(ss.find(s=>s.id==='m')||ss[0]||{}).id,milk:STORE.milks[0]?.id||null,ad:{},qty:1}}
 const savedPay=lsGet('mm-pay',{});
 const S={step:'land',o:newOrder(null),cf:0,cart:EDIT?[]:lsGet('mm-cart',[]),edit:null,
- pay:{mode:savedPay.mode==='delivery'?'delivery':'pickup',method:PAYS.includes(savedPay.method)?savedPay.method:'cash',name:savedPay.name||'',phone:savedPay.phone||'',addr:savedPay.addr||'',notes:''},
+ pay:{mode:savedPay.mode==='delivery'?'delivery':'pickup',method:PAYS.includes(savedPay.method)?savedPay.method:'cash',name:savedPay.name||'',phone:savedPay.phone||'',addr:savedPay.addr||'',notes:'',lat:+savedPay.lat||0,lng:+savedPay.lng||0},
  paid:false,last:null,sending:false,caught:lsGet('mm-caught',0),paw:lsGet('mm-paw',false),stamps:lsGet('mm-stamps',0),
  /* the discount code the customer applied (kept with the cart), whether the code box is open, and the store has any codes at all */
- coupon:EDIT?null:lsGet('mm-coupon',null),cpOpen:false,cpBusy:false,hasCp:false};
+ coupon:EDIT?null:lsGet('mm-coupon',null),cpOpen:false,cpBusy:false,hasCp:false,ex:EDIT?{}:lsGet('mm-ex',{})||{}};
 const qty=id=>S.o.ad[id]||0;
 const chosen=(o=S.o)=>Object.entries(o.ad||{}).map(([k,q])=>[A(k),q]).filter(([a,q])=>a&&q>0);
 function total(o=S.o){const d=D(o.drink);if(!d)return 0;let t=+d.price+ +(SZ(o.size)?.add||0)+ +(MK(o.milk)?.add||0);for(const[a,q]of chosen(o))t+=a.price*q;return t}
 const cartCount=()=>S.cart.reduce((s,c)=>s+c.qty,0);
 const cartTotal=(c=S.cart)=>c.reduce((s,i)=>s+total(i)*i.qty,0);
+/* extras (birthday card, cookies…) chosen on their own page before checkout: {id:qty} */
+const XS=()=>STORE.extras||[];
+const XD=id=>XS().find(x=>x.id===id);
+const exLines=(ex=S.ex)=>Object.entries(ex||{}).map(([k,q])=>[XD(k),q]).filter(([x,q])=>x&&q>0).map(([x,q])=>({id:x.id,name:x.name,ar:x.ar,q,price:+x.price,line:+x.price*q}));
+const exTotal=(ex=S.ex)=>exLines(ex).reduce((s,x)=>s+x.line,0);
+const saveEx=()=>{if(!EDIT)lsSet('mm-ex',S.ex)};
 const saveCart=()=>{if(!EDIT)lsSet('mm-cart',S.cart)};
 /* keep the cart honest when the admin changes the menu */
 function fixCart(){S.cart=(Array.isArray(S.cart)?S.cart:[]).filter(c=>c&&D(c.drink)).map(c=>{const d=D(c.drink),ss=dSizes(d).map(s=>s.id),al=dAddons(d).map(a=>a.id),ad={};
@@ -174,6 +212,7 @@ const snap=cart=>cart.map(c=>{const d=D(c.drink),s=SZ(c.size),m=MK(c.milk);retur
 /* delivery orders get their fee as its own line under the drinks */
 function waItems(o,i){const n=x=>(i&&x.ar)?x.ar:x.name;const l=o.items.map(it=>{const p=[n(it.size)];if(it.milk)p.push(n(it.milk));(it.addons||[]).forEach(a=>p.push(n(a)+(a.q>1?' ×'+a.q:'')));return `• ${it.qty}× ${n(it)} (${p.join(i?'، ':', ')})`});
  if(+o.discount>0)l.push('• '+fill(rawL('waDisc',i),{code:cpCode(o),amount:moneyL(o.discount,i)},String));
+ (o.extras||[]).forEach(x=>l.push(`• ${x.q}× ${n(x)}`));
  if(+o.fee>0)l.push('• '+fill(rawL('waFee',i),{fee:moneyL(o.fee,i)},String));return l.join('\n')}
 /* an order's discount code: the server keeps {code,…}, the shop keeps just the code */
 const cpCode=o=>typeof o.coupon==='string'?o.coupon:(o.coupon&&o.coupon.code)||'';
@@ -232,17 +271,48 @@ const rollSVG=()=>`<svg viewBox="0 0 70 70" aria-hidden="true"><circle cx="35" c
 const daifukuSVG=()=>`<svg viewBox="0 0 70 60" aria-hidden="true"><path d="M8 48C4 30 18 12 35 12C52 12 66 30 62 48C60 54 10 54 8 48Z" fill="#dff1c8" stroke="${L}" stroke-width="3"/><path d="M26 16C26 8 44 8 44 16" fill="#ff6b8f" stroke="${L}" stroke-width="3"/><circle cx="27" cy="34" r="2.5" fill="${L}"/><circle cx="43" cy="34" r="2.5" fill="${L}"/><ellipse cx="20" cy="40" rx="5" ry="3" fill="#ff8fab"/><ellipse cx="50" cy="40" rx="5" ry="3" fill="#ff8fab"/><path d="M32 38q3 3 6 0" stroke="${L}" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`;
 const sparkSVG=(c='#fff')=>`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2Q22 18 38 20Q22 22 20 38Q18 22 2 20Q18 18 20 2Z" fill="${c}" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
 const pawSVG=(c='#ff8fb1')=>`<svg viewBox="-16 -18 32 32" aria-hidden="true">${pawPath(0,0,1,c)}</svg>`;
-function catSVG(m='hi'){
- const eyes=m==='happy'?`<path d="M62 98q9-12 18 0M120 98q9-12 18 0" fill="none" stroke="${L}" stroke-width="5.5" stroke-linecap="round"/>`
- :m==='wink'?`<circle cx="71" cy="95" r="8" fill="${L}"/><circle cx="73.5" cy="92" r="2.6" fill="#fff"/><path d="M120 98q9-12 18 0" fill="none" stroke="${L}" stroke-width="5.5" stroke-linecap="round"/>`
- :`<circle cx="71" cy="95" r="8" fill="${L}"/><circle cx="129" cy="95" r="8" fill="${L}"/><circle cx="73.5" cy="92" r="2.6" fill="#fff"/><circle cx="131.5" cy="92" r="2.6" fill="#fff"/>`;
- return `<svg viewBox="0 0 200 182" class="cat" role="img" aria-label="Mochi"><path d="M42 80L50 18L92 48ZM158 80L150 18L108 48Z" fill="#fffaf5" stroke="${L}" stroke-width="5" stroke-linejoin="round"/><path d="M53 58L56 33L74 46ZM147 58L144 33L126 46Z" fill="#ffb3c4"/><ellipse cx="100" cy="104" rx="78" ry="60" fill="#fffaf5" stroke="${L}" stroke-width="5"/><path d="M88 49q12-24 32-11q-13 15-32 11z" fill="#8cc152" stroke="${L}" stroke-width="3.5" stroke-linejoin="round"/><path d="M124 46l10-8l4 12z" fill="#ff8fb1" stroke="${L}" stroke-width="3" stroke-linejoin="round"/><path d="M144 54l10-12l-4 14z" fill="#ff8fb1" stroke="${L}" stroke-width="3" stroke-linejoin="round"/>${eyes}<ellipse cx="52" cy="118" rx="13" ry="8" fill="#ff9fb4" opacity=".8"/><ellipse cx="148" cy="118" rx="13" ry="8" fill="#ff9fb4" opacity=".8"/><path d="M90 114q5 7 10 0q5 7 10 0" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"/><path d="M28 106H6M28 117H8M172 106H194M172 117H192" stroke="${L}" stroke-width="3" stroke-linecap="round"/><ellipse cx="66" cy="166" rx="20" ry="13" fill="#fffaf5" stroke="${L}" stroke-width="5"/><ellipse cx="134" cy="166" rx="20" ry="13" fill="#fffaf5" stroke="${L}" stroke-width="5"/>${pawPath(66,166,.45,'#ffb3c4')}${pawPath(134,166,.45,'#ffb3c4')}</svg>`}
+/* Mochi: every part is drawn from numbers the owner moves with sliders in the admin */
+const CAT0={fur:'#fffaf5',ear:'#ffb3c4',blush:'#ff9fb4',acc:'leaf',accX:104,accY:42,accRot:0,accSize:1,accColor:'',eyeSize:8,eyeGap:29,eyeY:95,eyeH:1,eyeTilt:0,mouthW:10,mouthCurve:7,mouthY:114,mouthRot:0,whLen:22,whAng:0,whY:106,whGap:11,whN:2,whCurve:0,earSize:1,earRot:0,blushSize:13,blushOp:.8};
+const ACCS=['none','leaf','bow','flower','crown','hat','star'];
+const catOf=c=>Object.assign({},CAT0,SET.cat||{},c||{});
+function accSVG(k,c){const s=`stroke="${L}" stroke-width="3" stroke-linejoin="round"`;
+ if(k==='leaf')return `<path d="M-16 7q12-24 32-11q-13 15-32 11z" fill="${c||'#8cc152'}" ${s}/><path d="M20 4l10-8l4 12z" fill="#ff8fb1" ${s}/><path d="M40 12l10-12l-4 14z" fill="#ff8fb1" ${s}/>`;
+ if(k==='bow')return `<path d="M0 0L-26-14Q-32 0-26 14Z" fill="${c||'#ff8fb1'}" ${s}/><path d="M0 0L26-14Q32 0 26 14Z" fill="${c||'#ff8fb1'}" ${s}/><circle r="7" fill="${c||'#ff8fb1'}" ${s}/><circle cx="-2" cy="-2" r="2" fill="#fff" opacity=".7"/>`;
+ if(k==='flower')return [0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a*Math.PI/180)*12).toFixed(1)}" cy="${(Math.sin(a*Math.PI/180)*12).toFixed(1)}" r="9" fill="${c||'#ffc4d6'}" ${s}/>`).join('')+`<circle r="7" fill="#fff6b0" ${s}/>`;
+ if(k==='crown')return `<path d="M-24 12L-26-12L-12 0L0-16L12 0L26-12L24 12Z" fill="${c||'#ffd75e'}" ${s}/><circle cx="0" cy="4" r="3.5" fill="#ff4f86"/>`;
+ if(k==='hat')return `<path d="M-20 14L0-30L20 14Z" fill="${c||'#8cc152'}" ${s}/><path d="M-12-4L12 4M-16 6L16 12" stroke="#fff" stroke-width="4" opacity=".7"/><circle cx="0" cy="-32" r="6" fill="#ff8fb1" ${s}/>`;
+ if(k==='star')return `<path d="M0-20L6-6L21-6L9 3L13 18L0 9L-13 18L-9 3L-21-6L-6-6Z" fill="${c||'#fff6b0'}" ${s}/>`;
+ return ''}
+function catSVG(m='hi',over){const C=catOf(over);
+ const g=+C.eyeGap,ey=+C.eyeY,er=+C.eyeSize,eh=+C.eyeH,tl=+C.eyeTilt;
+ const eye=(x,side,arc)=>`<g transform="rotate(${tl*side} ${x} ${ey})">${arc?`<path d="M${x-er*1.1} ${ey+3}q${er*1.1} ${-er*1.5} ${er*2.2} 0" fill="none" stroke="${L}" stroke-width="5.5" stroke-linecap="round"/>`:`<ellipse cx="${x}" cy="${ey}" rx="${er}" ry="${er*eh}" fill="${L}"/><circle cx="${x+er*.32}" cy="${ey-er*eh*.38}" r="${er*.33}" fill="#fff"/>`}</g>`;
+ const eyes=eye(100-g,-1,m==='happy')+eye(100+g,1,m==='happy'||m==='wink');
+ const mw=+C.mouthW,mc=+C.mouthCurve,my=+C.mouthY;
+ const mouth=`<path transform="rotate(${+C.mouthRot} 100 ${my})" d="M${100-mw} ${my}q${mw/2} ${mc} ${mw} 0q${mw/2} ${mc} ${mw} 0" fill="none" stroke="${L}" stroke-width="4" stroke-linecap="round"/>`;
+ let wh='';const n=Math.round(+C.whN),len=+C.whLen,ang=+C.whAng*Math.PI/180,wc=+C.whCurve;
+ for(let i=0;i<n;i++){const y=+C.whY+i*+C.whGap,dy=(i-(n-1)/2)*len*Math.tan(ang)*2;wh+=`<path d="M28 ${y}q${-len/2} ${wc} ${-len} ${dy}M172 ${y}q${len/2} ${wc} ${len} ${dy}" fill="none" stroke="${L}" stroke-width="3" stroke-linecap="round"/>`}
+ const es=+C.earSize,eR=+C.earRot,bs=+C.blushSize;
+ const ear=(cx,dir,o,inn)=>`<g transform="translate(${cx} 62) rotate(${eR*dir}) scale(${es}) translate(${-cx} -62)"><path d="${o}" fill="${C.fur}" stroke="${L}" stroke-width="5" stroke-linejoin="round"/><path d="${inn}" fill="${C.ear}"/></g>`;
+ return `<svg viewBox="0 0 200 182" class="cat" role="img" aria-label="Mochi" style="overflow:visible">${ear(67,-1,'M42 80L50 18L92 48Z','M53 58L56 33L74 46Z')}${ear(133,1,'M158 80L150 18L108 48Z','M147 58L144 33L126 46Z')}<ellipse cx="100" cy="104" rx="78" ry="60" fill="${C.fur}" stroke="${L}" stroke-width="5"/>${C.acc&&C.acc!=='none'?`<g transform="translate(${+C.accX} ${+C.accY}) rotate(${+C.accRot}) scale(${+C.accSize})">${accSVG(C.acc,C.accColor)}</g>`:''}${eyes}<ellipse cx="52" cy="118" rx="${bs}" ry="${bs*.62}" fill="${C.blush}" opacity="${+C.blushOp}"/><ellipse cx="148" cy="118" rx="${bs}" ry="${bs*.62}" fill="${C.blush}" opacity="${+C.blushOp}"/>${mouth}${wh}<ellipse cx="66" cy="166" rx="20" ry="13" fill="${C.fur}" stroke="${L}" stroke-width="5"/><ellipse cx="134" cy="166" rx="20" ry="13" fill="${C.fur}" stroke="${L}" stroke-width="5"/>${pawPath(66,166,.45,C.ear)}${pawPath(134,166,.45,C.ear)}</svg>`}
+/* drawn pictures for the extras page (birthday card, cookies…) when the owner has no photo */
+const ICOS=['card','cookie','candle','gift','flower','balloon'];
+function xIcon(k){const s=`stroke="${L}" stroke-width="3" stroke-linejoin="round"`;let g;
+ if(k==='cookie')g=`<circle cx="30" cy="31" r="22" fill="#e8b878" ${s}/>${[[22,24],[36,22],[40,36],[26,38],[31,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.4" fill="#6b4226"/>`).join('')}`;
+ else if(k==='candle')g=`<path d="M30 6c6 7 6 12 0 14c-6-2-6-7 0-14z" fill="#ffc04d" ${s}/><path d="M30 20v4" stroke="${L}" stroke-width="3"/><rect x="21" y="24" width="18" height="30" rx="4" fill="#ffd3e0" ${s}/><path d="M21 32l18-5M21 41l18-5M21 50l18-5" stroke="#ff8fb1" stroke-width="3"/>`;
+ else if(k==='gift')g=`<rect x="10" y="24" width="40" height="30" rx="4" fill="#8cc152" ${s}/><rect x="7" y="17" width="46" height="10" rx="3" fill="#9ccf5e" ${s}/><path d="M30 17v37" stroke="#ff8fb1" stroke-width="6"/><path d="M30 17c-8-12-18-4-10 0zM30 17c8-12 18-4 10 0z" fill="#ff8fb1" ${s}/>`;
+ else if(k==='flower')g=`<path d="M30 30v24" stroke="#4a8420" stroke-width="4"/><path d="M30 46q-10-6-14 0q8 6 14 0z" fill="#8cc152" ${s}/>${[0,72,144,216,288].map(a=>`<circle cx="${(30+Math.cos(a*Math.PI/180)*9).toFixed(1)}" cy="${(22+Math.sin(a*Math.PI/180)*9).toFixed(1)}" r="8" fill="#ffc4d6" ${s}/>`).join('')}<circle cx="30" cy="22" r="6" fill="#fff6b0" ${s}/>`;
+ else if(k==='balloon')g=`<path d="M30 42q-3 8 2 16" fill="none" stroke="${L}" stroke-width="2.5"/><ellipse cx="30" cy="24" rx="15" ry="18" fill="#ff8fb1" ${s}/><path d="M27 42h6l-3-4z" fill="#ff8fb1" ${s}/><ellipse cx="24" cy="17" rx="3" ry="5" fill="#fff" opacity=".6"/>`;
+ else g=`<rect x="10" y="9" width="40" height="44" rx="6" fill="#ffd3e0" ${s}/><path d="M18 18h24" stroke="${L}" stroke-width="3" stroke-linecap="round"/><path d="M30 44C20 37 18 32 19 29C20 25 26 24 30 29C34 24 40 25 41 29C42 32 40 37 30 44Z" fill="#ff4f86" ${s}/>`;
+ return `<svg viewBox="0 0 60 60" aria-hidden="true">${g}</svg>`}
+/* a phone number as WhatsApp wants it: 05x / 5x / 9665x all become 9665x */
+const waIntl=p=>{let d=String(p||'').replace(/\D/g,'').replace(/^00/,'');if(d.startsWith('966'))d=d.slice(3);d=d.replace(/^0+/,'');return /^5\d{8}$/.test(d)?'966'+d:String(p||'').replace(/\D/g,'').replace(/^00/,'')};
+const WA_SVG=`<svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#FFFFFF" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8a3.3 3.3 0 0 0 2.1-1.5 2.7 2.7 0 0 0 .2-1.5c-.1-.2-.3-.3-.6-.5z"/></svg>`;
 const LOGO=`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M18 6q7-5 10 2q-7 3-10-2z" fill="#4a8420"/><circle cx="20" cy="22" r="16" fill="#8cc152" stroke="${L}" stroke-width="3"/><g class="ey"><circle cx="14" cy="22" r="2.4" fill="${L}"/><circle cx="26" cy="22" r="2.4" fill="${L}"/></g><path d="M17 27q3 3 6 0" stroke="${L}" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="10" cy="27" rx="3" ry="2" fill="#ff9fb4"/><ellipse cx="30" cy="27" rx="3" ry="2" fill="#ff9fb4"/></svg>`;
 const logoHTML=(src=BRAND.logo)=>src?`<img class="blogo" src="${esc(src)}" alt="">`:LOGO;
 
 /* default menu card art, used until the owner uploads a photo */
 const artCache={};
-function drinkArt(d,i){const key=[d.id,d.color,d.under,i%2].join();if(artCache[key])return artCache[key];
+function drinkArt(d,i){const key=[d.id,d.color,d.under,i%2,TH&&TH.k].join();if(artCache[key])return artCache[key];
  const bg=i%2?['#e9f6d9','#cfe9b0']:['#ffe6ee','#ffc9da'],u=d.under;
  const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 360"><defs><pattern id="p" width="26" height="26" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3.4" fill="${bg[1]}"/><circle cx="19" cy="19" r="3.4" fill="${bg[1]}"/></pattern><clipPath id="g"><path d="M86 96H214L200 318Q198 332 184 332H116Q102 332 100 318Z"/></clipPath></defs>
 <rect width="300" height="360" fill="${bg[0]}"/><rect width="300" height="360" fill="url(#p)"/>
@@ -261,13 +331,13 @@ function drinkArt(d,i){const key=[d.id,d.color,d.under,i%2].join();if(artCache[k
 ${u?`<g transform="translate(196 72) rotate(18)"><path d="M0 40A40 40 0 0 1 80 40Z" fill="${u}" stroke="${L}" stroke-width="4"/><path d="M8 40A32 32 0 0 1 72 40Z" fill="#fff" opacity=".5"/>${[16,30,44,58].map(x=>`<ellipse cx="${x+4}" cy="28" rx="2" ry="3" fill="#fff6c8"/>`).join('')}</g>`:`<path d="M196 86q24-40 60-20q-22 34-60 20z" fill="#7cc04b" stroke="${L}" stroke-width="4"/>`}
 ${[[40,70,1],[262,170,.8],[44,250,.7],[250,300,1]].map(([x,y,s])=>`<path transform="translate(${x} ${y}) scale(${s})" d="M0-18Q2-2 18 0Q2 2 0 18Q-2 2-18 0Q-2-2 0-18Z" fill="#fff" stroke="${L}" stroke-width="3"/>`).join('')}
 <path transform="translate(54 150)" d="M0 14C-10 6-12 0-10-5C-8-10-2-11 0-5C2-11 8-10 10-5C12 0 10 6 0 14Z" fill="#ff8fab" stroke="${L}" stroke-width="2.5"/></svg>`;
- return artCache[key]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)}
+ return artCache[key]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(RC(svg))}
 const imgOf=(d,i=STORE.drinks.indexOf(d))=>d.img||drinkArt(d,i);
 
 const BAG=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-2 16H9z" fill="#ffd3e0" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 11V9a4 4 0 0 1 8 0v2" fill="none" stroke="${L}" stroke-width="2.5" stroke-linecap="round"/><path d="M13 19q3 3 6 0" fill="none" stroke="${L}" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
 /* the admin page borrows these */
-window.MM={TX,TOKENS,esc,drinkArt,icon,cupSVG,catSVG,LOGO,logoHTML,pawSVG,waText,moneyL,numStr,orderNo,bName,halves,DEF_NAME,cpCode,
+window.MM={TX,TOKENS,esc,drinkArt,icon,cupSVG,catSVG,CAT0,ACCS,ICOS,xIcon,PALS,RCT,waIntl,WA_SVG,LOGO,logoHTML,pawSVG,waText,moneyL,numStr,orderNo,bName,halves,DEF_NAME,cpCode,
  SLUG,API,lsGet,lsSet,setTexts:o=>{OV=o||{}},setMenu:m=>{STORE=m},setBrand,getBrand:()=>BRAND,rawL,lum,onC,setSettings,setLogoSize,mapLinks,mapEmbed,PAYS};
 if(LIB){/* library only */}else{
 
@@ -280,7 +350,7 @@ const tagsHTML=()=>chosen().map(([a,q])=>`<span class="tg"><i class="sw" style="
 const milkChips=()=>STORE.milks.map(m=>`<button class="chip ${S.o.milk===m.id?'on':''}" aria-pressed="${S.o.milk===m.id}" data-act="milk" data-a="${m.id}"><span class="sw" style="background:${m.color||'transparent'}"></span>${esc(nm(m))}${m.add?` <small>+${money(m.add)}</small>`:''}</button>`).join('');
 const sizeSeg=()=>{const ss=dSizes(D(S.o.drink)),all=STORE.sizes;return ss.map(s=>{const i=all.indexOf(s);return `<button class="${S.o.size===s.id?'on':''}" aria-pressed="${S.o.size===s.id}" data-act="size" data-a="${s.id}"><span class="mini-cup" style="width:${14+i*4}px;height:${16+i*6}px"></span>${esc(nm(s))}<small${s.add?'':X('free')}>${s.add?'+'+money(s.add):t('free')}</small></button>`}).join('')};
 const LIVE={cup:()=>cupSVG(),total:()=>money(total()),tags:tagsHTML,milk:milkChips,size:sizeSeg};
-const prog=()=>{const st=['drink','machine','cart','pay'],n=['pick','make','cartS','payS'],i=st.indexOf(S.step);return `<div class="prog">${n.map((k,j)=>`${j?'<i></i>':''}<span class="${j===i?'on':j<i?'done':''}"${X(k)}>${j<i?'✓ ':''}${t(k)}</span>`).join('')}</div>`};
+const prog=()=>{const st=['drink','machine','cart','pay'],n=['pick','make','cartS','payS'],i=st.indexOf(S.step==='extras'?'cart':S.step);return `<div class="prog">${n.map((k,j)=>`${j?'<i></i>':''}<span class="${j===i?'on':j<i?'done':''}"${X(k)}>${j<i?'✓ ':''}${t(k)}</span>`).join('')}</div>`};
 const topbar=()=>`<header class="top">${S.step!=='land'&&!S.paid?`<button class="pill backb" data-act="back" aria-label="${t('back')}">${LANG==='ar'?'›':'‹'}</button>`:''}<button class="logo" data-act="logo" aria-label="${t('home')}">${logoHTML()}<b${X('brand')}>${t('brand')}</b></button><span class="pill paws" title="${t('caught')}" aria-label="${t('caught')}: ${S.caught}">${pawSVG()}<span id="caught">${S.caught}</span></span><button class="pill cartp" id="cartp" data-act="gocart" aria-label="${t('cartLabel')}">${BAG}<span class="n" id="cartn">${cartCount()||''}</span></button><button class="pill lang" data-act="lang" aria-label="${t('langLabel')}" lang="${LANG==='ar'?'en':'ar'}"${X('langBtn')}>${t('langBtn')}</button></header>`;
 /* the last order this phone sent, kept so a pickup customer can still say "I'm outside" after closing the page */
 const LASTK='mm-last',PENDK='mm-pending',OUT_COOL=45000;
@@ -289,7 +359,7 @@ const outCool=L=>!!(L&&L.outAt&&Date.now()-L.outAt<OUT_COOL);
 const outBtn=L=>{const c=outCool(L);return `<button class="cta outb ${c?'sent':''}" data-act="outside" ${c?'disabled':''}${X(c?'notified':'outside')}>${c?t('notified'):t('outside')}</button>`};
 const payFee=()=>S.pay.mode==='delivery'&&(EDIT||SET.delivery)?(+SET.fee||0):0;
 const payDisc=()=>discOf(S.coupon,cartTotal());
-const payTotal=()=>cartTotal()-payDisc()+payFee();
+const payTotal=()=>cartTotal()-payDisc()+exTotal()+payFee();
 const saveCp=()=>{if(EDIT)return;if(S.coupon)lsSet('mm-coupon',S.coupon);else lsDel('mm-coupon')};
 const CPMSG={none:'cpNone',off:'cpEnded',ended:'cpEnded',used:'cpUsed',once:'cpOnce',min:'cpMin'};
 const cpMsg=(why,min)=>CPMSG[why]?tp(CPMSG[why],{n:moneyL(min||0,ix())}):tp('eServer');
@@ -306,6 +376,12 @@ const bbar=({k,act,small,amount,live,flat})=>`<div class="bbar ${flat?'flat':''}
 const fromPrice=d=>d?+d.price+Math.min(...dSizes(d).map(s=>+s.add||0)):0;
 
 /* ================= views ================= */
+/* the home page shows one of the store's own drink photos, a different one each visit */
+let HERO=null;
+function heroPic(){const ds=STORE.drinks,ph=ds.filter(d=>d.img);if(!ph.length)return '';let d=HERO&&ph.find(x=>x.id===HERO);if(!d){d=rand(ph);HERO=d.id}
+ return `<button class="bigcup bigpicb" data-act="peekmenu" data-a="${ds.indexOf(d)}" aria-label="${esc(nm(d))}"><img class="bigpic" src="${esc(d.img)}" alt="${esc(nm(d))}"></button>`}
+/* "want a store like this?": normal on the home page, very quiet on the order page */
+const promo=q=>`<div class="promo ${q?'q':''}"><span${X('promo')}>${t('promo')}</span><a class="wa" href="https://wa.me/966576041294" target="_blank" rel="noopener">${WA_SVG}<span dir="ltr">+966 57 604 1294</span></a></div>`;
 function landView(){const ds=STORE.drinks,L=recentPickup();return `
 ${L?`<div class="lastbar"><div><b>${t('myOrder',{order:`<bdi dir="ltr">${esc(orderNo(L.no))}</bdi>`})}</b><button class="lnk" data-act="myorder">${t('seeOrder')}</button></div>${outBtn(L)}</div>`:''}
 <div class="lace"></div>
@@ -313,7 +389,7 @@ ${L?`<div class="lastbar"><div><b>${t('myOrder',{order:`<bdi dir="ltr">${esc(ord
 <section class="hero ging">
  <div class="tit"><div class="t1 bub-g" data-paint${X('t1')}>${letters(t('t1'))}</div>${t('t2').trim()?`<div class="t2 bub-p" data-paint${X('t2')}>${letters(t('t2'))}</div>`:''}<span class="stamp" data-act="spin" data-paint${X('stampJp')}>${t('stampJp')}</span></div>
  <div class="stage">
-  <div class="bigcup" data-act="tickle">${cupSVG({drink:ds[0].id,size:'l',milk:STORE.milks.find(m=>m.id==='oat')?'oat':STORE.milks[0]?.id,ad:Object.fromEntries(dAddons(ds[0]).filter(a=>a.kind!=='syrup').slice(0,2).map((a,i)=>[a.id,i?1:2]))})}</div>
+  ${heroPic()||`<div class="bigcup" data-act="tickle">${cupSVG({drink:ds[0].id,size:'l',milk:STORE.milks.find(m=>m.id==='oat')?'oat':STORE.milks[0]?.id,ad:Object.fromEntries(dAddons(ds[0]).filter(a=>a.kind!=='syrup').slice(0,2).map((a,i)=>[a.id,i?1:2]))})}</div>`}
   <button class="badge b100" data-act="hundred" data-paint aria-label="${t('pct')} ${t('real')}"><span id="h100"${X('pct')}>${t('pct')}</span><small${X('real')}>${t('real')}</small></button>
   <span class="badge bseason" data-paint${X('seasonJp')}>${t('seasonJp').replace(' ','<br>')}</span>
   <span class="say" data-paint${X('say')}>${t('say')}</span>
@@ -349,9 +425,9 @@ ${L?`<div class="lastbar"><div><b>${t('myOrder',{order:`<bdi dir="ltr">${esc(ord
  </div>
 </section>
 <div class="lace"></div>
-<footer${X('foot')}>${t('foot')}</footer>`}
+<footer${X('foot')}>${t('foot')}</footer>${promo()}`}
 
-function drinkView(){const ds=STORE.drinks;S.cf=Math.max(0,Math.min(ds.length-1,Math.round(S.cf)));return `${prog()}
+function drinkView(){const ds=STORE.drinks;S.cf=Math.max(0,Math.min(ds.length-1,Math.round(S.cf)));return `
 <div class="mhead"><span class="script"${X('swipe')}>${t('swipe')}</span><h1 class="bub-g" data-paint${X('pickH')}>${t('pickH')}</h1></div>
 <div class="cf" id="cf" dir="ltr"><button class="cf-arrow l" data-act="cfstep" data-a="-1" aria-label="${t('prev')}">‹</button>${ds.map((d,i)=>`<button class="cf-item" data-act="cfpick" data-a="${i}" aria-label="${esc(nm(d))}"><img src="${imgOf(d,i)}" alt="${esc(nm(d))}" draggable="false"></button>`).join('')}<button class="cf-arrow r" data-act="cfstep" data-a="1" aria-label="${t('next')}">›</button></div>
 <div class="info" id="cfinfo" aria-live="polite">${cfInfo()}</div>
@@ -381,21 +457,28 @@ ${c.length?`<div class="cartl">${c.map((it,i)=>{const d=D(it.drink);return `<div
 <div class="addmore"><button class="ghost" data-act="more"${X('addAnother')}>${t('addAnother')}</button></div>
 ${bbar({k:'goCheckout',act:'topay',small:'yourTotal',amount:cartTotal(),flat:true})}`:cartEmptyHTML()}`}
 
+function extrasView(){const any=exLines().length;return `${prog()}
+<div class="mhead"><span class="script"${X('xScript')}>${t('xScript')}</span><h1 class="bub-g" data-paint${X('xH')}>${t('xH')}</h1></div>
+<p class="xsub"${X('xSub')}>${t('xSub')}</p>
+<div class="xgrid">${XS().map(x=>{const q=S.ex[x.id]||0;return `<div class="xcard ${q?'on':''}">${x.img?`<img src="${esc(x.img)}" alt="">`:`<span class="xi">${xIcon(x.ico)}</span>`}<b>${esc(nm(x))}</b><span class="pr">+${money(x.price)}</span><div class="xq"><button type="button" data-act="xsub" data-a="${esc(x.id)}" aria-label="− ${esc(nm(x))}">−</button><span>${q}</span><button type="button" data-act="xadd" data-a="${esc(x.id)}" aria-label="+ ${esc(nm(x))}">+</button></div></div>`}).join('')}</div>
+${bbar({k:any||EDIT?'goCheckout':'xSkip',act:'topay2',small:'yourTotal',amount:cartTotal()+exTotal(),flat:true})}`}
 /* fee: the delivery fee, disc: the discount from a code; each shown as its own line above the total */
-function receiptHTML(items,tot,stamped,fee=0,disc=0,code=''){items=items.filter(c=>D(c.drink));return `<div class="slot" data-l="${t('receipt')}"${X('receipt')}></div><div class="receipt" id="receipt"><h3${X('brand')}>${t('brand')}</h3><div class="rcs">${items.slice(0,4).map(c=>`<div class="rc">${cupSVG(c)}</div>`).join('')}</div><ul class="rl">${items.map(c=>`<li><span><span class="q">${c.qty}×</span> ${esc(nm(D(c.drink)))}<small>${optsLine(c)}</small></span><b>${money(total(c)*c.qty)}</b></li>`).join('')}</ul>${+fee>0||+disc>0?`<div class="rsub"><span${X('subtotal')}>${t('subtotal')}</span><span>${money(tot-fee+ +disc)}</span></div>`:''}${+disc>0?`<div class="rsub rdisc"><span${X('discL')}>${t('discL',{code})}</span><span>${money(disc)}</span></div>`:''}${+fee>0?`<div class="rsub"><span${X('feeL')}>${t('feeL')}</span><span>${money(fee)}</span></div>`:''}<div class="rtot"><span${X('total')}>${t('total')}</span><span>${money(tot)}</span></div>${stamped?`<div class="paid"${X('paid')}>${t('paid')}</div>`:''}</div>`}
+function receiptHTML(items,tot,stamped,fee=0,disc=0,code='',ex=[]){items=items.filter(c=>D(c.drink));const xt=ex.reduce((s,x)=>s+(+x.line||0),0);return `<div class="slot" data-l="${t('receipt')}"${X('receipt')}></div><div class="receipt" id="receipt"><h3${X('brand')}>${t('brand')}</h3><div class="rcs">${items.slice(0,4).map(c=>`<div class="rc">${cupSVG(c)}</div>`).join('')}</div><ul class="rl">${items.map(c=>`<li><span><span class="q">${c.qty}×</span> ${esc(nm(D(c.drink)))}<small>${optsLine(c)}</small></span><b>${money(total(c)*c.qty)}</b></li>`).join('')}${ex.map(x=>`<li><span><span class="q">${x.q}×</span> ${esc(nm(x))}</span><b>${money(x.line)}</b></li>`).join('')}</ul>${+fee>0||+disc>0?`<div class="rsub"><span${X('subtotal')}>${t('subtotal')}</span><span>${money(tot-fee+ +disc-xt)}</span></div>`:''}${+disc>0?`<div class="rsub rdisc"><span${X('discL')}>${t('discL',{code})}</span><span>${money(disc)}</span></div>`:''}${+fee>0?`<div class="rsub"><span${X('feeL')}>${t('feeL')}</span><span>${money(fee)}</span></div>`:''}<div class="rtot"><span${X('total')}>${t('total')}</span><span>${money(tot)}</span></div>${stamped?`<div class="paid"${X('paid')}>${t('paid')}</div>`:''}</div>`}
+const waStore=o=>{const n=waIntl(SET.wa);if(n.length<8&&!EDIT)return '';return `<div class="wastore"><a class="wa" href="https://wa.me/${n}?text=${encodeURIComponent(tp('waMsg',{order:orderNo(o.no)}))}" target="_blank" rel="noopener">${WA_SVG}<span${X('waStore')}>${t('waStore')}</span></a></div>`};
 function payView(){const P=S.pay,MODES=EDIT?['pickup','delivery']:modesOn(),METHODS=EDIT?PAYS:paysOn();
- if(S.paid&&S.last){const o=S.last,pick=(o.mode||'pickup')==='pickup';return `${receiptHTML(o.items,o.total,true,o.fee||0,o.discount||0,cpCode(o))}<div class="cheer"><div>${catSVG('happy')}</div><div class="bubble"${X('thx')}>${t('thx',{name:o.name||tp('friend')},true)}</div></div>
+ if(S.paid&&S.last){const o=S.last,pick=(o.mode||'pickup')==='pickup';return `${receiptHTML(o.items,o.total,true,o.fee||0,o.discount||0,cpCode(o),o.extras||[])}<div class="cheer"><div>${catSVG('happy')}</div><div class="bubble"${X('thx')}>${t('thx',{name:o.name||tp('friend')},true)}</div></div>
 <div class="thanks"><h2 class="bub-p"${X('thanksH')}>${t('thanksH')}</h2><div class="ticket"><small${X('yourOrder')}>${t('yourOrder')}</small><b>${esc(orderNo(o.no))}</b><small${X('etaReady')}>${t('etaReady',{from:clock(new Date(S.ready[0])),to:clock(new Date(S.ready[1]))})}</small></div>
 ${pick&&(o.id||EDIT)?`<div class="outbox"><p${X('outsideHint')}>${t('outsideHint')}</p>${outBtn(o)}<p class="err" id="outerr" role="alert"></p></div>`:''}
-<p style="font-weight:900;margin:8px 0 2px"${X('stampCard')}>${t('stampCard')}</p><div class="scard">${Array.from({length:8},(_,i)=>`<i class="${i<S.stamps?'st':''}">${i<S.stamps?pawSVG('#ff4f86'):''}</i>`).join('')}</div><p class="small"${X(S.stamps>=8?'cardFull':'more')}>${S.stamps>=8?t('cardFull'):t('more',{count:8-S.stamps})}</p><button class="cta g" data-act="again"${X('again')}>${t('again')}</button></div>${pick?locCard():''}${EDIT?`<span${X('friend')} class="small" style="display:block;text-align:center;margin-top:8px;opacity:.7">${t('friend')}</span>`:''}<div style="height:30px"></div>`}
- return `${prog()}${receiptHTML(S.cart,payTotal(),false,payFee(),payDisc(),S.coupon?.code||'')}
+<p style="font-weight:900;margin:8px 0 2px"${X('stampCard')}>${t('stampCard')}</p><div class="scard">${Array.from({length:8},(_,i)=>`<i class="${i<S.stamps?'st':''}">${i<S.stamps?pawSVG('#ff4f86'):''}</i>`).join('')}</div><p class="small"${X(S.stamps>=8?'cardFull':'more')}>${S.stamps>=8?t('cardFull'):t('more',{count:8-S.stamps})}</p><button class="cta g" data-act="again"${X('again')}>${t('again')}</button>${waStore(o)}</div>${pick?locCard():''}${EDIT?`<span${X('friend')} class="small" style="display:block;text-align:center;margin-top:8px;opacity:.7">${t('friend')}</span>`:''}<div style="height:30px"></div>`}
+ return `${prog()}${receiptHTML(S.cart,payTotal(),false,payFee(),payDisc(),S.coupon?.code||'',exLines())}
 <div class="cheer"><div>${catSVG('hi')}</div><div class="bubble" id="catsay"${X('almost')}>${t('almost')}</div></div>
 <form class="form" data-form="pay" novalidate><h2${X('howWant')}>${t('howWant')}</h2>
 ${MODES.length>1?`<div class="switch ${P.mode==='delivery'?'r':''}" role="group"><span class="knob"></span>${MODES.map(k=>`<button type="button" class="${P.mode===k?'on':''}" aria-pressed="${P.mode===k}" data-act="mode" data-a="${k}"${X(k)}>${t(k)}</button>`).join('')}</div>`
  :`<div class="onemode"${X(MODES[0])}>${MODES[0]==='delivery'?'🛵':'🛍️'} ${t(MODES[0])}</div>`}
 <label><span${X('name')}>${t('name')}</span><input data-pf="name" value="${esc(P.name)}" autocomplete="name" placeholder="${t('namePh')}"${XP('namePh')}></label>
-<label><span${X('phone')}>${t('phone')}</span><input data-pf="phone" value="${esc(P.phone)}" inputmode="tel" autocomplete="tel" placeholder="${t('phonePh')}"${XP('phonePh')}></label>
-${P.mode==='delivery'?`<label><span${X('addr')}>${t('addr')}</span><input data-pf="addr" value="${esc(P.addr)}" autocomplete="street-address" placeholder="${t('addrPh')}"${XP('addrPh')}></label>${payFee()>0?`<p class="feen"${X('feeNote')}>🛵 ${t('feeNote',{fee:moneyL(payFee(),ix())},true)}</p>`:''}`:`<p class="small" style="margin-top:-2px"${X('pickNote')}>${t('pickNote')}</p>${locCard()}`}
+<label><span${X('phone')}>${t('phone')}</span><input data-pf="phone" value="${esc(P.phone)}" inputmode="tel" autocomplete="tel" placeholder="${t('phonePh')}"${XP('phonePh')}><span class="phint"${X('stampHint')}>${t('stampHint')}</span></label>
+${P.mode==='delivery'?`<div class="map"><div class="lm" id="dmap"></div><svg class="pin" viewBox="0 0 36 46" aria-hidden="true"><path d="M18 44C8 30 3 23 3 16a15 15 0 0 1 30 0c0 7-5 14-15 28z" fill="#ff4f86" stroke="${L}" stroke-width="3"/><circle cx="18" cy="16" r="5.5" fill="#fff"/></svg>${EDIT?'':`<button type="button" class="ghost me" data-act="mapme">📍 ${t('mapMe')}</button>`}</div><p class="mapnote" id="mapnote"${X('mapNote')}>${t('mapNote')}</p>
+<label><span${X('addr')}>${t('addr')}</span><textarea data-pf="addr" rows="2" maxlength="380" autocomplete="street-address" placeholder="${t('addrPh')}"${XP('addrPh')}>${esc(P.addr)}</textarea></label>${payFee()>0?`<p class="feen"${X('feeNote')}>🛵 ${t('feeNote',{fee:moneyL(payFee(),ix())},true)}</p>`:''}`:`<p class="small" style="margin-top:-2px"${X('pickNote')}>${t('pickNote')}</p>${locCard()}`}
 <label><span${X('notes')}>${t('notes')}</span><textarea data-pf="notes" rows="3" maxlength="500" placeholder="${t('notesPh')}"${XP('notesPh')}>${esc(P.notes)}</textarea></label>
 ${cpBox()}
 <h2 style="font-size:18px;margin:6px 0 10px"${X('payWith')}>${t('payWith')}</h2>
@@ -406,7 +489,7 @@ ${P.method==='transfer'&&!EDIT?`<div class="tapbox tr"><span><b${X('transferNote
 <p class="err" id="perr" role="alert"></p>
 <button class="hold" id="hold" type="button"><span class="hf" id="hf"></span><span class="ht" id="ht"${X('placeBtn')}>${t('placeBtn',{total:moneyL(payTotal(),ix())})}</span></button>
 <p class="small" style="text-align:center;margin:10px 0 0"${X('holdNote')}>${t('holdNote')}</p>
-</form><div style="height:30px"></div>`}
+</form>${promo(true)}<div style="height:16px"></div>`}
 
 /* ---- editor-only pages: things that only show up now and then, and the WhatsApp messages ---- */
 function galleryView(){const card=(cap,body)=>`<div class="gc"><h3>${cap}</h3>${body}</div>`;
@@ -449,18 +532,19 @@ const LOADER=()=>`<div class="loading"><div>${logoHTML()}<p>♡</p></div></div>`
 function render(toTop){
  if(!STORE.drinks.length){$('#app').innerHTML=LOADER();return}
  if(S.step==='machine'&&!D(S.o.drink))S.step='drink';
- const V={drink:drinkView,machine:machineView,cart:cartView,pay:payView,msgs:galleryView,wa:waView}[S.step]||landView;
- $('#app').innerHTML=topbar()+'<main>'+V()+'</main>';
+ if(S.step==='extras'&&!XS().length&&!EDIT)S.step='pay';
+ const V={drink:drinkView,machine:machineView,cart:cartView,extras:extrasView,pay:payView,msgs:galleryView,wa:waView}[S.step]||landView;
+ $('#app').innerHTML=RC(topbar()+'<main>'+V()+'</main>');
  if(toTop)scrollTo(0,0);
  if(S.step==='drink'){layoutCF();if(!EDIT)bindCF()}
- if(S.step==='pay'&&!S.paid&&!EDIT)bindPay();
+ if(S.step==='pay'&&!S.paid&&!EDIT){bindPay();if(S.pay.mode==='delivery')initDMap()}
  if(EDIT)edited()}
 function updateLive(){
- $$('[data-live]').forEach(e=>{const f=LIVE[e.dataset.live];if(f)e.innerHTML=f()});
+ $$('[data-live]').forEach(e=>{const f=LIVE[e.dataset.live];if(f)e.innerHTML=RC(f())});
  $$('[data-qwrap]').forEach(e=>e.classList.toggle('on',qty(e.dataset.qwrap)>0));
  $$('[data-dots]').forEach(e=>e.innerHTML=dots(qty(e.dataset.dots)))}
 function bump(sel='[data-live=cup]'){const t=$(sel);if(!t||RM)return;t.animate([{transform:'scale(1)'},{transform:'scale(1.07,.93)'},{transform:'scale(.97,1.04)'},{transform:'scale(1)'}],{duration:380})}
-function burst(x,y,n=8,kind){if(RM||EDIT)return;for(let i=0;i<n;i++){const f=document.createElement('span');f.className='fx';const k=kind||rand(['h','s','p']);f.innerHTML=k==='h'?heartSVG(rand(['#ff8fb1','#ff4f86','#ffd3e0'])):k==='s'?sparkSVG(rand(['#fff','#fff6b0','#dff1c8'])):k==='b'?strawSVG(false):pawSVG(rand(['#ff8fb1','#8cc152']));f.style.left=x-13+'px';f.style.top=y-13+'px';document.body.appendChild(f);const ang=Math.random()*Math.PI*2,dist=50+Math.random()*70;f.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist-30}px) scale(1) rotate(${Math.random()*180}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+40}px) scale(.6)`,opacity:0}],{duration:900+Math.random()*400,easing:'ease-out'}).onfinish=()=>f.remove()}}
+function burst(x,y,n=8,kind){if(RM||EDIT)return;for(let i=0;i<n;i++){const f=document.createElement('span');f.className='fx';const k=kind||rand(['h','s','p']);f.innerHTML=RC(k==='h'?heartSVG(rand(['#ff8fb1','#ff4f86','#ffd3e0'])):k==='s'?sparkSVG(rand(['#fff','#fff6b0','#dff1c8'])):k==='b'?strawSVG(false):pawSVG(rand(['#ff8fb1','#8cc152'])));f.style.left=x-13+'px';f.style.top=y-13+'px';document.body.appendChild(f);const ang=Math.random()*Math.PI*2,dist=50+Math.random()*70;f.animate([{transform:'scale(.3)',opacity:1},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist-30}px) scale(1) rotate(${Math.random()*180}deg)`,opacity:1,offset:.6},{transform:`translate(${Math.cos(ang)*dist}px,${Math.sin(ang)*dist+40}px) scale(.6)`,opacity:0}],{duration:900+Math.random()*400,easing:'ease-out'}).onfinish=()=>f.remove()}}
 function rain(kind,n=40){if(RM||EDIT)return;for(let i=0;i<n;i++){const f=document.createElement('span');f.className='fx';const k=kind==='mix'?rand(['h','s','b']):kind;f.innerHTML=k==='h'?heartSVG(rand(['#ff8fb1','#ff4f86','#ffd3e0','#8cc152'])):k==='s'?sparkSVG(rand(['#fff','#fff6b0','#ffd3e0'])):k==='b'?strawSVG(false):`<svg viewBox="0 0 30 30"><path d="M15 2C20 8 26 10 15 28C4 10 10 8 15 2Z" fill="#ffc2d4" stroke="${L}" stroke-width="1.5"/></svg>`;const s=18+Math.random()*18;f.style.width=f.style.height=s+'px';f.style.left=Math.random()*innerWidth+'px';f.style.top='-40px';document.body.appendChild(f);f.animate([{transform:'translate(0,0) rotate(0)'},{transform:`translate(${(Math.random()-.5)*160}px,${innerHeight+80}px) rotate(${Math.random()*720-360}deg)`}],{duration:2200+Math.random()*2200,delay:Math.random()*900,easing:'linear',fill:'backwards'}).onfinish=()=>f.remove()}}
 
 /* ================= cover flow ================= */
@@ -526,10 +610,10 @@ async function postOrder(body){let last={r:null,j:{}};
   finally{clearTimeout(to)}}
  return last}
 async function sendOrder(){if(S.sending||S.paid)return false;S.sending=true;lockHold(true);const P=S.pay;
- const items=S.cart.map(c=>({drink:c.drink,size:c.size,milk:c.milk,ad:c.ad,qty:c.qty})),sig=JSON.stringify([items,P.mode]);
+ const items=S.cart.map(c=>({drink:c.drink,size:c.size,milk:c.milk,ad:c.ad,qty:c.qty})),extras=Object.fromEntries(exLines().map(x=>[x.id,x.q])),sig=JSON.stringify([items,P.mode,extras]);
  /* same drinks as an unfinished try: it's the same order, so it keeps the same id */
  let pend=lsGet(PENDK,null);if(!pend||pend.sig!==sig||Date.now()-(+pend.at||0)>6*3600e3){pend={cid:newCid(),sig,at:Date.now()};lsSet(PENDK,pend)}
- const body={cid:pend.cid,at:pend.at,name:P.name,phone:P.phone,mode:P.mode,addr:P.addr,notes:P.notes,method:P.method,lang:LANG,items,coupon:payDisc()>0?S.coupon.code:''};
+ const body={cid:pend.cid,at:pend.at,name:P.name,phone:P.phone,mode:P.mode,addr:P.addr,notes:P.notes,method:P.method,lang:LANG,items,extras,coupon:payDisc()>0?S.coupon.code:''};
  const {r,j}=await postOrder(body);
  if(!r||!r.ok){S.sending=false;
   /* the code stopped working since it was applied: take it off, show the new total, and let the customer decide */
@@ -539,13 +623,37 @@ async function sendOrder(){if(S.sending||S.paid)return false;S.sending=true;lock
   const map=r&&{name:['name','eName'],phone:['phone','ePhone'],addr:['addr','eAddr']}[j.error];showErr(map?[map[0],tp(map[1])]:['',tp('eServer')]);return false}
  lsDel(PENDK)
  S.ready=readyWin();
- S.last={id:j.id,cid:pend.cid,no:j.no,items:clone(S.cart),total:j.total,fee:+j.fee||0,discount:+j.discount||0,coupon:j.coupon||'',mode:j.mode||P.mode,name:P.name,at:Date.now(),ready:S.ready};lsSet(LASTK,S.last);
- S.cart=[];saveCart();S.pay.notes='';S.coupon=null;S.cpOpen=false;saveCp();
+ S.last={id:j.id,cid:pend.cid,no:j.no,items:clone(S.cart),total:j.total,fee:+j.fee||0,discount:+j.discount||0,coupon:j.coupon||'',extras:exLines(),mode:j.mode||P.mode,name:P.name,at:Date.now(),ready:S.ready};lsSet(LASTK,S.last);
+ S.cart=[];saveCart();S.ex={};saveEx();S.pay.notes='';S.coupon=null;S.cpOpen=false;saveCp();
  S.paid=true;S.stamps=typeof j.stamps==='number'?j.stamps:Math.min(8,S.stamps+1);lsSet('mm-stamps',S.stamps);S.sending=false;render(true);setTimeout(()=>rain('mix',60),200);return true}
 /* the stamp count the shop has for this order's phone (the admin can change it) */
 async function refreshTrack(L){if(!L||!L.id||!L.cid)return;try{const r=await fetch(`${API}track/${encodeURIComponent(L.id)}?k=${encodeURIComponent(L.cid)}`,{cache:'no-store'});if(!r.ok)return;const j=await r.json();
  if(typeof j.stamps==='number'&&j.stamps!==S.stamps){S.stamps=j.stamps;lsSet('mm-stamps',S.stamps);if(S.paid&&S.step==='pay'&&S.last&&S.last.id===L.id){const y=scrollY;render();scrollTo(0,y)}}}catch(e){}}
 
+/* ================= delivery map: the customer moves the map under the pin, the address fills itself ================= */
+let LF=null,DM=null,geoT=0;
+function loadLeaflet(){if(window.L&&window.L.map)return Promise.resolve();if(LF)return LF;LF=new Promise((ok,no)=>{const c=document.createElement('link');c.rel='stylesheet';c.href='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css';document.head.appendChild(c);const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';s.onload=()=>window.L?ok():no();s.onerror=()=>{LF=null;no()};document.head.appendChild(s)});return LF}
+function mapOff(){const m=$('.map');if(m)m.style.display='none';const n=$('#mapnote');if(n)n.textContent=tp('mapOff')}
+function initDMap(){const el=$('#dmap');if(!el)return;if(DM){try{DM.remove()}catch(e){}DM=null}
+ loadLeaflet().then(()=>{if(!el.isConnected)return;const P=S.pay,Lf=window.L,c=P.lat?[P.lat,P.lng]:SET.loc?[SET.loc.lat,SET.loc.lng]:[24.7136,46.6753];
+  let ok=false,bad=0;DM=Lf.map(el,{zoomControl:false,attributionControl:true}).setView(c,P.lat?17:13);
+  const tl=Lf.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(DM);
+  tl.on('tileload',()=>{ok=true});tl.on('tileerror',()=>{if(!ok&&++bad>=3)mapOff()});
+  DM.on('moveend',()=>{if(!DM._loaded||!DM._mm)return;const p=DM.getCenter();P.lat=+p.lat.toFixed(6);P.lng=+p.lng.toFixed(6);revGeo()});
+  /* only moves made by the customer fill the address */
+  ['dragstart','zoomstart'].forEach(ev=>DM.on(ev,()=>{DM._mm=true}))}).catch(mapOff)}
+function revGeo(){clearTimeout(geoT);geoT=setTimeout(()=>{const P=S.pay,link=`https://maps.google.com/?q=${P.lat},${P.lng}`,n=$('#mapnote');
+ const put=s=>{P.addr=((s?s.slice(0,300)+'\n':'')+link);const a=$('[data-pf=addr]');if(a)a.value=P.addr;keepPay();const m=$('#mapnote');if(m)m.textContent=tp('mapNote')};if(n)n.textContent=tp('mapLoading');
+ fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${P.lat}&lon=${P.lng}&accept-language=${LANG}`).then(r=>r.json()).then(j=>{const a=j.address||{};put([a.road,a.house_number,a.neighbourhood||a.suburb||a.quarter,a.city||a.town||a.village].filter(Boolean).join(LANG==='ar'?'، ':', ')||j.display_name||'')}).catch(()=>put(''))},600)}
+/* Mochi reaches out with his paw and smacks the thing he repaints */
+function swat(cat,tgt,side,hit){const cr=cat.getBoundingClientRect(),tr=tgt.getBoundingClientRect(),C=catOf();
+ const sx=cr.left+cr.width*(side==='l'?.7:.3),sy=cr.top+cr.height*.6,tx=side==='l'?tr.left+Math.min(24,tr.width/3):tr.right-Math.min(24,tr.width/3),ty=tr.top+tr.height/2;
+ const dx=tx-sx,dy=ty-sy,dist=Math.hypot(dx,dy)+12,ang=Math.atan2(dy,dx)*180/Math.PI;
+ if(RM){hit();return}
+ const a=document.createElement('span');a.className='arm';a.style.left=sx+'px';a.style.top=(sy-12)+'px';a.style.transform=`rotate(${ang}deg)`;a.style.setProperty('--fur',RC(C.fur));
+ a.innerHTML=RC(`<i></i><svg viewBox="-21 -21 42 42" aria-hidden="true"><circle r="16" fill="${C.fur}" stroke="${L}" stroke-width="3.5"/>${pawPath(1,2,.6,C.ear)}</svg>`);document.body.appendChild(a);
+ a.animate([{width:'0px'},{width:dist+'px',offset:.3},{width:(dist-10)+'px',offset:.42},{width:dist+'px',offset:.55},{width:(dist-10)+'px',offset:.68},{width:'0px'}],{duration:1000,easing:'ease-in-out'}).onfinish=()=>a.remove();
+ setTimeout(()=>{if(!tgt.isConnected)return;tgt.classList.remove('hit');void tgt.offsetWidth;tgt.classList.add('hit');hit();burst(tx,ty,6,'s')},320)}
 /* ================= Mochi's mischief: he only repaints things, nothing moves ================= */
 const MI={t:0,busy:false};
 function sched(){if(EDIT)return;clearTimeout(MI.t);MI.t=setTimeout(mischief,9000+Math.random()*11000)}
@@ -554,20 +662,28 @@ function mischief(){if(document.hidden||MI.busy||holdActive||$('.poof')){sched()
  MI.busy=true;const paint=$$('[data-paint]').filter(e=>inView(e)&&!e.classList.contains('painted'));
  const kind=paint.length&&Math.random()<.75?'paint':'peek';
  const tgt=kind==='paint'?rand(paint):null,app=$('#app').getBoundingClientRect();
- const el=document.createElement('button');let side='b';
- if(tgt){const r=tgt.getBoundingClientRect();side=(r.left+r.width/2)<(app.left+app.width/2)?'l':'r';el.style.top=Math.max(70,Math.min(innerHeight-170,r.top+r.height/2-60))+'px';if(side==='l')el.style.left=app.left+'px';else el.style.left=(app.right-110)+'px'}
+ const el=document.createElement('button');let side='b',walk=null;
+ if(tgt){/* he walks over to the thing, stands right beside it, and pats it with his paw */
+  const r=tgt.getBoundingClientRect(),W=96,cx=r.left+r.width/2;side=cx<innerWidth/2?'l':'r';
+  const x=Math.max(2,Math.min(innerWidth-W-2,side==='l'?r.left-W+30:r.right-30)),y=Math.max(60,Math.min(innerHeight-110,r.top+r.height/2-56));
+  const from=side==='l'?-W-30-x:innerWidth+30-x;walk={x,y,from};el.style.left=x+'px';el.style.top=y+'px'}
  else el.style.left=(app.left+20+Math.random()*Math.max(10,app.width-160))+'px';
- el.className='peek '+side;el.setAttribute('aria-label',tp('catTap'));
+ el.className='peek '+(walk?'w':side);el.setAttribute('aria-label',tp('catTap'));
  const line=t(rand(kind==='paint'?['catPaint1','catPaint2','catPaint3']:['catPeek1','catPeek2','catPeek3']));
- el.innerHTML=`<span class="ps">${line}</span>${catSVG(kind==='peek'?'hi':'wink')}`;document.body.appendChild(el);
+ el.innerHTML=RC(`<span class="ps">${line}</span>${catSVG(kind==='peek'?'hi':'wink')}`);document.body.appendChild(el);
  let caught=false;
- const leave=d=>setTimeout(()=>{el.classList.remove('in');setTimeout(()=>{el.remove();MI.busy=false;sched()},550)},d);
+ const hop=(a,b,ms)=>RM?null:el.animate([0,.25,.5,.75,1].map((f,k)=>({transform:`translateX(${a+(b-a)*f}px) translateY(${k%2?-10:0}px) rotate(${k%2?(b>a?6:-6):0}deg)`})),{duration:ms,easing:'linear',fill:'forwards'});
+ const done=()=>{el.remove();MI.busy=false;sched()};
+ const leave=d=>setTimeout(()=>{if(walk){const an=hop(0,walk.from,700);if(an)an.onfinish=done;else done();return}el.classList.remove('in');setTimeout(done,550)},d);
  el.addEventListener('click',()=>{if(caught)return;caught=true;S.caught++;lsSet('mm-caught',S.caught);const c=$('#caught');if(c)c.textContent=S.caught;el.classList.add('got');
   let say=t(rand(['catGot1','catGot2','catGot3']));if(S.caught===3&&!S.paw){S.paw=true;lsSet('mm-paw',true);updateLive();say=t('pawLeft')}
-  el.innerHTML=`<span class="ps">${say}</span>${catSVG('happy')}`;const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,10,'p');leave(1100)});
+  el.innerHTML=RC(`<span class="ps">${say}</span>${catSVG('happy')}`);const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/3,10,'p');leave(1100)});
+ if(walk){hop(walk.from,0,900);
+  setTimeout(()=>{if(!el.isConnected||caught)return;
+   if(tgt.isConnected)swat(el,tgt,side,()=>{tgt.style.setProperty('--hue',(60+Math.random()*240|0)+'deg');tgt.classList.add('painted')});
+   leave(1500)},RM?50:950);
+  return}
  requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('in')));
- setTimeout(()=>{if(!el.isConnected||caught)return;
-  if(kind==='paint'&&tgt.isConnected){tgt.style.setProperty('--hue',(60+Math.random()*240|0)+'deg');tgt.classList.add('painted')}},650);
  leave(2600)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sched()});
 
@@ -576,7 +692,7 @@ let h100=0,stars=0,dangoLeft=3;
 const bumpCart=()=>{const c=$('#cartp');if(c&&!RM){c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')}};
 const ACT={
  start:()=>{S.step='drink';render(true)},
- back:()=>{if(S.step==='machine'&&S.edit!=null){S.edit=null;S.step='cart'}else S.step={drink:'land',machine:'drink',cart:'drink',pay:'cart'}[S.step]||'land';render(true)},
+ back:()=>{if(S.step==='machine'&&S.edit!=null){S.edit=null;S.step='cart'}else S.step={drink:'land',machine:'drink',cart:'drink',extras:'cart',pay:XS().length?'extras':'cart'}[S.step]||'land';render(true)},
  lang:()=>{LANG=LANG==='ar'?'en':'ar';lsSet('mm-lang',LANG);applyLang();const y=scrollY;render();scrollTo(0,y)},
  logo:(a,el)=>{if(S.step!=='land'){S.step='land';S.paid=false;S.edit=null;render(true);return}const r=el.getBoundingClientRect();burst(r.left+20,r.top+20,6,'h')},
  peekmenu:a=>{S.cf=+a;S.step='drink';render(true)},
@@ -597,7 +713,11 @@ const ACT={
  qminus:a=>{const c=S.cart[+a];if(c&&c.qty>1){c.qty--;saveCart();render()}},
  remove:a=>{S.cart.splice(+a,1);saveCart();render()},
  edititem:a=>{const c=S.cart[+a];if(!c)return;S.edit=+a;S.o=clone(c);S.step='machine';render(true)},
- topay:()=>{if(!S.cart.length)return;S.step='pay';S.paid=false;render(true)},
+ topay:()=>{if(!S.cart.length)return;S.step=XS().length?'extras':'pay';S.paid=false;render(true)},
+ topay2:()=>{if(!S.cart.length){S.step='cart';render(true);return}S.step='pay';S.paid=false;render(true)},
+ xadd:a=>{if(!XD(a))return;S.ex[a]=Math.min(20,(S.ex[a]||0)+1);saveEx();keepRender()},
+ xsub:a=>{if(S.ex[a]>0){S.ex[a]--;if(!S.ex[a])delete S.ex[a]}saveEx();keepRender()},
+ mapme:(a,el)=>{if(!navigator.geolocation)return;el.disabled=true;navigator.geolocation.getCurrentPosition(p=>{el.disabled=false;S.pay.lat=+p.coords.latitude.toFixed(6);S.pay.lng=+p.coords.longitude.toFixed(6);if(DM){DM._mm=true;DM.setView([S.pay.lat,S.pay.lng],17)}else revGeo()},()=>{el.disabled=false},{enableHighAccuracy:true,timeout:15000})},
  mode:a=>{S.pay.mode=a;keepPay();render()},
  /* discount codes: open the box, check the code with the shop, take it off */
  cpopen:()=>{S.cpOpen=true;keepRender();setTimeout(()=>$('#cpin')?.focus(),30)},
@@ -629,17 +749,19 @@ const ACT={
  dango:(a,el)=>{if(el.style.opacity==='0')return;el.style.opacity='0';el.style.transform='scale(0)';dangoLeft--;const r=el.getBoundingClientRect();burst(r.left+20,r.top+20,5,'s');if(dangoLeft===0){setTimeout(()=>{$$('.dango circle').forEach(c=>{c.style.opacity='';c.style.transform=''});dangoLeft=3},1500)}}};
 /* draw again without jumping, keeping what the customer typed (it's already saved in S.pay) */
 const keepRender=()=>{const y=scrollY;render();scrollTo(0,y)};
-const keepPay=()=>{const P=S.pay;lsSet('mm-pay',{name:P.name,phone:P.phone,addr:P.addr,mode:P.mode,method:P.method})};
+const keepPay=()=>{const P=S.pay;lsSet('mm-pay',{name:P.name,phone:P.phone,addr:P.addr,mode:P.mode,method:P.method,lat:P.lat,lng:P.lng})};
 
 /* ================= data ================= */
 async function loadShop(){const r=await fetch(API+'shop',{cache:'no-store'});if(!r.ok)throw Object.assign(new Error('shop '+r.status),{status:r.status});const j=await r.json();if(!EDIT)lsSet('mm-shop',j);
  /* the link the customer typed may differ in capitals: show the store's own one */
  if(j.slug&&j.slug!==SLUG&&!EDIT)try{history.replaceState(null,'','/'+encodeURIComponent(j.slug)+location.search+location.hash)}catch(e){}
  return useShop(j)}
-function useShop(j){const before=JSON.stringify([STORE,OV,BRAND,SET,S.hasCp]);STORE=j.menu;if(!EDIT)OV=j.texts||{};setBrand(j.brand);setSettings(j.settings);
+const upC=c=>typeof c==='string'&&/^#[0-9a-f]{6}$/i.test(c)?c.toUpperCase():c;
+function upMenu(m){if(!m)return m;for(const d of m.drinks||[]){d.color=upC(d.color);if(d.under)d.under=upC(d.under)}for(const k of ['addons','milks'])for(const x of m[k]||[])x.color=upC(x.color);m.extras=Array.isArray(m.extras)?m.extras:[];return m}
+function useShop(j){const before=JSON.stringify([STORE,OV,BRAND,SET,S.hasCp]);STORE=upMenu(j.menu);if(!EDIT)OV=j.texts||{};setBrand(j.brand);setSettings(j.settings);
  /* the code box only shows when the store has codes switched on */
  S.hasCp=!!j.coupons;if(!S.hasCp&&S.coupon){S.coupon=null;saveCp()}
- fixCart();fixPay();if(S.o.drink&&!D(S.o.drink))S.o=newOrder(null);return before!==JSON.stringify([STORE,OV,BRAND,SET,S.hasCp])}
+ fixCart();fixPay();for(const k in S.ex)if(!XD(k))delete S.ex[k];if(S.o.drink&&!D(S.o.drink))S.o=newOrder(null);return before!==JSON.stringify([STORE,OV,BRAND,SET,S.hasCp])}
 /* the customer only gets the ways to receive and pay that the store has turned on */
 function fixPay(){if(EDIT)return;const m=modesOn(),p=paysOn();if(!m.includes(S.pay.mode))S.pay.mode=m[0];if(!p.includes(S.pay.method))S.pay.method=p[0]}
 
@@ -650,7 +772,8 @@ function editState(st){EST=st;S.paid=false;S.edit=null;
  const a=newOrder(d0.id),al=dAddons(d0);if(al[0])a.ad[al[0].id]=1;
  S.cart=[a,Object.assign(newOrder(d1.id),{qty:2})];
  S.pay={mode:st==='delivery'?'delivery':'pickup',method:'cash',name:'',phone:'',addr:'',notes:''};
- S.step={land:'land',drink:'drink',machine:'machine',cart:'cart',pickup:'pay',delivery:'pay',done:'pay',msgs:'msgs',wa:'wa'}[st]||'land';
+ S.step={land:'land',drink:'drink',machine:'machine',cart:'cart',extras:'extras',pickup:'pay',delivery:'pay',done:'pay',msgs:'msgs',wa:'wa'}[st]||'land';
+ S.ex={};if(XS()[0])S.ex[XS()[0].id]=1;
  S.cf=0;S.o=newOrder(d0.id);
  if(st==='done'){S.paid=true;S.last={no:'1234',items:S.cart,total:cartTotal(),name:'',mode:'pickup',fee:0};S.ready=readyWin();S.stamps=3}
  render(true)}
@@ -674,7 +797,8 @@ document.addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.target.id==='cpin'&&e.key==='Enter'){e.preventDefault();ACT.cpapply();return}if(S.step==='drink'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){if(e.key==='ArrowLeft')cfSet(Math.round(S.cf)-1);if(e.key==='ArrowRight')cfSet(Math.round(S.cf)+1)}});
 addEventListener('resize',()=>layoutCF());
 /* the dotted wall beside the phone column on big screens */
-if(!EDIT)$('#wall').innerHTML=[[4,10,90,'b'],[12,62,70,'r'],[6,80,110,'c'],[86,8,80,'d'],[90,46,90,'b'],[82,74,70,'h'],[16,34,50,'s'],[78,30,46,'s'],[22,88,60,'h'],[92,90,60,'r']].map(([x,y,s,k],i)=>`<button class="stk" data-act="${k==='b'||k==='h'?'pop':'spin'}" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;transform:rotate(${(i*23)%40-20}deg)" aria-hidden="true" tabindex="-1">${k==='b'?strawSVG():k==='r'?rollSVG():k==='c'?catSVG('happy'):k==='d'?daifukuSVG():k==='h'?heartSVG():sparkSVG('#fff6b0')}</button>`).join('');
+wallDraw=()=>{if(!EDIT&&$('#wall'))$('#wall').innerHTML=RC([[4,10,90,'b'],[12,62,70,'r'],[6,80,110,'c'],[86,8,80,'d'],[90,46,90,'b'],[82,74,70,'h'],[16,34,50,'s'],[78,30,46,'s'],[22,88,60,'h'],[92,90,60,'r']].map(([x,y,s,k],i)=>`<button class="stk" data-act="${k==='b'||k==='h'?'pop':'spin'}" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;transform:rotate(${(i*23)%40-20}deg)" aria-hidden="true" tabindex="-1">${k==='b'?strawSVG():k==='r'?rollSVG():k==='c'?catSVG('happy'):k==='d'?daifukuSVG():k==='h'?heartSVG():sparkSVG('#fff6b0')}</button>`).join(''))};
+wallDraw();
 /* the cups blink now and then */
 if(!EDIT)setInterval(()=>{if(RM)return;const eyes=$$('.cup .ey, .logo .ey');eyes.forEach(g=>{g.style.transformBox='fill-box';g.style.transformOrigin='center';g.animate([{transform:'scaleY(1)'},{transform:'scaleY(.1)'},{transform:'scaleY(1)'}],{duration:220})})},3800);
 

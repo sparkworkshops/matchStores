@@ -76,6 +76,11 @@ const DEF_MENU = {
     { id: "mochi", name: "Mochi bits", ar: "قطع موتشي", price: 4, color: "#ffd6e3", kind: "topping" },
     { id: "shot", name: "Extra matcha shot", ar: "شوت ماتشا إضافي", price: 4, color: "#4f7f26", kind: "syrup" },
   ],
+  extras: [
+    { id: "bday", name: "Birthday card", ar: "بطاقة عيد ميلاد", price: 5, img: "", ico: "card" },
+    { id: "cookie", name: "Cookies", ar: "كوكيز", price: 8, img: "", ico: "cookie" },
+    { id: "candle", name: "Candle", ar: "شمعة", price: 3, img: "", ico: "candle" },
+  ]
 };
 
 /* ---------- helpers ---------- */
@@ -90,6 +95,8 @@ const ID = /^[a-z0-9_-]{1,40}$/i;
 const COLOR = /^#[0-9a-f]{3,8}$/i;
 const IMG = /^\/img\/[a-z0-9-]{8,80}$/;
 const KINDS = ["syrup", "pearls", "foam", "topping"];
+const ICOS = ["card", "cookie", "candle", "gift", "flower", "balloon"];
+const HEX6 = /^#[0-9a-f]{6}$/i;
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const num = (v: unknown, max = 10000) => {
   const n = Number(v);
@@ -124,8 +131,13 @@ function cleanMenu(m: any) {
       addons: mode === "some" && Array.isArray(d.addons) ? d.addons.filter((x: string) => addonIds.includes(x)) : [],
     };
   });
+  /* extras the customer can add to the whole order before checkout (a birthday card, cookies…) */
+  const extras = (Array.isArray(m.extras) ? m.extras : []).slice(0, 30).filter((x: any) => ID.test(x?.id)).map((x: any) => ({
+    id: x.id, name: str(x.name, 60), ar: str(x.ar, 60), price: num(x.price),
+    img: IMG.test(x.img) ? x.img : "", ico: ICOS.includes(x.ico) ? x.ico : "gift",
+  }));
   if (!drinks.length || !sizes.length) return null;
-  return { drinks, sizes, milks, addons };
+  return { drinks, sizes, milks, addons, extras };
 }
 
 /* the store's own name and logo. Empty names mean the template's default name is shown.
@@ -139,6 +151,32 @@ function cleanBrand(b: any) {
 }
 async function getBrand() {
   return cleanBrand(await store("shop").get("brand", { type: "json" }));
+}
+
+/* the store's own colours: the main one (pink by default) and the second one (green by default), optional page background */
+function cleanTheme(t: any) {
+  if (!t || !HEX6.test(t.c1) || !HEX6.test(t.c2)) return null;
+  return { c1: t.c1.toUpperCase(), c2: t.c2.toUpperCase(), bg: HEX6.test(t.bg) ? t.bg.toUpperCase() : "" };
+}
+/* the cat mascot, as the owner shaped it with sliders. Anything left out keeps the default look. */
+const CATN: Record<string, [number, number]> = {
+  accX: [40, 160], accY: [-10, 130], accRot: [-180, 180], accSize: [0.4, 2], eyeSize: [3, 16], eyeGap: [14, 46], eyeY: [75, 125],
+  eyeH: [0.4, 1.8], eyeTilt: [-35, 35], mouthW: [4, 24], mouthCurve: [-12, 16], mouthY: [100, 145], mouthRot: [-40, 40],
+  whLen: [0, 50], whAng: [-25, 25], whY: [90, 135], whGap: [4, 20], whN: [0, 3], whCurve: [-14, 14], earSize: [0.6, 1.5],
+  earRot: [-30, 30], blushSize: [0, 24], blushOp: [0, 1],
+};
+const CATC = ["fur", "ear", "blush", "accColor"];
+const ACCS = ["none", "leaf", "bow", "flower", "crown", "hat", "star"];
+function cleanCat(c: any) {
+  if (!c || typeof c !== "object") return null;
+  const o: any = {};
+  for (const [k, [a, b]] of Object.entries(CATN)) {
+    const v = Number(c[k]);
+    if (c[k] !== undefined && c[k] !== "" && Number.isFinite(v)) o[k] = Math.min(b, Math.max(a, Math.round(v * 100) / 100));
+  }
+  for (const k of CATC) if (HEX6.test(c[k])) o[k] = c[k].toUpperCase();
+  if (ACCS.includes(c.acc)) o.acc = c.acc;
+  return Object.keys(o).length ? o : null;
 }
 
 /* how the store takes orders. With nothing saved yet, it behaves like before: pickup and delivery, cash or card, no fee. */
@@ -157,6 +195,9 @@ function cleanSettings(s: any) {
     pickup, delivery, fee: delivery ? num(s?.fee, 1000) : 0, pay,
     transfer: pay.includes("transfer") ? str(s?.transfer, 400) : "",
     loc, logoSize: Number.isFinite(size) ? Math.min(1.6, Math.max(0.7, Math.round(size * 100) / 100)) : 1,
+    /* the store's WhatsApp number, for the customer's "message the shop" button after ordering */
+    wa: str(s?.wa, 24).replace(/[^\d+]/g, ""),
+    theme: cleanTheme(s?.theme), cat: cleanCat(s?.cat),
   };
 }
 async function getSettings() {
@@ -353,6 +394,7 @@ function ntfyOrder(o: any, origin: string) {
     for (const a of it.addons || []) p.push((a.ar || a.name) + (a.q > 1 ? ` ×${a.q}` : ""));
     return `• ${it.qty}× ${it.ar || it.name} (${p.join("، ")})`;
   });
+  for (const x of o.extras || []) lines.push(`• ${x.q}× ${x.ar || x.name}`);
   const head = `${o.name} · ${o.mode === "delivery" ? "توصيل 🛵" : "استلام من المحل"} · ${arMoney(o.total)}`;
   const extra = [o.mode === "delivery" && o.addr ? `📍 ${o.addr}` : "", o.notes ? `📝 ${o.notes}` : "", `📞 ${o.phone}`].filter(Boolean);
   return {
@@ -457,7 +499,7 @@ async function createOrder(b: any, origin: string) {
   const [menu, set] = await Promise.all([getMenu(), getSettings()]);
   const name = str(b.name, 60), phone = str(b.phone, 30).replace(/[^\d+\s-]/g, "");
   const mode = b.mode === "delivery" ? "delivery" : "pickup";
-  const addr = mode === "delivery" ? str(b.addr, 200) : "";
+  const addr = mode === "delivery" ? str(b.addr, 400) : "";
   const notes = str(b.notes, 500);
   const method = PAYS.includes(b.method) ? b.method : "";
   const lang = b.lang === "en" ? "en" : "ar";
@@ -505,7 +547,17 @@ async function createOrder(b: any, origin: string) {
     if (why) return couponFail(why, coupon);
     discount = discountOf(coupon!, subtotal);
   }
-  const total = round(subtotal - discount + fee);
+  /* extras for the whole order (birthday card, cookies…). Codes don't take money off these. */
+  const extras = [];
+  for (const [xid, q0] of Object.entries(b.extras && typeof b.extras === "object" ? b.extras : {})) {
+    const q = Math.floor(Number(q0));
+    if (!q) continue;
+    const x = (menu.extras || []).find((e) => e.id === xid);
+    if (!x || q < 0 || q > 20) return fail("menu", 409);
+    extras.push({ id: x.id, name: x.name, ar: x.ar, q, price: x.price, line: round(x.price * q) });
+  }
+  const extrasTotal = round(extras.reduce((s, x) => s + x.line, 0));
+  const total = round(subtotal - discount + extrasTotal + fee);
 
   /* The saved order's id and number come from the customer's cid (and the time their browser made it), so
      copies of the same order that arrive at the same moment all land on the same record and can't become two.
@@ -527,7 +579,7 @@ async function createOrder(b: any, origin: string) {
   const before = (await getCard(key))?.stamps ?? 0;
   const order: any = {
     id: claim.id, no: claim.no, createdAt: claim.createdAt, cid, name, phone, mode, addr, notes, method, lang,
-    items, subtotal, fee, discount, ...(coupon ? { coupon: { code: coupon.code, kind: coupon.kind, value: coupon.value } } : {}), total, paid: false, status: "new", stamped: true, cardBefore: before,
+    items, subtotal, ...(extras.length ? { extras, extrasTotal } : {}), fee, discount, ...(coupon ? { coupon: { code: coupon.code, kind: coupon.kind, value: coupon.value } } : {}), total, paid: false, status: "new", stamped: true, cardBefore: before,
   };
   const w = await os.setJSON(`o/${claim.id}`, order, { onlyIfNew: true });
   if (!w.modified) {
