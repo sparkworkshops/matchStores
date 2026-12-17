@@ -70,12 +70,20 @@ const NAV=[['orders','الطلبات',ICO.orders],['drinks','المشروبات'
 const navLinks=bottom=>NAV.map(([k,n,ic,sh])=>`<a href="#${k}" data-nav="${k}">${ic}<span>${bottom&&sh?sh:n}</span>${k==='orders'?'<span class="bd" data-bd></span>':''}</a>`).join('');
 function shell(){root.innerHTML=`<header class="ah"><div class="ah-in"><a class="logo" href="#orders">${M.logoHTML()}<b>${esc(M.bName(1))}</b></a><nav class="nav" aria-label="أقسام الإدارة">${navLinks()}</nav><a class="shopl" id="shopl" href="${shopUrl()}" target="_blank" rel="noopener"${shopUrl()?'':' hidden'}>افتح المتجر ↗</a></div><div id="outbar"></div></header><main class="page" id="page"></main><nav class="nav bnav" aria-label="أقسام الإدارة">${navLinks(true)}</nav>`}
 const page=()=>$('#page');
-function route(){const h=location.hash.slice(1);A.page=NAV.some(n=>n[0]===h)?h:'orders';
+/* leaving and coming back lands on the same page, tab and spot */
+const POS=()=>ls.get('mm-apos',{})||{};
+let posT=0,posOn=false;
+const savePos=()=>{if(!posOn)return;clearTimeout(posT);posT=setTimeout(()=>ls.set('mm-apos',{page:A.page,dtab:A.dtab,y:Math.round(scrollY)}),200)};
+addEventListener('scroll',savePos,{passive:true});
+function route(){const h=location.hash.slice(1),sp=POS(),first=!posOn;posOn=true;
+ if(!h&&first&&NAV.some(n=>n[0]===sp.page)){try{history.replaceState(null,'','#'+sp.page)}catch(e){}A.page=sp.page}else A.page=NAV.some(n=>n[0]===h)?h:'orders';
+ if(first&&['drinks','addons','milks','sizes','extras'].includes(sp.dtab))A.dtab=sp.dtab;
  $$('[data-nav]').forEach(a=>{const on=a.dataset.nav===A.page;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});
  if(A.page!=='texts')leaveEditor();
- ({orders:renderOrders,drinks:renderDrinks,stamps:renderStamps,coupons:renderCoupons,settings:renderSettings,texts:renderTexts,account:renderAccount})[A.page]();scrollTo(0,0)}
+ ({orders:renderOrders,drinks:renderDrinks,stamps:renderStamps,coupons:renderCoupons,settings:renderSettings,texts:renderTexts,account:renderAccount})[A.page]();
+ const y=first&&sp.page===A.page?+sp.y||0:0;scrollTo(0,y);if(y)setTimeout(()=>scrollTo(0,y),400);savePos()}
 addEventListener('hashchange',()=>{if(A.me&&A.me.admin)route()});
-async function start(){const j=await api('shop');A.menu=j.menu;A.texts=j.texts||{};A.brand=j.brand||{};A.set=j.settings||null;M.setTexts(A.texts);M.setMenu(A.menu);M.setBrand(A.brand);M.setSettings(A.set);shell();route();loadOrders(true,true);startPoll();
+async function start(){const j=await api('shop');A.menu=j.menu;A.menu.extras=A.menu.extras||[];A.texts=j.texts||{};A.brand=j.brand||{};A.set=j.settings||null;M.setTexts(A.texts);M.setMenu(A.menu);M.setBrand(A.brand);M.setSettings(A.set);shell();route();loadOrders(true,true);startPoll();
  /* a new store: ask for its name and logo, then show how to add the first drink */
  if(!A.brand.done)runWizard()}
 
@@ -155,8 +163,9 @@ function orderCard(o){const done=o.status==='done',dl=o.mode==='delivery',wo=waU
  <span class="omode ${dl?'dl':''}">${dl?'توصيل: '+esc(o.addr):'استلام من المحل'}</span></div>
  ${(+o.cardBefore||0)>=8?(o.freeUsed?'<div class="ofree used">🎁 استخدم مشروبه المجاني في هذا الطلب ✓</div>':`<div class="ofree"><span>🎁 بطاقة أختامه كاملة: له مشروب مجاني</span><button class="btn" data-a="redeem" data-id="${o.id}">استخدم المشروب المجاني</button></div>`):''}
  <ul class="oitems">${o.items.map(it=>`<li><img src="${it.img||M.drinkArt({id:it.drink,color:it.color,under:it.under||''},0)}" alt=""><div><b><span class="q">×${it.qty}</span>${esc(an(it))}</b><span class="sz">${esc(an(it.size))}${it.milk?' · '+esc(an(it.milk)):''}</span>${it.addons&&it.addons.length?`<span class="ads">${it.addons.map(a=>`<span>${esc(an(a))}${a.q>1?' ×'+a.q:''}</span>`).join('')}</span>`:''}</div><span class="lp">${money(it.line)}</span></li>`).join('')}</ul>
+ ${o.extras&&o.extras.length?`<ul class="oitems oex">${o.extras.map(x=>`<li><span class="xpv">${M.xIcon('gift')}</span><div><b><span class="q">×${x.q}</span>${esc(an(x))}</b><span class="sz">إكسترا</span></div><span class="lp">${money(x.line)}</span></li>`).join('')}</ul>`:''}
  ${o.notes?`<div class="onote"><small>ملاحظات العميل</small>${esc(o.notes)}</div>`:''}
- ${fee>0||disc>0?`<div class="ofee"><span>المشروبات <b>${money(o.subtotal??(o.total-fee+disc))}</b></span>${disc>0?`<span class="odisc">🎟️ خصم <bdi dir="ltr">${esc(M.cpCode(o))}</bdi> <b>${money(disc)}</b></span>`:''}${fee>0?`<span>رسوم التوصيل <b>${money(fee)}</b></span>`:''}</div>`:''}
+ ${fee>0||disc>0||+o.extrasTotal>0?`<div class="ofee"><span>المشروبات <b>${money(o.subtotal??(o.total-fee+disc-(+o.extrasTotal||0)))}</b></span>${+o.extrasTotal>0?`<span>الإكسترا <b>${money(o.extrasTotal)}</b></span>`:''}${disc>0?`<span class="odisc">🎟️ خصم <bdi dir="ltr">${esc(M.cpCode(o))}</bdi> <b>${money(disc)}</b></span>`:''}${fee>0?`<span>رسوم التوصيل <b>${money(fee)}</b></span>`:''}</div>`:''}
  <div class="ofoot"><span class="otot">المجموع <b>${money(o.total)}</b></span><button class="pay ${o.paid?'y':''}" data-a="paid" data-id="${o.id}">${o.paid?'مدفوع ✓':'لم يُدفع بعد'}<small>${o.paid?'اضغط إذا ما دفع':'اضغط إذا دفع'}</small></button><span class="ometh">طريقة الدفع: ${PAYL[o.method]||'كاش'}${o.method==='transfer'?'':dl?'، عند التوصيل':'، عند الاستلام'}</span></div>
  <div class="oact">${wo?`<a class="btn wa" href="${wo}" target="_blank" rel="noopener">${ICO.wa}واتساب</a>`:'<span class="btn wa" aria-disabled="true">رقم غير صالح</span>'}
  ${done?`<span class="btn g" aria-disabled="true">${ICO.check}${doneL}</span><button class="lnk mut oundo" data-a="undo" data-id="${o.id}">إرجاعه لطلب جديد</button>`:wr?`<a class="btn g" href="${wr}" target="_blank" rel="noopener" data-a="done" data-id="${o.id}">${ICO.check}${doneL}</a>`:`<button class="btn g" data-a="done" data-id="${o.id}">${ICO.check}${doneL}</button>`}</div></article>`}
@@ -198,10 +207,11 @@ function withMenu(m,f){M.setMenu(m);try{return f()}finally{M.setMenu(A.menu)}}
 function sampleCup({drink,addons=[],ad={},milks=[],milk=null,size='l'}={}){const d=drink||{id:'_s',color:'#9ccf5e',price:0};
  return withMenu({drinks:[d],sizes:A.menu.sizes,milks,addons},()=>M.cupSVG({drink:d.id,size,milk,ad}))}
 const fromPrice=d=>{const ss=A.menu.sizes.filter(s=>(d.sizes||[]).includes(s.id));return (+d.price||0)+(ss.length?Math.min(...ss.map(s=>+s.add||0)):0)};
-const HELP={drinks:'كيف تضيف وترتّب المشروبات؟',addons:'كيف تستخدم الإضافات؟',milks:'كيف تستخدم أنواع الحليب؟',sizes:'كيف تستخدم الأحجام؟'};
+const HELP={drinks:'كيف تضيف وترتّب المشروبات؟',addons:'كيف تستخدم الإضافات؟',milks:'كيف تستخدم أنواع الحليب؟',sizes:'كيف تستخدم الأحجام؟',extras:'وش هي الإكسترا؟'};
+const ICOL={card:'بطاقة',cookie:'كوكيز',candle:'شمعة',gift:'هدية',flower:'ورد',balloon:'بالون'};
 const helpBtn=k=>`<button class="helpb" data-d="help">${ICO.help}<span><b>${HELP[k]}</b><small>اضغط هنا ونشرح لك كل شي خطوة بخطوة</small></span><i aria-hidden="true">←</i></button>`;
 function renderDrinks(){const p=page(),tab=A.dtab;
- p.innerHTML=`<div class="ph1"><h1>المشروبات والقائمة</h1><div class="seg2" role="group" aria-label="القسم">${[['drinks','المشروبات'],['addons','الإضافات'],['milks','الحليب'],['sizes','الأحجام']].map(([k,l])=>`<button class="${tab===k?'on':''}" aria-pressed="${tab===k}" data-d="tab" data-v="${k}">${l}</button>`).join('')}</div><p>${tab==='drinks'?'اضغط على أي مشروب عشان تعدّله، أو أضف مشروب جديد. الرقم على كل مشروب هو مكانه في المنيو.':'عدّل اللي تبي، وبعدين اضغط «حفظ التغييرات».'}</p></div>${helpBtn(tab)}<div id="dpane"></div>`;
+ p.innerHTML=`<div class="ph1"><h1>المشروبات والقائمة</h1><div class="seg2" role="group" aria-label="القسم">${[['drinks','المشروبات'],['addons','الإضافات'],['milks','الحليب'],['sizes','الأحجام'],['extras','الإكسترا']].map(([k,l])=>`<button class="${tab===k?'on':''}" aria-pressed="${tab===k}" data-d="tab" data-v="${k}">${l}</button>`).join('')}</div><p>${tab==='drinks'?'اضغط على المشروب عشان <mark class="hl">تعدّله</mark>.':tab==='extras'?'أشياء يضيفها العميل <mark class="hl">قبل الدفع</mark>: بطاقة، كوكيز، شمعة…':'عدّل، وبعدين اضغط <mark class="hl">«حفظ التغييرات»</mark>.'}</p></div>${helpBtn(tab)}<div id="dpane"></div>`;
  tab==='drinks'?drinksPane():listPane(tab)}
 function drinkSummary(d){const sz=A.menu.sizes.filter(s=>d.sizes.includes(s.id)).map(s=>esc(s.ar||s.name)).join('، ');
  const ads=d.addonMode!=='some'?'كل الإضافات':!d.addons.length?'بدون إضافات':(()=>{const n=d.addons.map(id=>A.menu.addons.find(a=>a.id===id)).filter(Boolean).map(a=>esc(a.ar||a.name));return 'إضافات محددة: '+n.slice(0,3).join('، ')+(n.length>3?` و${n.length-3} غيرها`:'')})();
@@ -262,7 +272,7 @@ function openDrink(id,opts={}){const src=A.menu.drinks.find(d=>d.id===id),isNew=
   if(t.name==='am'){d.addonMode=t.value;$('#alw',sh).classList.toggle('hide',t.value!=='some')}
   if(t.dataset.ad){d.addons=$$('[data-ad]',sh).filter(x=>x.checked).map(x=>x.dataset.ad);$('#anone',sh).textContent=d.addons.length?'':'ما اخترت ولا إضافة، فالعميل ما بيشوف المضخات لهذا المشروب.'}});
  sh.addEventListener('change',async e=>{const t=e.target;if(t.id!=='dfile'||!t.files[0])return;const up=$('#dup',sh);up.textContent='جاري رفع الصورة…';busy=true;
-  try{const blob=await shrink(t.files[0]);const j=await api('images',{method:'POST',raw:blob,type:'image/jpeg'});d.img=j.url;const y=$('.sbd',sh).scrollTop;draw();$('.sbd',sh).scrollTop=y;T?.place()}
+  try{const blob=await shrink(t.files[0]);const j=await api('images',{method:'POST',raw:blob,type:blob.type});d.img=j.url;const y=$('.sbd',sh).scrollTop;draw();$('.sbd',sh).scrollTop=y;T?.place()}
   catch(x){up.textContent=x.code==='img'?'ما قدرنا نقرأ هالملف كصورة':errMsg(x)}finally{busy=false}});
  sh.addEventListener('click',async e=>{if(e.target===sh)return close();const b=e.target.closest('[data-s]');if(!b)return;const s=b.dataset.s;
   if(s==='close')close();
@@ -284,29 +294,39 @@ function openDrink(id,opts={}){const src=A.menu.drinks.find(d=>d.id===id),isNew=
  else setTimeout(()=>$('[data-f=ar]',sh)?.focus({preventScroll:true}),50)}
 /* photos are cropped to the menu card shape and kept small */
 const readImg=file=>new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej({code:'img'});fr.onload=()=>{const im=new Image();im.onerror=()=>rej({code:'img'});im.onload=()=>res(im);im.src=fr.result};fr.readAsDataURL(file)});
-async function shrink(file){const im=await readImg(file);const W=600,H=720,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+/* a photo with a see-through background (a PNG cut-out) keeps it, and is fitted whole instead of cropped */
+function hasAlpha(im){try{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data;for(let k=3;k<d.length;k+=4)if(d[k]<245)return true}catch(e){}return false}
+async function shrink(file,square){const im=await readImg(file),alpha=hasAlpha(im);const W=square?480:600,H=square?480:720,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ if(alpha){const s=Math.min(W/im.width,H/im.height)*.94,w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej({code:'img'}),'image/png'))}
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej({code:'img'}),'image/jpeg',.85))}
 /* logos keep their whole shape and any see-through background */
 async function shrinkLogo(file){const im=await readImg(file);const S=256,c=document.createElement('canvas');c.width=c.height=S;const x=c.getContext('2d'),s=Math.min(S/im.width,S/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(S-w)/2,(S-h)/2,w,h);
  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej({code:'img'}),'image/png'))}
-async function saveMenu(m,ok){try{const j=await api('menu',{method:'PUT',body:m});A.menu=j.menu;M.setMenu(A.menu);if(A.page==='drinks'&&A.dtab==='drinks')drinksPane();toast(ok);return true}catch(e){if(e.code!=='auth')toast(errMsg(e),true);return false}}
+async function saveMenu(m,ok){try{const j=await api('menu',{method:'PUT',body:m});A.menu=j.menu;A.menu.extras=A.menu.extras||[];M.setMenu(A.menu);if(A.page==='drinks'&&A.dtab==='drinks')drinksPane();toast(ok);return true}catch(e){if(e.code!=='auth')toast(errMsg(e),true);return false}}
 
 /* --- add-ons, milks and sizes: edit in place, then one save --- */
 function listPane(kind){const W=A.work||(A.work=clone(A.menu)),rows=W[kind];
- const pv=(x,i)=>kind==='addons'?M.icon(x,60):kind==='milks'?`<span class="sw" style="background:${x.color||'repeating-linear-gradient(45deg,#fff 0 6px,#eee 6px 12px)'}"></span>`:`<span class="mini-cup" style="width:${18+i*6}px;height:${22+i*8}px;margin:8px auto 0;color:var(--leaf)"></span>`;
+ if(!rows)W[kind]=[];
+ const pv=(x,i)=>kind==='extras'?(x.img?`<img src="${esc(x.img)}" alt="">`:`<span class="xpv">${M.xIcon(x.ico)}</span>`):kind==='addons'?M.icon(x,60):kind==='milks'?`<span class="sw" style="background:${x.color||'repeating-linear-gradient(45deg,#fff 0 6px,#eee 6px 12px)'}"></span>`:`<span class="mini-cup" style="width:${18+i*6}px;height:${22+i*8}px;margin:8px auto 0;color:var(--leaf)"></span>`;
  const f=(i,k,label,type='text',extra='')=>`<label class="fld">${label}<input data-w="${kind}:${i}:${k}" type="${type}" value="${esc(type==='color'?(rows[i][k]||'#ffffff'):rows[i][k])}" ${extra}></label>`;
- $('#dpane').innerHTML=`<div class="rows">${rows.map((x,i)=>`<div class="irow"><span class="pv" id="pv-${i}">${pv(x,i)}</span><div><div class="g2">
+ const rowsX=W[kind];
+ $('#dpane').innerHTML=`${kind==='extras'&&!rowsX.length?'<p class="hint">ما عندك إكسترا. العميل يروح للدفع على طول. اضغط الزر تحت وأضف أول وحدة ♡</p>':''}<div class="rows">${rowsX.map((x,i)=>`<div class="irow"><span class="pv" id="pv-${i}">${pv(x,i)}</span><div><div class="g2">
  ${f(i,'ar','الاسم بالعربي','text','dir="rtl" maxlength="60"')}${f(i,'name','الاسم بالإنجليزي','text','dir="ltr" maxlength="60"')}
- ${kind==='addons'?f(i,'price','السعر (ر.س)','number','min="0" step="0.5" inputmode="decimal" dir="ltr"'):f(i,'add','زيادة على السعر (ر.س)','number','min="0" step="0.5" inputmode="decimal" dir="ltr"')}
- ${kind!=='sizes'?`<label class="fld">اللون<span class="colr"><input type="color" data-w="${kind}:${i}:color" value="${x.color||'#ffffff'}"></span></label>`:''}
+ ${kind==='addons'||kind==='extras'?f(i,'price','السعر (ر.س)','number','min="0" step="0.5" inputmode="decimal" dir="ltr"'):f(i,'add','زيادة على السعر (ر.س)','number','min="0" step="0.5" inputmode="decimal" dir="ltr"')}
+ ${kind==='extras'?`<label class="fld">الرسمة<select data-w="extras:${i}:ico">${Object.entries(ICOL).map(([v,l])=>`<option value="${v}" ${x.ico===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="fld">صورة (اختياري)<input type="file" accept="image/*" data-xi="${i}"><span class="hint" id="xup-${i}">${x.img?'<button type="button" class="lnk mut" data-d="xnoimg" data-v="'+i+'">شيل الصورة وارجع للرسمة</button>':'بدون صورة تطلع الرسمة'}</span></label>`:''}
+ ${kind!=='sizes'&&kind!=='extras'?`<label class="fld">اللون<span class="colr"><input type="color" data-w="${kind}:${i}:color" value="${x.color||'#ffffff'}"></span></label>`:''}
  ${kind==='addons'?`<label class="fld">الشكل في الكوب<select data-w="${kind}:${i}:kind">${KIND.map(([v,l])=>`<option value="${v}" ${x.kind===v?'selected':''}>${l}</option>`).join('')}</select></label>`:''}
  </div></div>${kind!=='sizes'?`<button class="lnk red del" data-d="rm" data-v="${i}">حذف</button>`:''}</div>`).join('')}</div>
- ${kind!=='sizes'?`<div style="margin-top:14px"><button class="btn" data-d="addrow">+ ${kind==='addons'?'إضافة جديدة':'نوع حليب جديد'}</button></div>`:'<p class="hint" style="margin-top:12px">الأحجام ثابتة (صغير، وسط، كبير). تقدر تغيّر أسماءها وأسعارها، وتختار لكل مشروب أحجامه من صفحة المشروب.</p>'}
+ ${kind!=='sizes'?`<div style="margin-top:14px"><button class="btn" data-d="addrow">+ ${kind==='addons'?'إضافة جديدة':kind==='extras'?'إكسترا جديد':'نوع حليب جديد'}</button></div>`:'<p class="hint" style="margin-top:12px">الأحجام ثابتة (صغير، وسط، كبير). تقدر تغيّر أسماءها وأسعارها، وتختار لكل مشروب أحجامه من صفحة المشروب.</p>'}
  <div class="savebar ${A.dirty?'':'hide'}" id="sbar"><span>عندك تغييرات ما انحفظت</span><button class="btn" data-d="undo">تراجع</button><button class="btn p" data-d="savework">حفظ التغييرات</button></div>`}
 function markDirty(){A.dirty=true;$('#sbar')?.classList.remove('hide')}
 document.addEventListener('input',e=>{const t=e.target;if(!t.dataset.w)return;const[kind,i,k]=t.dataset.w.split(':'),row=A.work[kind][+i];
  row[k]=t.type==='number'?Math.max(0,parseFloat(t.value)||0):t.value;markDirty();
- if(k==='color'||k==='kind'){const p=$('#pv-'+i);if(p&&kind==='addons')p.innerHTML=M.icon(row,60);if(p&&kind==='milks')p.firstChild.style.background=row.color}});
+ if(k==='color'||k==='kind'||k==='ico'){const p=$('#pv-'+i);if(p&&kind==='addons')p.innerHTML=M.icon(row,60);if(p&&kind==='milks')p.firstChild.style.background=row.color;if(p&&kind==='extras'&&!row.img)p.innerHTML=`<span class="xpv">${M.xIcon(row.ico)}</span>`}});
+/* an extra's own photo */
+document.addEventListener('change',async e=>{const t=e.target;if(!t.dataset.xi||!t.files[0]||!A.work)return;const i=+t.dataset.xi,row=A.work.extras[i],up=$('#xup-'+i);if(!row)return;if(up)up.textContent='جاري رفع الصورة…';
+ try{const blob=await shrink(t.files[0],true);const j=await api('images',{method:'POST',raw:blob,type:blob.type});row.img=j.url;markDirty();listPane('extras')}catch(x){if(up)up.textContent=x.code==='img'?'ما قدرنا نقرأ هالملف كصورة':errMsg(x)}});
 document.addEventListener('change',e=>{if(e.target.dataset.w)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-d]');if(!b||!$('#page')?.contains(b))return;const a=b.dataset.d,v=b.dataset.v;
  if(a==='tab'){A.dtab=v;renderDrinks()}
@@ -319,10 +339,11 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-d]')
   m.drinks=[...A.order.map(id=>by[id]).filter(Boolean),...m.drinks.filter(d=>!A.order.includes(d.id))];
   const keep=[A.order,A.orderDirty];A.order=null;A.orderDirty=false;
   if(!(await saveMenu(m,'تم حفظ الترتيب ✓ والمنيو صار بالترتيب الجديد'))){[A.order,A.orderDirty]=keep;drinksPane()}}
+ if(a==='xnoimg'){const r=A.work?.extras[+v];if(r){r.img='';markDirty();listPane('extras')}}
  if(a==='rm'){const k=A.dtab;if(A.work[k].length<=1&&k==='milks'){toast('خلّ نوع حليب واحد على الأقل',true);return}A.work[k].splice(+v,1);markDirty();listPane(k)}
- if(a==='addrow'){const k=A.dtab,id='x'+Date.now().toString(36);A.work[k].push(k==='addons'?{id,name:'New treat',ar:'إضافة جديدة',price:3,color:'#c9b3ff',kind:'topping'}:{id,name:'New milk',ar:'حليب جديد',add:2,color:'#f5ecd9'});markDirty();listPane(k);const r=$$('.irow').pop();r?.scrollIntoView({block:'center'});r?.querySelector('input')?.select()}
+ if(a==='addrow'){const k=A.dtab,id='x'+Date.now().toString(36);A.work[k].push(k==='addons'?{id,name:'New treat',ar:'إضافة جديدة',price:3,color:'#c9b3ff',kind:'topping'}:k==='extras'?{id,name:'New extra',ar:'إكسترا جديد',price:5,ico:'gift',img:''}:{id,name:'New milk',ar:'حليب جديد',add:2,color:'#f5ecd9'});markDirty();listPane(k);const r=$$('.irow').pop();r?.scrollIntoView({block:'center'});r?.querySelector('input')?.select()}
  if(a==='undo'){A.work=null;A.dirty=false;listPane(A.dtab)}
- if(a==='savework'){b.disabled=true;const m=clone(A.menu);for(const k of ['addons','milks','sizes'])m[k]=A.work[k];
+ if(a==='savework'){b.disabled=true;const m=clone(A.menu);for(const k of ['addons','milks','sizes','extras'])m[k]=A.work[k]||[];
   if(await saveMenu(m,'تم الحفظ ✓')){A.work=null;A.dirty=false;listPane(A.dtab)}else b.disabled=false}});
 addEventListener('beforeunload',e=>{if(A.dirty||A.orderDirty||A.sdirty){e.preventDefault();e.returnValue=''}});
 
@@ -380,6 +401,11 @@ function helpSteps(kind){const W=A.work||A.menu,first='.irow:first-child',w=k=>`
   {el:'.dnew',title:'مشروب جديد',body:'<p>اضغط هنا عشان تضيف مشروب جديد للمنيو.</p>'},
   {el:'[data-d=sort]',title:'ترتيب المشروبات',body:'<p>تبي مشروب يطلع أول؟ اضغط هنا ورتّبهم بالأسهم أو بالسحب.</p><p class="hx-tip">أول مشروب يطلع أول واحد في المنيو، وأول 3 يطلعون في الصفحة الرئيسية.</p>'},
   {title:'تبي نوريك كيف تضيف مشروب؟',body:'<p>نفتح لك مشروب جديد، ونشرح لك كل جزء فيه خطوة بخطوة، وأنت تشوف شكله عند العميل.</p>',extra:[{label:'إيه، وريني',p:true,fn:()=>openDrink('',{guided:true})}],finish:'لا، خلاص'}];
+ if(kind==='extras')return [
+  {title:'وش هي الإكسترا؟',body:`<p>أشياء يضيفها العميل لطلبه <b>قبل الدفع</b>: بطاقة عيد ميلاد، كوكيز، شمعة…</p><p class="hx-tip">تطلع له صفحة لحالها بعد السلة. إذا ما عندك ولا وحدة، الصفحة ما تطلع.</p>`},
+  {el:()=>$(`${first} .pv`)||$('[data-d=addrow]'),title:'الصورة',body:'<p>حط صورة لها، أو خلّها على الرسمة الجاهزة.</p>'},
+  {el:'[data-d=addrow]',title:'إكسترا جديد',body:'<p>اضغط هنا، واكتب الاسم والسعر.</p>'},
+  saveStep()];
  if(kind==='addons')return [
   {title:'وش هي الإضافات؟',body:`<p>الإضافات هي اللي يزيدها العميل على مشروبه: سيرب، بوبا، رغوة، رشّات…</p><p>العميل يشوفها كمضخات في «مكينة» تحضير المشروب. كل ضغطة على زر <b>«ضخ»</b> تزيد وحدة (لين 3)، وتنصب في الكوب قدامه.</p><div class="hx-icons">${W.addons.slice(0,4).map(a=>`<span>${M.icon(a,46)}<small>${esc(a.ar||a.name)}</small></span>`).join('')}</div>`},
   {el:`${first} .pv`,title:'صورة الإضافة',body:'<p>هذي الصورة الصغيرة تطلع للعميل على المضخة. تتلوّن باللون اللي تختاره، وشكلها يتغيّر حسب «الشكل في الكوب».</p>'},
@@ -446,50 +472,106 @@ async function saveBrand(b,ok){try{const j=await api('brand',{method:'PUT',body:
   const l=$('.ah .logo');if(l)l.innerHTML=`${M.logoHTML()}<b>${esc(M.bName(1))}</b>`;badge();if(ok)toast(ok);return true}
  catch(e){if(e.code!=='auth')toast(errMsg(e),true);return false}}
 
+/* ================= store colours =================
+   The owner picks 2 colours; every pink and green in the shop is re-tinted from them. */
+const DEF_TH={c1:'#FF8FB1',c2:'#8CC152',bg:''};
+const thOf=T=>Object.assign({},DEF_TH,T||{});
+function thPrev(T){const C=thOf(T);return M.RCT(C,`<div class="thpv" style="background:#fff6f9"><div class="thl" style="background:#ff8fb1"></div><div class="thin"><div class="thcat">${M.catSVG('happy',A.sw?.cat||A.set?.cat)}</div><div class="thtx"><b style="color:#8cc152;text-shadow:2px 2px 0 #fff,3px 4px 0 #ff8fb1">${esc(M.bName(1))}</b><span class="thrw"><span class="thch" style="background:#dff1c8;border-color:#8cc152;color:#4a8420">مفضّل ♡</span><span class="thch" style="background:#ffd3e0;border-color:#ff8fb1;color:#d92f68">جديد</span></span><span class="thbt" style="background:#ff4f86">ابدأ طلبي ♡</span></div></div><div class="thl" style="background:#8cc152"></div></div>`)}
+function themeHTML(T){const C=thOf(T);return `<div class="pal" role="group" aria-label="ألوان جاهزة">${M.PALS.map(([a,b],i)=>`<button type="button" data-th="pal" data-v="${i}" class="${a===C.c1&&b===C.c2?'on':''}" aria-label="ألوان ${i+1}"><i style="background:${a}"></i><i style="background:${b}"></i></button>`).join('')}</div>
+<div class="thcols"><label class="fld">اللون الأساسي<input type="color" data-th="c1" value="${C.c1.toLowerCase()}"></label><label class="fld">اللون الثاني<input type="color" data-th="c2" value="${C.c2.toLowerCase()}"></label><label class="fld">الخلفية<input type="color" data-th="bg" value="${(C.bg||'#FFF6F9').toLowerCase()}"></label></div>
+<label class="tgl"><input type="checkbox" data-th="bgOn" ${C.bg?'checked':''}><span>غيّر لون الخلفية بعد</span></label>
+<h4 class="bsub">كذا يطلع للعميل:</h4><div id="thpv">${thPrev(C)}</div>`}
+/* the open colour editor: {get, set} */
+let THE=null;
+function thSet(T){THE.set(T);const b=$('#thpv');if(b)b.innerHTML=thPrev(T);$$('[data-th=pal]').forEach(x=>{const p=M.PALS[+x.dataset.v];x.classList.toggle('on',p[0]===T.c1&&p[1]===T.c2)})}
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.th;if(!k||!THE)return;const T=thOf(THE.get());
+ if(k==='c1'||k==='c2')T[k]=t.value.toUpperCase();
+ if(k==='bg'){T.bg=t.value.toUpperCase();const cb=$('[data-th=bgOn]');if(cb)cb.checked=true}
+ if(k==='bgOn')T.bg=t.checked?String($('[data-th=bg]')?.value||'#FFF6F9').toUpperCase():'';
+ thSet(T)});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-th=pal]');if(!b||!THE)return;const p=M.PALS[+b.dataset.v],T=thOf(THE.get());T.c1=p[0];T.c2=p[1];
+ const a=$('[data-th=c1]'),c=$('[data-th=c2]');if(a)a.value=p[0].toLowerCase();if(c)c.value=p[1].toLowerCase();thSet(T)});
+
+/* ================= Mochi the cat: shaped with sliders, like a game's character maker ================= */
+const CSL=[['الزينة على الراس',[['accX','يمين/يسار',40,160,1],['accY','فوق/تحت',-10,130,1],['accRot','الدوران',-180,180,1],['accSize','الحجم',.4,2,.05]],'acc'],
+ ['العيون',[['eyeSize','الحجم',3,16,.5],['eyeGap','المسافة',14,46,1],['eyeY','فوق/تحت',75,125,1],['eyeH','الطول',.4,1.8,.05],['eyeTilt','الميلان',-35,35,1]]],
+ ['الفم',[['mouthW','العرض',4,24,.5],['mouthCurve','الابتسامة',-12,16,.5],['mouthY','فوق/تحت',100,145,1],['mouthRot','الميلان',-40,40,1]]],
+ ['الشوارب',[['whLen','الطول',0,50,1],['whAng','الزاوية',-25,25,1],['whY','فوق/تحت',90,135,1],['whGap','المسافة',4,20,.5],['whN','العدد',0,3,1],['whCurve','الانحناء',-14,14,.5]]],
+ ['الأذنين',[['earSize','الحجم',.6,1.5,.02],['earRot','الميلان',-30,30,1]]],
+ ['الخدود',[['blushSize','الحجم',0,24,.5],['blushOp','الوضوح',0,1,.05]]]];
+const ACCL={none:'بدون',leaf:'ورقة',bow:'فيونكة',flower:'وردة',crown:'تاج',hat:'قبعة',star:'نجمة'};
+const catNow=()=>Object.assign({},M.CAT0,A.sw?.cat||{});
+const catPv=()=>M.RCT(A.sw?.theme,M.catSVG(A.cmood||'hi',catNow()));
+function catHTML(){const C=catNow(),md=A.cmood||'hi';return `<div class="catpv"><div id="catpv">${catPv()}</div><div class="seg2 moods" role="group" aria-label="شكل الوجه">${[['hi','عادي'],['happy','مبسوط'],['wink','غمزة']].map(([k,l])=>`<button type="button" class="${md===k?'on':''}" data-cm="mood" data-v="${k}">${l}</button>`).join('')}</div></div>
+<div class="catsl">${CSL.map(([h,rows,ex])=>`<div class="csec"><h4>${h}</h4>${ex?`<div class="chips">${M.ACCS.map(a=>`<button type="button" class="chip ${C.acc===a?'on':''}" data-cm="acc" data-v="${a}">${ACCL[a]}</button>`).join('')}</div><label class="sl">اللون<input type="color" data-cat="accColor" value="${String(C.accColor||'#8CC152').toLowerCase()}"></label>`:''}${rows.map(([k,lb,mn,mx,sp])=>`<label class="sl">${lb}<input type="range" data-cat="${k}" min="${mn}" max="${mx}" step="${sp}" value="${+C[k]}"></label>`).join('')}</div>`).join('')}
+<div class="csec"><h4>الألوان</h4>${[['fur','الفرو'],['ear','داخل الأذن'],['blush','الخدود']].map(([k,lb])=>`<label class="sl">${lb}<input type="color" data-cat="${k}" value="${String(C[k]).slice(0,7).toLowerCase()}"></label>`).join('')}</div></div>
+<button type="button" class="lnk mut" data-cm="reset">رجّع موتشي زي ما كان</button>`}
+const catDraw=()=>{const p=$('#catpv');if(p)p.innerHTML=catPv();const t=$('#thpv');if(t)t.innerHTML=thPrev(A.sw?.theme)};
+document.addEventListener('input',e=>{const t=e.target,k=t.dataset.cat;if(!k||!A.sw)return;const c=A.sw.cat=Object.assign({},A.sw.cat||{});c[k]=t.type==='range'?+t.value:t.value.toUpperCase();sDirty();catDraw()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cm]');if(!b||!A.sw)return;const a=b.dataset.cm,v=b.dataset.v;
+ if(a==='mood'){A.cmood=v;$$('[data-cm=mood]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));catDraw()}
+ if(a==='acc'){A.sw.cat=Object.assign({},A.sw.cat||{},{acc:v});$$('[data-cm=acc]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));sDirty();catDraw()}
+ if(a==='reset'){A.sw.cat=null;sDirty();const s=$('#catbox');if(s)s.innerHTML=catHTML()}});
+/* the help video for phone notifications. Put the YouTube link here. */
+const NTFY_VIDEO='';
+const ytBtn=()=>NTFY_VIDEO?`<a class="ytb" href="${esc(NTFY_VIDEO)}" target="_blank" rel="noopener">${YT}ماعرفت اسويه</a>`:`<button type="button" class="ytb" data-s2="yt">${YT}ماعرفت اسويه</button>`;
+const YT='<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#FFFFFF"/></svg>';
+/* every setting, for the one save call */
+const setBody=W=>({pickup:W.pickup,delivery:W.delivery,fee:W.fee,pay:W.pay,transfer:W.transfer,logoSize:W.logoSize,loc:W.loc?{...W.loc,note:W.note??W.loc.note??''}:null,wa:W.wa||'',theme:W.theme||null,cat:W.cat||null});
+async function saveSet(part){const W=Object.assign(clone(DEF_SET),clone(A.set||{}),part);try{const j=await api('settings',{method:'PUT',body:setBody(W)});A.set=j.settings;M.setSettings(A.set);return true}catch(x){if(x.code!=='auth')toast(errMsg(x),true);return false}}
+const waOK=v=>{const d=String(v||'').replace(/\D/g,'');return !d||d.length>=9};
+
 /* ================= first-time setup =================
    A new store is asked for its name and logo, then walked through adding its first drink. */
 function runWizard(){$$('.wiz').forEach(x=>x.remove());
- const b={name:A.brand.name||'',ar:A.brand.ar||'',logo:A.brand.logo||''},Z={step:0,drink:null};
+ const b={name:A.brand.name||'',ar:A.brand.ar||'',logo:A.brand.logo||''},Z={step:0,drink:null,theme:thOf(A.set?.theme),wa:A.set?.wa||''};
  const el=document.createElement('div');el.className='wiz';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','تجهيز المحل');
  document.body.appendChild(el);document.body.style.overflow='hidden';
- const steps=['اسم المحل','الشعار','أول مشروب'];
+ const steps=['اسم المحل','الشعار','الألوان','الواتساب','أول مشروب'];
  const head=()=>`<ol class="wsteps">${steps.map((s,i)=>`<li class="${Z.step===i+1?'on':Z.step>i+1?'done':''}"><i>${Z.step>i+1?'✓':i+1}</i>${s}</li>`).join('')}</ol>`;
  const card=d=>{const m0=A.menu.milks.find(m=>m.color);return `<div class="pvrow wcard"><figure><div class="pvcard"><img src="${d.img||M.drinkArt(d,0)}" alt=""><div class="pvinfo"><b>${esc(d.ar||d.name)}</b><span>${esc(d.descAr||d.desc)}</span><span class="price">${money(fromPrice(d))}</span></div></div><figcaption>في المنيو</figcaption></figure><figure><div class="pvcup">${sampleCup({drink:d,milks:m0?[m0]:[],milk:m0?.id||null})}</div><figcaption>لما يحضّره</figcaption></figure></div>`};
  const draw=()=>{const s=Z.step;let h='';
-  if(s===0)h=`<div class="wbox wcenter">${M.catSVG('happy')}<h1>أهلاً فيك! ♡</h1><p>هذي لوحة التحكم حقت محلك. خلنا نجهّزه سوا في 3 خطوات بسيطة:</p>
+  if(s===0)h=`<div class="wbox wcenter">${M.catSVG('happy')}<h1>أهلاً فيك! ♡</h1><p>هذي لوحة التحكم حقت محلك. خلنا نجهّزه سوا في ${steps.length} خطوات بسيطة:</p>
 <ol class="wlist">${steps.map((x,i)=>`<li><i>${i+1}</i>${x}</li>`).join('')}</ol><button class="btn p big" data-z="next">يلا نبدأ ←</button></div>`;
   if(s===1)h=`<div class="wbox">${head()}<h2>وش اسم محلك؟</h2><p class="hint">يطلع فوق في كل صفحة، وفي العنوان الكبير بالصفحة الرئيسية، وفي رسائل الواتساب للعملاء.</p>${brandForm(b,{logo:false})}
 <div class="wnav"><button class="btn" data-z="back">→ رجوع</button><button class="btn p" data-z="next">التالي ←</button></div></div>`;
   if(s===2)h=`<div class="wbox">${head()}<h2>حط شعار محلك</h2>${shopUrl()?`<div class="wlink">صار لمحلك رابط ♡ أرسله لعملائك عشان يطلبون منه:<a href="${shopUrl()}" target="_blank" rel="noopener" dir="ltr">${esc(shopShown())}</a></div>`:''}<p class="hint">الشعار يطلع جنب اسم المحل فوق كل صفحة، وعلى أيقونة الموقع في المتصفح. الصور المربعة أو الدائرية تطلع أحلى.</p>${brandForm(b,{name:false})}
 <div class="wnav"><button class="btn" data-z="back">→ رجوع</button><button class="btn p" data-z="next">${b.logo?'التالي ←':'تخطَّ، بحطه بعدين ←'}</button></div></div>`;
-  if(s===3)h=`<div class="wbox">${head()}<h2>أضف أول مشروب ♡</h2><p>بنفتح لك صفحة المشروب، ونشرح لك كل جزء فيها خطوة بخطوة. وأنت تكتب، تشوف شكل مشروبك عند العميل على طول. مثلاً كذا:</p>
+  if(s===3)h=`<div class="wbox">${head()}<h2>اختار ألوان محلك</h2><p class="hint">اختار ألوان جاهزة أو لونين من عندك. <mark class="hl">تتغيّر متى ما تبي</mark> من «الإعدادات».</p>${themeHTML(Z.theme)}
+<div class="wnav"><button class="btn" data-z="back">→ رجوع</button><button class="btn p" data-z="next">التالي ←</button></div></div>`;
+  if(s===4)h=`<div class="wbox">${head()}<h2>رقم واتساب المحل</h2><p class="hint">يطلع للعميل زر <mark class="hl">«كلّم المحل واتساب»</mark> بعد ما يطلب.</p><label class="fld">رقم الواتساب<input data-zw dir="ltr" inputmode="tel" maxlength="20" placeholder="05x xxx xxxx" value="${esc(Z.wa)}"></label><p class="lerr" data-zw-err></p>
+<div class="wnav"><button class="btn" data-z="back">→ رجوع</button><button class="btn p" data-z="next">${Z.wa?'التالي ←':'تخطَّ، بحطه بعدين ←'}</button></div></div>`;
+  if(s===5)h=`<div class="wbox">${head()}<h2>أضف أول مشروب ♡</h2><p>بنفتح لك صفحة المشروب، ونشرح لك كل جزء فيها خطوة بخطوة. وأنت تكتب، تشوف شكل مشروبك عند العميل على طول. مثلاً كذا:</p>
 ${card(A.menu.drinks[0])}
 ${isDemo()?'<p class="wnote">المشروبات اللي في المنيو الحين أمثلة بس. أول ما تحفظ مشروبك، نشيلها ويبقى مشروبك.</p>':''}
 <div class="wnav"><button class="btn" data-z="back">→ رجوع</button><button class="btn p big" data-z="drink">يلا، أضيف مشروبي ←</button></div>
 <button class="lnk mut wskip" data-z="skip">${isDemo()?'بعدين، خلّ المشروبات التجريبية الحين':'عندي مشروبات من قبل، تخطَّ'}</button></div>`;
-  if(s===4)h=`<div class="wbox wcenter">${M.catSVG('happy')}<h1>محلك جاهز! ♡</h1>${Z.drink?`<p>مشروبك صار في المنيو، وكذا يشوفه العميل:</p>${card(Z.drink)}`:''}
-<ul class="wtips"><li><b>ترتيب المشروبات:</b> من «المشروبات» اضغط «ترتيب المشروبات».</li><li><b>الإضافات والحليب والأحجام:</b> فيها أمثلة جاهزة. افتح أي واحد منها واضغط الزر الأصفر الكبير، ونشرح لك كيف تعدّلها.</li><li><b>اسم المحل والشعار:</b> تغيّرها متى ما تبي من «الحساب».</li><li><b>الاستلام والتوصيل والدفع وموقع المحل وحجم الشعار:</b> من «الإعدادات».</li><li><b>الطلبات:</b> توصلك في «الطلبات» مع صوت تنبيه.</li></ul>
+  if(s===6)h=`<div class="wbox wcenter">${M.catSVG('happy')}<h1>محلك جاهز! ♡</h1>${Z.drink?`<p>مشروبك صار في المنيو، وكذا يشوفه العميل:</p>${card(Z.drink)}`:''}
+<ul class="wtips"><li><b>ترتيب المشروبات:</b> من «المشروبات» اضغط «ترتيب المشروبات».</li><li><b>الإضافات والحليب والأحجام:</b> فيها أمثلة جاهزة. افتح أي واحد منها واضغط الزر الأصفر الكبير، ونشرح لك كيف تعدّلها.</li><li><b>اسم المحل والشعار:</b> تغيّرها متى ما تبي من «الحساب».</li><li><b>الألوان، موتشي القطو، الواتساب، الدفع والتوصيل:</b> من «الإعدادات».</li><li><b>الإكسترا</b> (بطاقة، كوكيز…): من «المشروبات» ← «الإكسترا».</li><li><b>الطلبات:</b> توصلك في «الطلبات» مع صوت تنبيه.</li></ul>
 ${shopUrl()?`<div class="wlink">رابط متجرك:<a href="${shopUrl()}" target="_blank" rel="noopener" dir="ltr">${esc(shopShown())}</a></div>`:''}<div class="wnav"><a class="btn" href="${shopUrl()}" target="_blank" rel="noopener">افتح المتجر وشوفه ↗</a><button class="btn p big" data-z="finish">ابدأ ♡</button></div></div>`;
-  el.innerHTML=h;el.scrollTop=0;
+  el.innerHTML=h;el.scrollTop=0;THE=s===3?{get:()=>Z.theme,set:T=>{Z.theme=T}}:null;
   if(s===1)setTimeout(()=>$('[data-b=ar]',el)?.focus(),60);else el.querySelector('.btn.p')?.focus({preventScroll:true})};
  bindBrand(el,b,draw);
- const done=async()=>{if(await saveBrand({...b,done:true})){Z.step=4;draw()}};
+ const done=async()=>{if(await saveBrand({...b,done:true})){Z.step=6;draw()}};
+ el.addEventListener('input',e=>{if(e.target.matches('[data-zw]')){Z.wa=e.target.value.trim();const n=$('[data-z=next]',el);if(n)n.textContent=Z.wa?'التالي ←':'تخطَّ، بحطه بعدين ←'}});
  el.addEventListener('click',async e=>{const t=e.target.closest('[data-z]');if(!t)return;const a=t.dataset.z;
   if(a==='back'){Z.step--;draw()}
   if(a==='next'){if(Z.step===1&&!brandOK(b,el))return;
    /* saving the name here is what gives the store its link */
    if(Z.step===1){t.disabled=true;if(!(await saveBrand(b))){t.disabled=false;return}}
    if(Z.step===2){if(b.busy){toast('انتظر لين يخلص رفع الشعار');return}t.disabled=true;if(!(await saveBrand(b))){t.disabled=false;return}}
+   if(Z.step===3){t.disabled=true;if(!(await saveSet({theme:Z.theme}))){t.disabled=false;return}}
+   if(Z.step===4){if(!waOK(Z.wa)){$('[data-zw-err]',el).textContent='الرقم ناقص. اكتبه زي كذا: 05x xxx xxxx';return}t.disabled=true;if(!(await saveSet({wa:Z.wa}))){t.disabled=false;return}}
    Z.step++;draw()}
   if(a==='drink'){openDrink('',{guided:true,onDone:d=>{document.body.style.overflow='hidden';if(d){Z.drink=d;done()}else toast('ما انحفظ المشروب. اضغط الزر وجرّب مرة ثانية ♡')}})}
   if(a==='skip')done();
-  if(a==='finish'){el.remove();document.body.style.overflow='';if(Z.drink){A.dtab='drinks';location.hash='#drinks';route()}}});
+  if(a==='finish'){THE=null;el.remove();document.body.style.overflow='';if(Z.drink){A.dtab='drinks';location.hash='#drinks';route()}}});
  draw()}
 
 /* ================= the visual text editor =================
    The real shop page runs inside a frame in "edit" mode. Every text in it is tagged, so each one gets a box
    beside the page with an arrow pointing at it. Typing changes the frame straight away; customers only see it after "نشر". */
-const STATES=[['land','الصفحة الرئيسية'],['drink','اختيار المشروب'],['machine','تحضير المشروب'],['cart','السلة'],['pickup','الطلب: استلام'],['delivery','الطلب: توصيل'],['done','بعد إرسال الطلب'],['msgs','رسائل تظهر أحياناً'],['wa','رسائل واتساب']];
+const STATES=[['land','الصفحة الرئيسية'],['drink','اختيار المشروب'],['machine','تحضير المشروب'],['cart','السلة'],['extras','الإكسترا'],['pickup','الطلب: استلام'],['delivery','الطلب: توصيل'],['done','بعد إرسال الطلب'],['msgs','رسائل تظهر أحياناً'],['wa','رسائل واتساب']];
 const E={st:'land',lang:'ar',draft:ls.get('mm-tdraft',{}),T:[],built:'',h:800,active:null,ready:false};
 const li=()=>E.lang==='ar'?1:0;
 const orig=(k,i)=>(M.TX[k]||['',''])[i];
@@ -771,11 +853,11 @@ function couponSteps(){return [
 
 /* ================= store settings: logo size, pickup/delivery, payment, location ================= */
 const PAYICO={cash:'💵',card:'💳',transfer:'🏦',applepay:''};
-const DEF_SET={pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1};
+const DEF_SET={pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
 const SIZES=[['صغير',.8],['وسط',1],['كبير',1.3]];
-function renderSettings(){const W=A.sw||(A.sw=Object.assign(clone(DEF_SET),clone(A.set||{}),{note:A.set?.loc?.note||''}));
+function renderSettings(){const W=A.sw||(A.sw=Object.assign(clone(DEF_SET),clone(A.set||{}),{note:A.set?.loc?.note||''}));THE=null;
  const mode=W.pickup&&W.delivery?'both':W.delivery?'delivery':'pickup';
- page().innerHTML=`<div class="ph1"><h1>إعدادات المحل</h1><p>كيف يستلم العميل طلبه، وكيف يدفع، ووين محلك، وحجم الشعار. عدّل اللي تبي، وبعدين اضغط «حفظ الإعدادات».</p></div>
+ page().innerHTML=`<div class="ph1"><h1>إعدادات المحل</h1><p>عدّل اللي تبي، وبعدين اضغط <mark class="hl">«حفظ الإعدادات»</mark>.</p></div>
 <button class="helpb" data-s2="help">${ICO.help}<span><b>كيف تستخدم الإعدادات؟</b><small>اضغط هنا ونشرح لك كل شي خطوة بخطوة</small></span><i aria-hidden="true">←</i></button>
 <div class="setg">
 <section class="sec" id="s-modes"><h3><i>1</i>كيف يستلم العميل طلبه؟</h3><p class="hint">العميل يشوف بس الطريقة اللي تختارها.</p>
@@ -795,9 +877,13 @@ function renderSettings(){const W=A.sw||(A.sw=Object.assign(clone(DEF_SET),clone
 <div class="lsz"><div class="seg2" role="group" aria-label="حجم الشعار">${SIZES.map(([l,v])=>`<button type="button" data-s2="lsz" data-v="${v}" class="${Math.abs(W.logoSize-v)<.01?'on':''}">${l}</button>`).join('')}</div>
 <label class="lrange"><span>أصغر</span><input type="range" min="0.7" max="1.6" step="0.05" data-s2="logoSize" value="${W.logoSize}" aria-label="حجم الشعار"><span>أكبر</span></label></div>
 <h4 class="bsub">كذا يطلع للعميل:</h4><div id="lgprev"></div></section>
-<section class="sec" id="s-ntfy"><h3><i>5</i>تنبيهات على جوالك</h3><p class="hint">يوصلك تنبيه على الجوال مع كل طلب جديد، ولما عميل يقول إنه برا المحل، حتى لو لوحة التحكم مسكّرة. نستخدم تطبيق مجاني اسمه <b dir="ltr">ntfy</b>.</p><div id="ntbox"><p class="hint">لحظة…</p></div></section>
+<section class="sec" id="s-ntfy"><h3><i>5</i>تنبيهات على جوالك</h3><p class="hint">تنبيه مع <mark class="hl">كل طلب جديد</mark>، حتى لو الصفحة مسكّرة. بتطبيق مجاني اسمه <b dir="ltr">ntfy</b>.</p>${ytBtn()}<div id="ntbox"><p class="hint">لحظة…</p></div></section>
+<section class="sec" id="s-wa"><h3><i>6</i>واتساب المحل</h3><p class="hint">بعد الطلب يطلع للعميل زر <mark class="hl">«كلّم المحل واتساب»</mark>.</p><label class="fld">رقم الواتساب<input data-s2="wa" dir="ltr" inputmode="tel" maxlength="20" placeholder="05x xxx xxxx" value="${esc(W.wa||'')}"></label><p class="lerr" id="waerr"></p></section>
+<section class="sec" id="s-theme"><h3><i>7</i>ألوان المحل</h3><p class="hint">كل <mark class="hl">الوردي والأخضر</mark> في المتجر يتلوّن بألوانك.</p>${themeHTML(W.theme)}</section>
+<section class="sec" id="s-cat"><h3><i>8</i>موتشي القطو</h3><p class="hint">حرّك الأشرطة وشكّله <mark class="hl">زي ما تبي</mark>.</p><div id="catbox">${catHTML()}</div></section>
 </div>
 <div class="savebar ${A.sdirty?'':'hide'}" id="ssbar"><span>عندك تغييرات ما انحفظت</span><button class="btn" data-s2="undo">تراجع</button><button class="btn p" data-s2="save">حفظ الإعدادات</button></div>`;
+ THE={get:()=>A.sw?.theme,set:T=>{if(A.sw){A.sw.theme=T;sDirty()}}};
  logoPrev();locPrev();initMap();ntDraw();ntLoad()}
 function sDirty(){A.sdirty=true;$('#ssbar')?.classList.remove('hide')}
 function logoPrev(){const W=A.sw,b=$('#lgprev');if(!b)return;b.innerHTML=brandPreview({name:A.brand.name||'',ar:A.brand.ar||'',logo:A.brand.logo||''});b.firstElementChild.style.setProperty('--lgs',W.logoSize);
@@ -828,11 +914,13 @@ document.addEventListener('input',e=>{const t=e.target;if(!A.sw||!$('#page')?.co
  const k=t.dataset.s2;if(!k)return;
  if(k==='fee'){W.fee=Math.max(0,parseFloat(t.value)||0);sDirty()}
  if(k==='transfer'){W.transfer=t.value;sDirty()}
+ if(k==='wa'){W.wa=t.value.trim();$('#waerr').textContent='';sDirty()}
  if(k==='note'){W.note=t.value;sDirty();locPrev()}
  if(k==='logoSize'){W.logoSize=+t.value;sDirty();logoPrev()}});
 document.addEventListener('change',e=>{if(e.target.name==='smode'||e.target.dataset?.pay)e.target.dispatchEvent(new Event('input',{bubbles:true}))});
 document.addEventListener('click',async e=>{const b=e.target.closest('[data-s2]');if(!b||!$('#page')?.contains(b)||b.tagName==='INPUT'||b.tagName==='TEXTAREA')return;const a=b.dataset.s2,W=A.sw;if(!W)return;
  if(a==='help')return tour(settingSteps());
+ if(a==='yt'){toast('فيديو الشرح بيكون جاهز قريباً ♡');return}
  if(a==='lsz'){W.logoSize=+b.dataset.v;$('[data-s2=logoSize]').value=W.logoSize;sDirty();logoPrev()}
  if(a==='noloc'){W.loc=null;if(MAP.mk){MAP.mk.remove();MAP.mk=null}sDirty();locPrev()}
  if(a==='here'){const er=$('#locerr');if(!navigator.geolocation){er.textContent='جهازك ما يقدر يحدد الموقع. الصق رابط قوقل ماب بدالها.';return}b.disabled=true;er.textContent='';
@@ -842,7 +930,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-s2]'
   if(c&&Number.isFinite(c.lat)){setLoc(c.lat,c.lng,true);$('#maplink').value='';toast('تم ✓ شيك إن الدبوس على المحل')}else er.textContent='ما لقينا الموقع في هذا الرابط. جرّب تضغط على مكان المحل في الخريطة.'}
  if(a==='undo'){A.sw=null;A.sdirty=false;renderSettings()}
  if(a==='save'){if(!W.pay.length){$('#payerr').textContent='لازم تختار طريقة دفع وحدة على الأقل';$('#s-pay').scrollIntoView({block:'center',behavior:'smooth'});return}
-  b.disabled=true;const body={pickup:W.pickup,delivery:W.delivery,fee:W.fee,pay:W.pay,transfer:W.transfer,logoSize:W.logoSize,loc:W.loc?{...W.loc,note:W.note}:null};
+  if(!waOK(W.wa)){$('#waerr').textContent='الرقم ناقص. اكتبه زي كذا: 05x xxx xxxx';$('#s-wa').scrollIntoView({block:'center',behavior:'smooth'});return}
+  b.disabled=true;const body=setBody(W);
   try{const j=await api('settings',{method:'PUT',body});A.set=j.settings;M.setSettings(A.set);A.sw=null;A.sdirty=false;renderSettings();toast('تم الحفظ ✓ والعملاء يشوفون التغيير الحين')}
   catch(x){b.disabled=false;if(x.code!=='auth')toast(errMsg(x),true)}}});
 /* ---------- phone notifications (ntfy). Saved on their own, right away, apart from «حفظ الإعدادات». ---------- */
