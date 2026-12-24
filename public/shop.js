@@ -131,12 +131,12 @@ if(!LIB&&!EDIT){const m=document.querySelector('meta[name=viewport]');if(m&&inne
 
 /* ================= how the store takes orders (set by the owner in the admin) ================= */
 const PAYS=['cash','transfer'];
-let SET={pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
+let SET={pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,look:null,cat:null};
 const modesOn=()=>{const m=['pickup','delivery'].filter(k=>SET[k]);return m.length?m:['pickup']};
 const paysOn=()=>{const p=PAYS.filter(k=>(SET.pay||[]).includes(k));return p.length?p:['cash']};
 /* the logo is drawn at the size the owner picked, everywhere it shows */
 const setLogoSize=n=>{n=Math.min(1.6,Math.max(.7,+n||1));document.documentElement.style.setProperty('--lgs',String(n))};
-function setSettings(s){SET=Object.assign({pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null},s||{});setLogoSize(SET.logoSize);setTheme(SET.theme)}
+function setSettings(s){SET=Object.assign({pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,look:null,cat:null},s||{});setLogoSize(SET.logoSize);setTheme(SET.theme);setLook(SET.look)}
 /* ================= store colours: the template's pinks and greens are re-tinted from the owner's two colours =================
    Only lowercase #hex colours are re-tinted. Colours the owner picked for drinks, milks and add-ons are kept in CAPITALS so they stay as picked. */
 const hx2hsl=h=>{h=String(h).replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S2=0;if(mx!==mn){const d=mx-mn;S2=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return [H,S2*100,l*100]};
@@ -163,6 +163,25 @@ async function themeCSS(){const n=++cssN,link=document.querySelector('link[href=
  if(!st){st=document.createElement('style');st.id='thcss';document.head.appendChild(st)}st.textContent=RC(CSS0);if(link)link.disabled=true;
  const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content=TH.bg||RC('#fff6f9');wallDraw()}
 let wallDraw=()=>{};
+/* ================= the store's heading font and background (null: the template's own) =================
+   Only headings and the shop's name change font; buttons, prices and small text stay in the clear one.
+   A font is downloaded only by a shop that uses it. */
+const FONTS={sig:{l:'توقيع',f:'"Nothing You Could Do","Aref Ruqaa"',g:'Nothing+You+Could+Do&family=Aref+Ruqaa:wght@400;700',thin:true},
+ play:{l:'خط يد',f:'"Playpen Sans Arabic"',g:'Playpen+Sans+Arabic:wght@400;700'},
+ messiri:{l:'أنيق',f:'"El Messiri"',g:'El+Messiri:wght@500;700'},
+ readex:{l:'عصري',f:'"Readex Pro"',g:'Readex+Pro:wght@500;700'},
+ lemonada:{l:'مرح',f:'"Lemonada"',g:'Lemonada:wght@500;700'}};
+const loadFonts=ids=>ids.forEach(k=>{if(!FONTS[k]||document.getElementById('gf-'+k))return;const l=document.createElement('link');l.id='gf-'+k;l.rel='stylesheet';l.href=`https://fonts.googleapis.com/css2?family=${FONTS[k].g}&display=swap`;document.head.appendChild(l)});
+/* the CSS background for a look; '' keeps the template's dots */
+const lookBg=(K,T)=>{const c=(v,d)=>HEXC.test(v||'')?v:d;if(!K)return '';
+ if(K.bg==='stripes'){const a=c(K.s1,'#FED8D7'),b=c(K.s2,'#D1A1A1');return `repeating-linear-gradient(90deg,${a} 0 22px,${b} 22px 36px)`}
+ if(K.bg==='image'&&/^\/img\/[a-z0-9-]{8,80}$/.test(K.img||''))return `url("${K.img}") center/cover no-repeat`;
+ if(K.bg==='plain')return T&&HEXC.test(T.bg||'')?T.bg:RCT(T,'#fff6f9');
+ return ''};
+function setLook(K){if(LIB)return;const h=document.documentElement,F=FONTS[K?.font],bg=lookBg(K,SET.theme);
+ if(F){loadFonts([K.font]);h.style.setProperty('--fh',F.f)}
+ h.classList.toggle('lkf',!!F);h.classList.toggle('lkthin',!!F?.thin);
+ h.style.setProperty('--lkbg',bg);h.classList.toggle('lkb',!!bg);h.classList.toggle('lkbusy',!!bg&&K.bg!=='plain')}
 /* the store's pin: a little map and buttons that open the phone's maps app */
 const mapLinks=l=>({g:`https://www.google.com/maps/search/?api=1&query=${l.lat},${l.lng}`,a:`https://maps.apple.com/?ll=${l.lat},${l.lng}&q=${encodeURIComponent(bName(LANG==='ar'?1:0))}`});
 /* a still map: the few map squares around the pin, drawn right on the page */
@@ -340,7 +359,7 @@ const imgOf=(d,i=STORE.drinks.indexOf(d))=>d.img||drinkArt(d,i);
 const BAG=`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 11h18l-2 16H9z" fill="#ffd3e0" stroke="${L}" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 11V9a4 4 0 0 1 8 0v2" fill="none" stroke="${L}" stroke-width="2.5" stroke-linecap="round"/><path d="M13 19q3 3 6 0" fill="none" stroke="${L}" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
 /* the admin page borrows these */
-window.MM={TX,TOKENS,esc,drinkArt,icon,cupSVG,catSVG,CAT0,ACCS,ICOS,xIcon,PALS,RCT,waIntl,WA_SVG,LOGO,logoHTML,pawSVG,waText,moneyL,numStr,orderNo,bName,halves,DEF_NAME,cpCode,
+window.MM={TX,TOKENS,esc,drinkArt,icon,cupSVG,catSVG,CAT0,ACCS,ICOS,xIcon,PALS,RCT,FONTS,loadFonts,lookBg,waIntl,WA_SVG,LOGO,logoHTML,pawSVG,waText,moneyL,numStr,orderNo,bName,halves,DEF_NAME,cpCode,
  SLUG,API,lsGet,lsSet,setTexts:o=>{OV=o||{}},setMenu:m=>{STORE=m},setBrand,getBrand:()=>BRAND,rawL,lum,onC,setSettings,setLogoSize,mapLinks,mapEmbed,PAYS};
 if(LIB){/* library only */}else{
 
@@ -385,8 +404,8 @@ function heroPic(){const ds=STORE.drinks,ph=ds.filter(d=>d.img);if(!ph.length)re
  return `<button class="bigcup bigpicb" data-act="peekmenu" data-a="${ds.indexOf(d)}" aria-label="${esc(nm(d))}"><img class="bigpic" src="${esc(d.img)}" alt="${esc(nm(d))}"></button>`}
 /* "want a store like this?": normal on the home page, very quiet on the order page */
 const promo=q=>`<div class="promo ${q?'q':''}"><span${X('promo')}>${t('promo')}</span><a class="wa" href="https://wa.me/966576041294" target="_blank" rel="noopener">${WA_SVG}<span dir="ltr">+966 57 604 1294</span></a></div>`;
-function landView(){const ds=STORE.drinks,L=recentPickup();return `
-${L?`<div class="lastbar"><div><b>${t('myOrder',{order:`<bdi dir="ltr">${esc(orderNo(L.no))}</bdi>`})}</b><button class="lnk" data-act="myorder">${t('seeOrder')}</button></div>${outBtn(L)}</div>`:''}
+function landView(){const ds=STORE.drinks,LO=recentPickup();return `
+${LO?`<div class="lastbar"><div><b>${t('myOrder',{order:`<bdi dir="ltr">${esc(orderNo(LO.no))}</bdi>`})}</b><button class="lnk" data-act="myorder">${t('seeOrder')}</button></div>${outBtn(LO)}</div>`:''}
 <div class="lace"></div>
 <div class="ticker"><div${X('tick1')}>${t('tick1').repeat(4)}</div></div>
 <section class="hero ging">

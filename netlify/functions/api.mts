@@ -158,6 +158,15 @@ function cleanTheme(t: any) {
   if (!t || !HEX6.test(t.c1) || !HEX6.test(t.c2)) return null;
   return { c1: t.c1.toUpperCase(), c2: t.c2.toUpperCase(), bg: HEX6.test(t.bg) ? t.bg.toUpperCase() : "" };
 }
+/* the shop's heading font and the background behind the page and the home banner. The names match FONTS and BGS in shop.js. */
+const FONTS = ["sig", "play", "messiri", "readex", "lemonada"], BGS = ["dots", "plain", "stripes", "image"];
+function cleanLook(k: any) {
+  if (!k) return null;
+  const img = IMG.test(k.img) ? k.img : "";
+  const bg = BGS.includes(k.bg) && (k.bg !== "image" || img) ? k.bg : "dots";
+  const hex = (v: any, d: string) => (HEX6.test(v) ? v.toUpperCase() : d);
+  return { font: FONTS.includes(k.font) ? k.font : "", bg, s1: hex(k.s1, "#FED8D7"), s2: hex(k.s2, "#D1A1A1"), img: bg === "image" ? img : "" };
+}
 /* the cat mascot, as the owner shaped it with sliders. Anything left out keeps the default look. */
 const CATN: Record<string, [number, number]> = {
   accX: [40, 160], accY: [-10, 130], accRot: [-180, 180], accSize: [0.4, 2], eyeSize: [3, 16], eyeGap: [14, 46], eyeY: [75, 125],
@@ -198,7 +207,7 @@ function cleanSettings(s: any) {
     loc, logoSize: Number.isFinite(size) ? Math.min(1.6, Math.max(0.7, Math.round(size * 100) / 100)) : 1,
     /* the store's WhatsApp number, for the customer's "message the shop" button after ordering */
     wa: str(s?.wa, 24).replace(/[^\d+]/g, ""),
-    theme: cleanTheme(s?.theme), cat: cleanCat(s?.cat),
+    theme: cleanTheme(s?.theme), look: cleanLook(s?.look), cat: cleanCat(s?.cat),
   };
 }
 async function getSettings() {

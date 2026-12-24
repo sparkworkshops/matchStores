@@ -496,7 +496,7 @@ function themeHTML(T){const C=thOf(T);return `<div class="pal" role="group" aria
 <h4 class="bsub">كذا يطلع للعميل:</h4><div id="thpv">${thPrev(C)}</div>`}
 /* the open colour editor: {get, set} */
 let THE=null;
-function thSet(T){THE.set(T);const b=$('#thpv');if(b)b.innerHTML=thPrev(T);$$('[data-th=pal]').forEach(x=>{const p=M.PALS[+x.dataset.v];x.classList.toggle('on',p[0]===T.c1&&p[1]===T.c2)})}
+function thSet(T){THE.set(T);const b=$('#thpv');if(b)b.innerHTML=thPrev(T);const lp=$('#lkpv');if(lp)lp.innerHTML=lookPrev();$$('[data-th=pal]').forEach(x=>{const p=M.PALS[+x.dataset.v];x.classList.toggle('on',p[0]===T.c1&&p[1]===T.c2)})}
 document.addEventListener('input',e=>{const t=e.target,k=t.dataset.th;if(!k||!THE)return;const T=thOf(THE.get());
  if(k==='c1'||k==='c2')T[k]=t.value.toUpperCase();
  if(k==='bg'){T.bg=t.value.toUpperCase();const cb=$('[data-th=bgOn]');if(cb)cb.checked=true}
@@ -504,6 +504,36 @@ document.addEventListener('input',e=>{const t=e.target,k=t.dataset.th;if(!k||!TH
  thSet(T)});
 document.addEventListener('click',e=>{const b=e.target.closest('[data-th=pal]');if(!b||!THE)return;const p=M.PALS[+b.dataset.v],T=thOf(THE.get());T.c1=p[0];T.c2=p[1];
  const a=$('[data-th=c1]'),c=$('[data-th=c2]');if(a)a.value=p[0].toLowerCase();if(c)c.value=p[1].toLowerCase();thSet(T)});
+
+/* ================= heading font and background ================= */
+const DEF_LK={font:'',bg:'dots',s1:'#FED8D7',s2:'#D1A1A1',img:''};
+const lkOf=()=>Object.assign({},DEF_LK,A.sw?.look||{});
+const BGL={dots:'الأساسية',plain:'سادة',stripes:'مخطّطة',image:'صورتي'};
+const lkFont=k=>M.FONTS[k]?`font-family:${esc(M.FONTS[k].f)},'Baloo Bhaijaan 2',cursive`:'';
+function lookPrev(){const K=lkOf(),T=A.sw?.theme,F=M.FONTS[K.font],busy=K.bg==='stripes'||(K.bg==='image'&&K.img);
+ const bg=M.lookBg(K,T)||M.RCT(thOf(T),'radial-gradient(#ffc4d6 2px,transparent 2.6px) 0 0/16px 16px,#fff6f9');
+ const nm=x=>`<b style="${lkFont(K.font)};${F?.thin?M.RCT(T,'color:#4a8420'):M.RCT(T,'color:#8cc152;text-shadow:2px 2px 0 #fff,3px 4px 0 #ff8fb1')}">${esc(x)}</b>`;
+ return `<div class="lkpv" style="background:${esc(bg)}"><div class="${busy?'lab':''}">${nm(M.bName(1))}${M.bName(0)!==M.bName(1)?nm(M.bName(0)):''}</div><span class="thbt" style="${M.RCT(T,'background:#ff4f86')}">ابدأ طلبي ♡</span></div>`}
+function lookHTML(){const K=lkOf();M.loadFonts(Object.keys(M.FONTS));return `<h4 class="bsub">خط العناوين</h4><div class="lkfs" role="group" aria-label="خط العناوين">${[['','الأساسي'],...Object.entries(M.FONTS).map(([k,f])=>[k,f.l])].map(([k,l])=>`<button type="button" data-lk="font" data-v="${k}" class="${K.font===k?'on':''}" aria-pressed="${K.font===k}"><b style="${lkFont(k)}">${esc(M.bName(1))}</b><small>${l}</small></button>`).join('')}</div><p class="hint">الأزرار والأسعار تبقى بالخط الواضح عشان تنقرأ بسهولة.</p>
+<h4 class="bsub">الخلفية</h4><div class="seg2" role="group" aria-label="الخلفية">${Object.entries(BGL).map(([k,l])=>`<button type="button" data-lk="bg" data-v="${k}" class="${K.bg===k?'on':''}" aria-pressed="${K.bg===k}">${l}</button>`).join('')}</div>
+${K.bg==='stripes'?`<div class="thcols lk2"><label class="fld">اللون الأول<input type="color" data-lkc="s1" value="${K.s1.toLowerCase()}"></label><label class="fld">اللون الثاني<input type="color" data-lkc="s2" value="${K.s2.toLowerCase()}"></label></div>`:''}
+${K.bg==='image'?`<div class="lkup"><label class="btn ${K.img?'':'p'}">${ICO.cam}<span>${K.img?'غيّر الصورة':'اختر صورة الخلفية'}</span><input type="file" accept="image/*" data-lkf class="hide"></label><p class="hint">صورة بالطول وبدون كتابة تطلع أحلى. نصغّرها لك عشان المتجر يفتح بسرعة.</p></div>`:''}
+<p class="lerr" id="lkerr" role="alert"></p><p class="hint">تطلع ورا الصفحة وفي أول الصفحة الرئيسية. المنيو والطلب يبقون بخلفية سادة.</p>
+<h4 class="bsub">كذا يطلع للعميل:</h4><div id="lkpv">${lookPrev()}</div>`}
+const lookDraw=()=>{const b=$('#lookbox');if(b)b.innerHTML=lookHTML()};
+function lkSet(p){A.sw.look=Object.assign(lkOf(),p);sDirty()}
+/* a background is shown full screen, so it is kept larger than a drink photo but still light to download */
+async function shrinkBg(file){const im=await readImg(file),s=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));
+ const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
+ const out=(t,q)=>new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej({code:'img'}),t,q));let b;
+ /* browsers that can't write WebP answer with a PNG: those get a JPEG */
+ for(const q of [.75,.6,.45]){b=await out('image/webp',q);if(b.type!=='image/webp')b=await out('image/jpeg',q);if(b.size<=300000)break}
+ return b}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lk]');if(!b||!A.sw)return;const k=b.dataset.lk,v=b.dataset.v;lkSet({[k]:v});lookDraw();$(`[data-lk="${k}"][data-v="${v}"]`)?.focus({preventScroll:true})});
+document.addEventListener('input',e=>{const k=e.target.dataset?.lkc;if(!k||!A.sw)return;lkSet({[k]:e.target.value.toUpperCase()});const p=$('#lkpv');if(p)p.innerHTML=lookPrev()});
+document.addEventListener('change',async e=>{const t=e.target;if(!t.matches?.('[data-lkf]')||!t.files[0]||!A.sw)return;const W=A.sw,er=$('#lkerr');er.textContent='جاري رفع الصورة…';A.lkBusy=true;
+ try{const blob=await shrinkBg(t.files[0]);const j=await api('images',{method:'POST',raw:blob,type:blob.type});if(A.sw===W){lkSet({bg:'image',img:j.url});lookDraw()}}
+ catch(x){const n=$('#lkerr');if(n)n.textContent=x.code==='img'?'ما قدرنا نقرأ هالملف كصورة':errMsg(x)}finally{A.lkBusy=false}});
 
 /* ================= Mochi the cat: shaped with sliders, like a game's character maker ================= */
 const CSL=[['الزينة على الراس',[['accX','يمين/يسار',40,160,1],['accY','فوق/تحت',-10,130,1],['accRot','الدوران',-180,180,1],['accSize','الحجم',.4,2,.05]],'acc'],
@@ -530,7 +560,7 @@ const NTFY_VIDEO='';
 const ytBtn=()=>NTFY_VIDEO?`<a class="ytb" href="${esc(NTFY_VIDEO)}" target="_blank" rel="noopener">${YT}ماعرفت اسويه</a>`:`<button type="button" class="ytb" data-s2="yt">${YT}ماعرفت اسويه</button>`;
 const YT='<svg viewBox="0 0 28 20" aria-hidden="true"><rect width="28" height="20" rx="6" fill="#FF0000"/><path d="M11 5.5v9l8-4.5z" fill="#FFFFFF"/></svg>';
 /* every setting, for the one save call */
-const setBody=W=>({pickup:W.pickup,delivery:W.delivery,fee:W.fee,pay:W.pay,transfer:W.transfer,logoSize:W.logoSize,loc:W.loc?{...W.loc,note:W.note??W.loc.note??''}:null,wa:W.wa||'',theme:W.theme||null,cat:W.cat||null});
+const setBody=W=>({pickup:W.pickup,delivery:W.delivery,fee:W.fee,pay:W.pay,transfer:W.transfer,logoSize:W.logoSize,loc:W.loc?{...W.loc,note:W.note??W.loc.note??''}:null,wa:W.wa||'',theme:W.theme||null,look:W.look||null,cat:W.cat||null});
 async function saveSet(part){const W=Object.assign(clone(DEF_SET),clone(A.set||{}),part);try{const j=await api('settings',{method:'PUT',body:setBody(W)});A.set=j.settings;M.setSettings(A.set);return true}catch(x){if(x.code!=='auth')toast(errMsg(x),true);return false}}
 const waOK=v=>{const d=String(v||'').replace(/\D/g,'');return !d||d.length>=9};
 
@@ -560,7 +590,7 @@ ${isDemo()?'<p class="wnote">المشروبات اللي في المنيو ال�
 <div class="wnav"><button class="btn" data-z="back">→ رجوع</button><button class="btn p big" data-z="drink">يلا، أضيف مشروبي ←</button></div>
 <button class="lnk mut wskip" data-z="skip">${isDemo()?'بعدين، خلّ المشروبات التجريبية الحين':'عندي مشروبات من قبل، تخطَّ'}</button></div>`;
   if(s===6)h=`<div class="wbox wcenter">${M.catSVG('happy')}<h1>محلك جاهز! ♡</h1>${Z.drink?`<p>مشروبك صار في المنيو، وكذا يشوفه العميل:</p>${card(Z.drink)}`:''}
-<ul class="wtips"><li><b>ترتيب المشروبات:</b> من «المشروبات» اضغط «ترتيب المشروبات».</li><li><b>الإضافات والحليب والأحجام:</b> فيها أمثلة جاهزة. افتح أي واحد منها واضغط الزر الأصفر الكبير، ونشرح لك كيف تعدّلها.</li><li><b>اسم المحل والشعار:</b> تغيّرها متى ما تبي من «الحساب».</li><li><b>الألوان، موتشي القطو، الواتساب، الدفع والتوصيل:</b> من «الإعدادات».</li><li><b>الإكسترا</b> (بطاقة، كوكيز…): من «المشروبات» ← «الإكسترا».</li><li><b>الطلبات:</b> توصلك في «الطلبات» مع صوت تنبيه.</li></ul>
+<ul class="wtips"><li><b>ترتيب المشروبات:</b> من «المشروبات» اضغط «ترتيب المشروبات».</li><li><b>الإضافات والحليب والأحجام:</b> فيها أمثلة جاهزة. افتح أي واحد منها واضغط الزر الأصفر الكبير، ونشرح لك كيف تعدّلها.</li><li><b>اسم المحل والشعار:</b> تغيّرها متى ما تبي من «الحساب».</li><li><b>الألوان، الخط والخلفية، موتشي القطو، الواتساب، الدفع والتوصيل:</b> من «الإعدادات».</li><li><b>الإكسترا</b> (بطاقة، كوكيز…): من «المشروبات» ← «الإكسترا».</li><li><b>الطلبات:</b> توصلك في «الطلبات» مع صوت تنبيه.</li></ul>
 ${shopUrl()?`<div class="wlink">رابط متجرك:<a href="${shopUrl()}" target="_blank" rel="noopener" dir="ltr">${esc(shopShown())}</a></div>`:''}<div class="wnav"><a class="btn" href="${shopUrl()}" target="_blank" rel="noopener">افتح المتجر وشوفه ↗</a><button class="btn p big" data-z="finish">ابدأ ♡</button></div></div>`;
   el.innerHTML=h;el.scrollTop=0;THE=s===3?{get:()=>Z.theme,set:T=>{Z.theme=T}}:null;
   if(s===1)setTimeout(()=>$('[data-b=ar]',el)?.focus(),60);else el.querySelector('.btn.p')?.focus({preventScroll:true})};
@@ -866,7 +896,7 @@ function couponSteps(){return [
 
 /* ================= store settings: logo size, pickup/delivery, payment, location ================= */
 const PAYICO={cash:'💵',transfer:'🏦'};
-const DEF_SET={pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
+const DEF_SET={pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,look:null,cat:null};
 const SIZES=[['صغير',.8],['وسط',1],['كبير',1.3]];
 function renderSettings(){const W=A.sw||(A.sw=Object.assign(clone(DEF_SET),clone(A.set||{}),{note:A.set?.loc?.note||''}));THE=null;
  const mode=W.pickup&&W.delivery?'both':W.delivery?'delivery':'pickup';
@@ -893,7 +923,8 @@ function renderSettings(){const W=A.sw||(A.sw=Object.assign(clone(DEF_SET),clone
 <section class="sec" id="s-ntfy"><h3><i>5</i>تنبيهات على جوالك</h3><p class="hint">تنبيه مع <mark class="hl">كل طلب جديد</mark>، حتى لو الصفحة مسكّرة. بتطبيق مجاني اسمه <b dir="ltr">ntfy</b>.</p>${ytBtn()}<div id="ntbox"><p class="hint">لحظة…</p></div></section>
 <section class="sec" id="s-wa"><h3><i>6</i>واتساب المحل</h3><p class="hint">بعد الطلب يطلع للعميل زر <mark class="hl">«كلّم المحل واتساب»</mark>.</p><label class="fld">رقم الواتساب<input data-s2="wa" dir="ltr" inputmode="tel" maxlength="20" placeholder="05x xxx xxxx" value="${esc(W.wa||'')}"></label><p class="lerr" id="waerr"></p></section>
 <section class="sec" id="s-theme"><h3><i>7</i>ألوان المحل</h3><p class="hint">كل <mark class="hl">الوردي والأخضر</mark> في المتجر يتلوّن بألوانك.</p>${themeHTML(W.theme)}</section>
-<section class="sec" id="s-cat"><h3><i>8</i>موتشي القطو</h3><p class="hint">حرّك الأشرطة وشكّله <mark class="hl">زي ما تبي</mark>.</p><div id="catbox">${catHTML()}</div></section>
+<section class="sec" id="s-look"><h3><i>8</i>الخط والخلفية</h3><p class="hint">خلّ متجرك <mark class="hl">يشبه شعارك</mark>.</p><div id="lookbox">${lookHTML()}</div></section>
+<section class="sec" id="s-cat"><h3><i>9</i>موتشي القطو</h3><p class="hint">حرّك الأشرطة وشكّله <mark class="hl">زي ما تبي</mark>.</p><div id="catbox">${catHTML()}</div></section>
 </div>
 <div class="savebar ${A.sdirty?'':'hide'}" id="ssbar"><span>عندك تغييرات ما انحفظت</span><button class="btn" data-s2="undo">تراجع</button><button class="btn p" data-s2="save">حفظ الإعدادات</button></div>`;
  THE={get:()=>A.sw?.theme,set:T=>{if(A.sw){A.sw.theme=T;sDirty()}}};
@@ -942,7 +973,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('[data-s2]'
   let c=coordsIn(v);if(!c&&/^https?:\/\//i.test(v)){b.disabled=true;try{c=await api('maplink',{method:'POST',body:{url:v}})}catch(x){if(x.code==='auth')return}b.disabled=false}
   if(c&&Number.isFinite(c.lat)){setLoc(c.lat,c.lng,true);$('#maplink').value='';toast('تم ✓ شيك إن الدبوس على المحل')}else er.textContent='ما لقينا الموقع في هذا الرابط. جرّب تضغط على مكان المحل في الخريطة.'}
  if(a==='undo'){A.sw=null;A.sdirty=false;renderSettings()}
- if(a==='save'){if(!W.pay.length){$('#payerr').textContent='لازم تختار طريقة دفع وحدة على الأقل';$('#s-pay').scrollIntoView({block:'center',behavior:'smooth'});return}
+ if(a==='save'){if(A.lkBusy){toast('انتظر لين يخلص رفع الصورة');return}
+  if(W.look?.bg==='image'&&!W.look.img){$('#lkerr').textContent='اختر صورة الخلفية أول، أو اختر خلفية ثانية';$('#s-look').scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(!W.pay.length){$('#payerr').textContent='لازم تختار طريقة دفع وحدة على الأقل';$('#s-pay').scrollIntoView({block:'center',behavior:'smooth'});return}
   if(!waOK(W.wa)){$('#waerr').textContent='الرقم ناقص. اكتبه زي كذا: 05x xxx xxxx';$('#s-wa').scrollIntoView({block:'center',behavior:'smooth'});return}
   b.disabled=true;const body=setBody(W);
   try{const j=await api('settings',{method:'PUT',body});A.set=j.settings;M.setSettings(A.set);A.sw=null;A.sdirty=false;renderSettings();toast('تم الحفظ ✓ والعملاء يشوفون التغيير الحين')}
@@ -979,6 +1012,7 @@ function settingSteps(){return [
  {el:'.paysel',title:'طرق الدفع',body:'<p>حط ✓ على الطرق اللي تقبلها. لو اخترت <b>تحويل بنكي</b>، اكتب بيانات حسابك في الخانة اللي تطلع، والعميل يشوفها وقت الطلب.</p>'},
  {el:'#lmap',title:'موقع المحل',body:'<p>اضغط على مكان محلك في الخريطة، أو اضغط <b>«أنا في المحل الحين»</b> وأنت في المحل، أو الصق رابط قوقل ماب.</p><p class="hx-tip">العميل اللي يختار «استلام» يشوف الخريطة وأزرار تفتحها في جواله.</p>'},
  {el:'#s-logo',title:'حجم الشعار',body:'<p>اختار صغير أو وسط أو كبير، أو حرّك الشريط. تشوف الشكل تحت على طول.</p>'},
+ {el:'#s-look',title:'الخط والخلفية',body:'<p>اختار خط العناوين وخلفية المتجر: الأساسية، سادة، مخطّطة بألوانك، أو <b>صورة من عندك</b>. تشوف الشكل تحت على طول.</p>'},
  {el:'#s-ntfy',title:'تنبيهات على جوالك',body:'<p>ثبّت تطبيق <b>ntfy</b> المجاني، واضغط <b>«فعّل التنبيهات»</b>، وبعدين اشترك بالاسم اللي يطلع لك. يوصلك تنبيه مع كل طلب حتى لو الصفحة مسكّرة.</p><p class="hx-tip">هذا القسم ينحفظ لحاله على طول، ما يحتاج «حفظ الإعدادات».</p>'},
  {el:()=>$('#ssbar:not(.hide)')||$('#s-logo'),title:'لا تنسى تحفظ',body:'<p>التغييرات ما توصل للعملاء إلا لما تضغط <b>«حفظ الإعدادات»</b>. الزر يطلع تحت أول ما تغيّر أي شي.</p>'}]}
 
