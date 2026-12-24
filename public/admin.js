@@ -45,15 +45,20 @@ function ask({title,body,ok='تأكيد',cancel='إلغاء',danger}){return new
 /* ---------- login ---------- */
 /* /admin is where every owner logs in, and where a new owner makes an account (the store gets its name and link
    right after, in the setup) */
+/* a forgotten password: the owner writes to us on WhatsApp, with the username they typed (never the password) */
+const HELP_WA='966576041294';
+const forgotURL=u=>`https://wa.me/${HELP_WA}?text=${encodeURIComponent(`مرحبا، نسيت كلمة مرور متجري في ${location.host}\nاسم المستخدم: ${u}\nاسم المحل: `)}`;
 function showLogin(setup=false){stopPoll();
  root.innerHTML=`<div class="login"><form class="lbox" id="lf" novalidate>${M.catSVG(setup?'happy':'hi')}<h1>${setup?'افتح متجرك ♡':'دخول الإدارة'}</h1><p>${setup?'اختر اسم مستخدم وكلمة مرور. بتحتاجها كل مرة تدخل، فاحفظها في مكان آمن.':'اكتب اسم المستخدم وكلمة المرور'}</p>
 <label class="fld">اسم المستخدم<input name="user" autocomplete="username" autocapitalize="off" spellcheck="false" dir="auto"></label>
 <label class="fld">كلمة المرور<input name="pass" type="password" autocomplete="${setup?'new-password':'current-password'}" dir="ltr"></label>
 ${setup?'<label class="fld">اكتب كلمة المرور مرة ثانية<input name="pass2" type="password" autocomplete="new-password" dir="ltr"></label>':''}
 <p class="lerr" id="lerr" role="alert"></p><button class="btn p" type="submit">${setup?'إنشاء الحساب والدخول':'دخول'}</button>
+${setup?'':`<p class="lswap"><a class="lnk" id="forgot" href="${forgotURL('')}" target="_blank" rel="noopener">نسيت كلمة المرور؟ راسلنا واتساب</a></p>`}
 <p class="lswap">${setup?'عندك حساب؟':'ما عندك متجر؟'} <button type="button" class="lnk" id="lswap">${setup?'سجّل دخول':'أنشئ حساب جديد'}</button></p></form></div>`;
  $('#lswap').addEventListener('click',()=>showLogin(!setup));
  const f=$('#lf');f.user.focus();
+ if(!setup)f.user.addEventListener('input',()=>{$('#forgot').href=forgotURL(f.user.value.trim())});
  f.addEventListener('submit',async e=>{e.preventDefault();const u=f.user.value.trim(),p=f.pass.value,er=$('#lerr');
   if(u.length<3){er.textContent='اسم المستخدم لازم يكون 3 أحرف أو أكثر';f.user.focus();return}
   if(p.length<6){er.textContent='كلمة المرور لازم تكون 6 أحرف أو أكثر';f.pass.focus();return}
