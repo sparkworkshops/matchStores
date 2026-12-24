@@ -1,9 +1,10 @@
-import { getStore } from "@netlify/blobs";
 import type { Config, Context } from "@netlify/functions";
 import { createHash, createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 import { AsyncLocalStorage } from "node:async_hooks";
+import { dataStore as raw, saveImage } from "../lib/storage.mts";
 
 /* ---------- storage ----------
+   kept in Supabase or Netlify Blobs, see ../lib/storage.mts
    shop/menu      the menu (drinks, sizes, milks, add-ons)
    shop/texts     published text changes { key: [english, arabic] }
    shop/brand     the store's name and logo { name, ar, logo, done }
@@ -29,7 +30,6 @@ import { AsyncLocalStorage } from "node:async_hooks";
    stores/u/<hex of username>   { id } which store a username logs into (usernames are unique across the site)
    stores/i/<id>                { slug } a store that exists, and its link name ("" until it has one)
    stores/s/<hex of link name>  { id, slug } which store a link name belongs to (claimed once, never reused) */
-const raw = (name: string) => getStore({ name, consistency: "strong" });
 type Tenant = { id: string; slug: string };
 const TENANT = new AsyncLocalStorage<Tenant>();
 const MAIN = "main";
@@ -179,12 +179,13 @@ function cleanCat(c: any) {
   return Object.keys(o).length ? o : null;
 }
 
-/* how the store takes orders. With nothing saved yet, it behaves like before: pickup and delivery, cash or card, no fee. */
-const PAYS = ["cash", "card", "transfer", "applepay"];
+/* how the store takes orders. With nothing saved yet, it does pickup and delivery, cash, no fee.
+   Card and Apple Pay were choices once: old orders may still have them, and saved settings drop them here. */
+const PAYS = ["cash", "transfer"];
 function cleanSettings(s: any) {
   let pickup = s?.pickup !== false, delivery = s?.delivery !== false;
   if (!pickup && !delivery) pickup = true;
-  let pay = PAYS.filter((k) => (Array.isArray(s?.pay) ? s.pay.includes(k) : k === "cash" || k === "card"));
+  let pay = PAYS.filter((k) => (Array.isArray(s?.pay) ? s.pay.includes(k) : k === "cash"));
   if (!pay.length) pay = ["cash"];
   const lat = Number(s?.loc?.lat), lng = Number(s?.loc?.lng);
   const loc = s?.loc && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat || lng)
@@ -240,8 +241,7 @@ async function backfillCards() {
   const { modified } = await s.setJSON("meta", { backfilled: new Date().toISOString() }, { onlyIfNew: true });
   if (!modified) return;
   const os = store("orders");
-  const { blobs } = await os.list({ prefix: "o/" });
-  const orders: any[] = (await Promise.all(blobs.map((b) => os.get(b.key, { type: "json" })))).filter(Boolean);
+  const orders = await os.all("o/");
   const by = new Map<string, { n: number; name: string; phone: string }>();
   for (const o of orders.sort((a, b) => String(a.id).localeCompare(String(b.id)))) {
     if (o.stamped) continue;
@@ -301,8 +301,7 @@ const getCoupon = async (code: string) =>
   CODE.test(code) ? ((await store("coupons").get(`c/${code}`, { type: "json" })) as Coupon | null) : null;
 async function couponsMeta() {
   const s = store("coupons");
-  const { blobs } = await s.list({ prefix: "c/" });
-  const read = (await Promise.all(blobs.map((b) => s.get(b.key, { type: "json" })))) as (Coupon | null)[];
+  const read = (await s.all("c/")) as (Coupon | null)[];
   /* one entry per code, even if storage lists a leftover copy */
   const all = [...new Map(read.filter((c): c is Coupon => !!c && CODE.test(c.code)).map((c) => [c.code, c])).values()];
   await s.setJSON("meta", { on: all.filter((c) => c.on).length });
@@ -613,9 +612,7 @@ async function listOrders(v: string) {
   const s = store("orders");
   const pulse = ((await s.get("pulse")) as string | null) || "";
   if (v && pulse && v === pulse) return json({ v: pulse, same: true });
-  const { blobs } = await s.list({ prefix: "o/" });
-  const keys = blobs.map((b) => b.key).sort().reverse().slice(0, 200);
-  const orders = await Promise.all(keys.map((k) => s.get(k, { type: "json" })));
+  const orders = await s.all("o/", { limit: 200, desc: true });
   /* one card per order, even if old data had a repeat */
   const seen = new Set<string>();
   const out = orders.filter((o: any) => {
@@ -926,8 +923,7 @@ async function storeRoute(req: Request, ctx: Context, url: URL, parts: string[])
     if (route === "GET loyalty") {
       await backfillCards();
       const s = store("loyalty");
-      const { blobs } = await s.list({ prefix: "c/" });
-      const cards = (await Promise.all(blobs.slice(0, 3000).map((x) => s.get(x.key, { type: "json" })))).filter(Boolean) as Card[];
+      const cards = (await s.all("c/", { limit: 3000 })) as Card[];
       cards.sort((a, b) => String(b.updatedAt).localeCompare(String(a.updatedAt)));
       return json({ cards, full: CARD });
     }
@@ -1022,7 +1018,7 @@ async function storeRoute(req: Request, ctx: Context, url: URL, parts: string[])
       const buf = await req.arrayBuffer();
       if (!buf.byteLength || buf.byteLength > 3_000_000) return fail("size", 413);
       const key = `${Date.now().toString(36)}-${randomBytes(6).toString("hex")}`;
-      await raw("images").set(key, buf, { metadata: { type } });
+      await saveImage(key, buf, type);
       return json({ url: `/img/${key}` });
     }
     return fail("route", 404);

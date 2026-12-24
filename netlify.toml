@@ -1,6 +1,9 @@
 [build]
   publish = "public"
   functions = "netlify/functions"
+  # matchstores is the main site. The older matchstoress site is connected to this repository too:
+  # it stays as it is, so its builds are skipped (a command that succeeds here means "don't build").
+  ignore = "[ \"$SITE_NAME\" = matchstoress ]"
 
 # every store has its own link: /<store> is its shop. The admin is /admin for every store
 # (old /<store>/admin links still open it).

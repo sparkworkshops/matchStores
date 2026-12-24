@@ -372,7 +372,6 @@ body.adm{background:radial-gradient(#ffd9e5 2px,transparent 2.6px) 0 0/22px 22px
 .setg{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));align-items:start}
 .paysel .tog{min-height:96px}
 .pico{font-size:26px;line-height:1}
-.apl{display:inline-block;background:#111;color:#fff;border-radius:8px;padding:2px 8px;font-size:15px}
 .lrow{display:flex;gap:8px;align-items:stretch}.lrow input{flex:1;min-width:0}.lrow .btn{margin-top:4px;white-space:nowrap}
 .lmap{height:300px;border:3px solid var(--line);border-radius:20px;overflow:hidden;background:#e8eee0;z-index:0;position:relative}
 .pin{background:none;border:0}.pin span{display:block;font-size:38px;line-height:44px;text-align:center;filter:drop-shadow(0 3px 2px #0005)}

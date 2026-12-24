@@ -58,7 +58,7 @@ const TX={
  addr:['Delivery address','عنوان التوصيل'],addrPh:['Street, building, district','الشارع، المبنى، الحي'],
  pickNote:['Pick up at the *counter* ♡','استلم من *الكاونتر* ♡'],
  notes:['Notes for us (optional)','ملاحظات لنا (اختياري)'],notesPh:['Less ice, extra hot, a birthday message…','ثلج خفيف، حار زيادة، رسالة عيد ميلاد…'],
- payWith:['How will you pay?','كيف بتدفع؟'],cash:['Cash','كاش'],card:['Card / mada','بطاقة / مدى'],
+ payWith:['How will you pay?','كيف بتدفع؟'],cash:['Cash','كاش'],
  payNote:['You pay *when you receive* ♡','تدفع *لما تستلم* ♡'],
  placeBtn:['Send my order · {total} ♡','أرسل طلبي · {total} ♡'],placing:['Sending… ♡','جاري الإرسال… ♡'],
  holdNote:['*One tap* sends it','*ضغطة وحدة* وينرسل'],
@@ -77,7 +77,7 @@ const TX={
  waWay:['Hi {name}! Your order is on the way! ♡ ({order})','هلا {name}! طلبك في الطريق! ♡ ({order})'],
  waFee:['Delivery fee: {fee}','رسوم التوصيل: {fee}'],
  subtotal:['Drinks','المشروبات'],feeL:['Delivery fee','رسوم التوصيل'],feeNote:['Delivery fee: {fee}, added to your total','رسوم التوصيل: {fee}، تنضاف على مجموعك'],
- transfer:['Bank transfer','تحويل بنكي'],applepay:['Apple Pay','Apple Pay'],transferNote:['Please transfer the total to:','حوّل المبلغ على:'],
+ transfer:['Bank transfer','تحويل بنكي'],transferNote:['Please transfer the total to:','حوّل المبلغ على:'],
  whereH:['Pick up from here ♡','استلم طلبك من هنا ♡'],openG:['Google Maps','قوقل ماب'],openA:['Apple Maps','خرائط أبل'],
  outside:['I’m outside 🚗','أنا برا المحل 🚗'],outsideHint:['Arrived? *Tap* and we bring it out ♡','وصلت؟ *اضغط* ونطلعه لك ♡'],
  notified:['Store notified ✓','وصل الخبر للمحل ✓'],outsideErr:['We couldn’t reach the store. Try again.','ما قدرنا نوصل للمحل. جرّب مرة ثانية.'],
@@ -129,13 +129,13 @@ function setBrand(b){BRAND={name:String(b?.name||''),ar:String(b?.ar||''),logo:S
 if(!LIB)applyLang();
 
 /* ================= how the store takes orders (set by the owner in the admin) ================= */
-const PAYS=['cash','card','transfer','applepay'];
-let SET={pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
+const PAYS=['cash','transfer'];
+let SET={pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
 const modesOn=()=>{const m=['pickup','delivery'].filter(k=>SET[k]);return m.length?m:['pickup']};
 const paysOn=()=>{const p=PAYS.filter(k=>(SET.pay||[]).includes(k));return p.length?p:['cash']};
 /* the logo is drawn at the size the owner picked, everywhere it shows */
 const setLogoSize=n=>{n=Math.min(1.6,Math.max(.7,+n||1));document.documentElement.style.setProperty('--lgs',String(n))};
-function setSettings(s){SET=Object.assign({pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null},s||{});setLogoSize(SET.logoSize);setTheme(SET.theme)}
+function setSettings(s){SET=Object.assign({pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null},s||{});setLogoSize(SET.logoSize);setTheme(SET.theme)}
 /* ================= store colours: the template's pinks and greens are re-tinted from the owner's two colours =================
    Only lowercase #hex colours are re-tinted. Colours the owner picked for drinks, milks and add-ons are kept in CAPITALS so they stay as picked. */
 const hx2hsl=h=>{h=String(h).replace('#','');const [r,g,b]=[0,2,4].map(i=>parseInt(h.substr(i,2),16)/255),mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S2=0;if(mx!==mn){const d=mx-mn;S2=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return [H,S2*100,l*100]};
