@@ -69,44 +69,6 @@ ${setup?'':`<p class="lswap"><a class="lnk" id="forgot" href="${forgotURL('')}" 
    if(x.code==='taken'){er.textContent='اسم المستخدم هذا مأخوذ. اختر اسم ثاني.';f.user.focus();return}
    er.textContent=x.code==='login'?'اسم المستخدم أو كلمة المرور غلط':errMsg(x)}})}
 
-/* ---------- forgotten passwords ----------
-   /admin#resets: ours only. We type our reset key and the owner's username, and get a link to send them.
-   /admin#reset=<token>: the owner's side of that link, where they pick a new password. */
-const lbox=(cat,h,p,body)=>`<div class="login"><div class="lbox">${M.catSVG(cat)}<h1>${h}</h1><p>${p}</p>${body}</div></div>`;
-const resetMsg=x=>({key:'مفتاح الاسترجاع غلط',nouser:'ما فيه متجر بهذا الاسم. تأكد من اسم المستخدم.',off:'صفحة الاسترجاع مو مفعّلة: لازم تضيف RESET_KEY في Netlify.',weak:'كلمة المرور لازم تكون 6 أحرف أو أكثر'})[x.code]||errMsg(x);
-function showResets(){
- root.innerHTML=lbox('hi','استرجاع كلمة مرور','تسوي رابط يختار فيه صاحب المتجر كلمة مرور جديدة',`<form id="rf" novalidate>
-<label class="fld">مفتاح الاسترجاع<input name="key" type="password" autocomplete="current-password" dir="ltr"></label>
-<label class="fld">اسم المستخدم حق المتجر<input name="user" autocomplete="off" autocapitalize="off" spellcheck="false" dir="auto"></label>
-<p class="lerr" id="lerr" role="alert"></p><button class="btn p" type="submit">ابحث عن المتجر</button></form><div id="rout"></div>`);
- const f=$('#rf'),er=$('#lerr'),out=$('#rout');f.key.focus();
- f.addEventListener('input',()=>{out.innerHTML=''});
- f.addEventListener('submit',async e=>{e.preventDefault();const body={key:f.key.value,user:f.user.value.trim()},b=f.querySelector('button');
-  if(!body.key||!body.user){er.textContent='اكتب المفتاح واسم المستخدم';return}
-  b.disabled=true;er.textContent='';out.innerHTML='';
-  try{const s=await api('/api/_/reset-find',{method:'POST',body}),n=waNum(s.wa);
-   out.innerHTML=`<div class="wlink">${esc(s.name||'متجر بدون اسم')}${s.slug?`<a href="/${encodeURIComponent(s.slug)}" target="_blank" rel="noopener">${esc(location.host+'/'+s.slug)}</a>`:''}</div>
-<p>${n?`رقم المتجر المحفوظ: <b dir="ltr">+${esc(n)}</b><br>تأكد إن الرسالة جتك من نفس الرقم.`:'هذا المتجر ما حفظ رقم واتساب. تأكد إن اللي راسلك هو صاحبه قبل ترسل الرابط.'}</p><button class="btn g" id="rmk" type="button">سوّ الرابط</button>`;
-   $('#rmk').addEventListener('click',async ev=>{ev.target.disabled=true;er.textContent='';
-    try{const j=await api('/api/_/reset-link',{method:'POST',body}),url=`${location.origin}/admin#reset=${j.token}`,text=`هلا! هذا رابط تختار فيه كلمة مرور جديدة لمتجرك. يشتغل مرة وحدة ولمدة 24 ساعة، ولا ترسله لأحد:\n${url}`;
-     out.innerHTML=`<div class="wlink">الرابط جاهز. يشتغل مرة وحدة ولمدة 24 ساعة.<a href="${esc(url)}" onclick="return false">${esc(url)}</a></div>${n?`<a class="btn wa" href="https://wa.me/${n}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">أرسله لرقم المتجر</a>`:''}<p class="lswap"><button class="lnk" id="rcp" type="button">انسخ الرسالة</button></p>`;
-     $('#rcp').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(text);toast('تم النسخ ✓')}catch(x){toast('اضغط مطوّل على الرابط وانسخه',true)}})
-    }catch(x){ev.target.disabled=false;er.textContent=resetMsg(x)}})
-  }catch(x){er.textContent=resetMsg(x)}b.disabled=false})}
-async function showNewPass(token){
- const dead=()=>{root.innerHTML=lbox('hi','الرابط ما عاد يشتغل','كل رابط يشتغل مرة وحدة ولمدة 24 ساعة. راسلنا ونرسل لك رابط جديد.',`<a class="btn wa" href="${forgotURL('')}" target="_blank" rel="noopener">راسلنا واتساب</a><p class="lswap"><a class="lnk" href="/admin">تسجيل الدخول</a></p>`)};
- let user;try{user=(await api('/api/_/reset-use',{method:'POST',body:{token}})).user}catch(x){if(x.code==='link')return dead();throw x}
- root.innerHTML=lbox('happy','كلمة مرور جديدة',`لحساب «${esc(user)}»`,`<form id="nf" novalidate><input name="user" autocomplete="username" value="${esc(user)}" hidden>
-<label class="fld">كلمة المرور الجديدة<input name="nw" type="password" autocomplete="new-password" dir="ltr"></label>
-<label class="fld">اكتبها مرة ثانية<input name="nw2" type="password" autocomplete="new-password" dir="ltr"></label>
-<p class="lerr" id="lerr" role="alert"></p><button class="btn p" type="submit">حفظ والدخول</button></form>`);
- const f=$('#nf'),er=$('#lerr');f.nw.focus();
- f.addEventListener('submit',async e=>{e.preventDefault();const p=f.nw.value;
-  if(p.length<6){er.textContent=resetMsg({code:'weak'});return}if(p!==f.nw2.value){er.textContent='كلمتا المرور مو متطابقتين';return}
-  const b=f.querySelector('button');b.disabled=true;er.textContent='';
-  try{await api('/api/_/reset-use',{method:'POST',body:{token,pass:p}});history.replaceState(null,'','/admin');A.me=await api('me');await start();toast('تم تغيير كلمة المرور ✓')}
-  catch(x){if(x.code==='link')return dead();b.disabled=false;er.textContent=resetMsg(x)}})}
-
 /* ---------- shell + pages ---------- */
 /* [page, name, icon, short name for the phone's bottom bar] */
 const NAV=[['orders','الطلبات',ICO.orders],['drinks','المشروبات',ICO.cup,'مشروبات'],['stamps','الأختام',ICO.stamp],['coupons','الكوبونات',ICO.ticket,'الخصم'],['settings','الإعدادات',ICO.gear],['texts','نصوص الموقع',ICO.text,'النصوص'],['account','الحساب',ICO.user]];
@@ -1016,8 +978,5 @@ function settingSteps(){return [
 /* ================= go ================= */
 /* the admin lives at /admin; old /<store>/admin links land here too */
 if(location.pathname!=='/admin')try{history.replaceState(null,'','/admin'+location.hash)}catch(e){}
-const isReset=()=>/^#reset(s$|=)/.test(location.hash);
-addEventListener('hashchange',()=>{if(isReset())location.reload()});
-(async()=>{try{if(location.hash==='#resets')return showResets();if(isReset())return await showNewPass(location.hash.slice(7));
- A.me=await api('me');if(A.me.admin)await start();else showLogin(location.hash==='#new')}catch(e){root.innerHTML=`<div class="login"><div class="lbox">${M.catSVG('hi')}<h1>ما قدرنا نفتح الإدارة</h1><p>${esc(errMsg(e))}</p><button class="btn p" onclick="location.reload()">حاول مرة ثانية</button></div></div>`}})();
+(async()=>{try{A.me=await api('me');if(A.me.admin)await start();else showLogin(location.hash==='#new')}catch(e){root.innerHTML=`<div class="login"><div class="lbox">${M.catSVG('hi')}<h1>ما قدرنا نفتح الإدارة</h1><p>${esc(errMsg(e))}</p><button class="btn p" onclick="location.reload()">حاول مرة ثانية</button></div></div>`}})();
 }

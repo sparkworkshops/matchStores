@@ -10,7 +10,6 @@ import { dataStore as raw, saveImage } from "../lib/storage.mts";
    shop/brand     the store's name and logo { name, ar, logo, done }
    admin/auth     { user, salt, hash, ver }
    admin/ntfy     where phone notifications go { server, topic, token, orders, outside } (never sent to the shop)
-   admin/reset    the open "new password" link { h: hash of its token, ver, exp }, see "forgotten passwords"
    admin/secret   random key used to sign the admin cookie
    shop/settings  how the store takes orders: pickup/delivery, fee, payment methods, location, logo size
    orders/o/<id>  one order per key; ids start with the time so they sort newest-last
@@ -753,59 +752,7 @@ async function storeById(id: string): Promise<Tenant | null> {
   return r ? { id, slug: r.slug || "" } : null;
 }
 
-/* ---------- forgotten passwords ----------
-   The person who runs the site opens /admin#resets, proves it with RESET_KEY (set in Netlify), and gets a link for
-   one store. The owner opens it and picks a new password. A link works once, for a day: it's tied to the
-   login's version (ver), which goes up whenever the password changes. Making a new link cancels the last one.
-   Without a RESET_KEY of 16 letters or more, all of this is off. */
-const RESET_AGE = 60 * 60 * 24;
-const sha = (v: string) => createHash("sha256").update(v).digest();
-const resetOn = () => (process.env.RESET_KEY || "").trim().length >= 16;
-const resetKeyOk = (k: unknown) => resetOn() && typeof k === "string" && timingSafeEqual(sha(k.trim()), sha(process.env.RESET_KEY!.trim()));
-
-/* for the person who runs the site: find a username's store, or make its link */
-async function resetAdmin(b: any, make: boolean) {
-  if (!resetOn()) return fail("off", 404);
-  if (!resetKeyOk(b.key)) { await wait(1000); return fail("key", 401); }
-  const user = str(b.user, 40);
-  await ensureMain();
-  const u: any = goodUser(user) ? await reg().get(userKey(user), { type: "json" }) : null;
-  const t = u ? await storeById(u.id) : null;
-  if (!t) return fail("nouser", 404);
-  return TENANT.run(t, async () => {
-    const auth = await getAuth();
-    if (!auth) return fail("nouser", 404);
-    if (!make) {
-      const [brand, set] = await Promise.all([getBrand(), getSettings()]);
-      return json({ user: auth.user, name: brand.ar || brand.name, slug: t.slug, wa: set.wa || "" });
-    }
-    const token = randomBytes(32).toString("base64url");
-    await store("admin").setJSON("reset", { h: sha(token).toString("hex"), ver: auth.ver, exp: Date.now() + RESET_AGE * 1000 });
-    return json({ token: `${t.id}.${token}` });
-  });
-}
-/* for the store owner: check the link they opened (no pass yet), then save the password they picked */
-async function resetUse(b: any) {
-  const [id, token] = str(b.token, 100).split(".");
-  const t = resetOn() && token ? await storeById(id) : null;
-  if (!t) { await wait(700); return fail("link", 401); }
-  return TENANT.run(t, async () => {
-    const s = store("admin");
-    const [r, a] = await Promise.all([s.get("reset", { type: "json" }), s.getWithMetadata("auth", { type: "json" })]);
-    const ok = r && a?.etag && r.ver === a.data.ver && r.exp > Date.now() && timingSafeEqual(sha(token), Buffer.from(r.h, "hex"));
-    if (!ok) { await wait(700); return fail("link", 401); }
-    if (b.pass === undefined) return json({ user: a.data.user });
-    if (!goodPass(b.pass)) return fail("weak");
-    const salt = randomBytes(16).toString("hex"), ver = a.data.ver + 1;
-    /* only if the login is still the one just checked, so a link can't be used twice at the same moment */
-    const w = await s.setJSON("auth", { user: a.data.user, salt, hash: hashPass(b.pass, salt), ver }, { onlyIfMatch: a.etag });
-    if (!w.modified) return fail("link", 401);
-    await s.delete("reset");
-    return json({ ok: true }, 200, { "set-cookie": await makeCookie(ver) });
-  });
-}
-
-/* the site's own routes: /api/_/home, /api/_/signup, /api/_/login, and the forgotten password ones above */
+/* the site's own routes: /api/_/home, /api/_/signup, /api/_/login */
 async function siteRoute(req: Request, part: string) {
   if (req.method === "GET" && part === "home") {
     const slug = await ensureMain();
@@ -813,12 +760,10 @@ async function siteRoute(req: Request, part: string) {
     const b = await TENANT.run({ id: MAIN, slug }, getBrand);
     return json({ main: { slug, name: b.name, ar: b.ar } });
   }
-  if (req.method !== "POST" || !["signup", "login", "reset-find", "reset-link", "reset-use"].includes(part)) return fail("route", 404);
+  if (req.method !== "POST" || !["signup", "login"].includes(part)) return fail("route", 404);
   if (!(req.headers.get("content-type") || "").includes("application/json")) return fail("type", 415);
   let b: any = {};
-  try { b = (await req.json()) || {}; } catch {}
-  if (part === "reset-find" || part === "reset-link") return resetAdmin(b, part === "reset-link");
-  if (part === "reset-use") return resetUse(b);
+  try { b = await req.json(); } catch {}
   const user = str(b.user, 40);
   /* the first store's owner keeps their username */
   await ensureMain();
