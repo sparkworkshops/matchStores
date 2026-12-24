@@ -149,6 +149,7 @@ const waURL=(o,k)=>{const n=waNum(o.phone);return n?`https://wa.me/${n}?text=${e
 const tf=new Intl.DateTimeFormat('ar-u-nu-latn',{hour:'numeric',minute:'2-digit'}),df=new Intl.DateTimeFormat('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
 function when(iso){const d=new Date(iso),now=new Date(),y=new Date();y.setDate(now.getDate()-1);const same=(a,b)=>a.toDateString()===b.toDateString();return (same(d,now)?'اليوم':same(d,y)?'أمس':df.format(d))+' · '+tf.format(d)}
 const an=x=>x?(x.ar||x.name):'';
+/* card and Apple Pay are only here for old orders */
 const PAYL={cash:'كاش',card:'بطاقة / مدى',transfer:'تحويل بنكي',applepay:'Apple Pay'};
 /* the same customer key the server uses for stamp cards */
 const pkey=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('05'))d='966'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='966'+d;return d.slice(0,20)};
@@ -852,8 +853,8 @@ function couponSteps(){return [
  {title:'في صفحة الطلبات',body:'<p>الطلب اللي فيه كود يطلع عليه سطر الخصم واسم الكود، والمجموع بعد الخصم. وسطر الخصم يطلع بعد في رسالة الواتساب.</p>'}]}
 
 /* ================= store settings: logo size, pickup/delivery, payment, location ================= */
-const PAYICO={cash:'💵',card:'💳',transfer:'🏦',applepay:''};
-const DEF_SET={pickup:true,delivery:true,fee:0,pay:['cash','card'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
+const PAYICO={cash:'💵',transfer:'🏦'};
+const DEF_SET={pickup:true,delivery:true,fee:0,pay:['cash'],transfer:'',loc:null,logoSize:1,wa:'',theme:null,cat:null};
 const SIZES=[['صغير',.8],['وسط',1],['كبير',1.3]];
 function renderSettings(){const W=A.sw||(A.sw=Object.assign(clone(DEF_SET),clone(A.set||{}),{note:A.set?.loc?.note||''}));THE=null;
  const mode=W.pickup&&W.delivery?'both':W.delivery?'delivery':'pickup';
@@ -864,7 +865,7 @@ function renderSettings(){const W=A.sw||(A.sw=Object.assign(clone(DEF_SET),clone
 <div class="rad">${[['both','الاثنين','العميل يختار استلام أو توصيل'],['pickup','استلام من المحل فقط','بدون توصيل'],['delivery','توصيل فقط','بدون استلام من المحل']].map(([v,l,s])=>`<label><input type="radio" name="smode" value="${v}" ${mode===v?'checked':''}><span>${l}<small>${s}</small></span></label>`).join('')}</div>
 <div id="feebox" class="${W.delivery?'':'hide'}" style="margin-top:12px"><label class="fld">رسوم التوصيل (ر.س)<input type="number" min="0" step="0.5" inputmode="decimal" dir="ltr" data-s2="fee" value="${W.fee}"></label><p class="hint">تنضاف على فاتورة العميل في سطر لحالها، وتطلع في الطلب ورسالة الواتساب. خلها 0 إذا التوصيل مجاني.</p></div></section>
 <section class="sec" id="s-pay"><h3><i>2</i>طرق الدفع اللي تقبلها</h3><p class="hint">العميل يشوف بس الطرق اللي عليها ✓. لازم تختار وحدة على الأقل.</p>
-<div class="sizes paysel">${M.PAYS.map(k=>`<label class="tog"><input type="checkbox" data-pay="${k}" ${W.pay.includes(k)?'checked':''}><span class="tk">✓</span><span class="pico">${PAYICO[k]||'<b class="apl">Pay</b>'}</span>${PAYL[k]}<small>${k==='transfer'?'قبل الاستلام':W.delivery&&!W.pickup?'عند التوصيل':'عند الاستلام'}</small></label>`).join('')}</div><p class="lerr" id="payerr"></p>
+<div class="sizes paysel">${M.PAYS.map(k=>`<label class="tog"><input type="checkbox" data-pay="${k}" ${W.pay.includes(k)?'checked':''}><span class="tk">✓</span><span class="pico">${PAYICO[k]}</span>${PAYL[k]}<small>${k==='transfer'?'قبل الاستلام':W.delivery&&!W.pickup?'عند التوصيل':'عند الاستلام'}</small></label>`).join('')}</div><p class="lerr" id="payerr"></p>
 <div id="trbox" class="${W.pay.includes('transfer')?'':'hide'}" style="margin-top:10px"><label class="fld">بيانات التحويل اللي يشوفها العميل<textarea data-s2="transfer" rows="3" maxlength="400" placeholder="اسم البنك&#10;رقم الآيبان: SA…&#10;اسم صاحب الحساب">${esc(W.transfer)}</textarea></label></div></section>
 <section class="sec" id="s-loc"><h3><i>3</i>موقع المحل</h3><p class="hint">يطلع للعميل لما يختار «استلام»، مع أزرار تفتح الخريطة في جواله.</p>
 <button class="btn" data-s2="here">📍 أنا في المحل الحين، استخدم موقعي</button>

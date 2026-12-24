@@ -179,12 +179,13 @@ function cleanCat(c: any) {
   return Object.keys(o).length ? o : null;
 }
 
-/* how the store takes orders. With nothing saved yet, it behaves like before: pickup and delivery, cash or card, no fee. */
-const PAYS = ["cash", "card", "transfer", "applepay"];
+/* how the store takes orders. With nothing saved yet, it does pickup and delivery, cash, no fee.
+   Card and Apple Pay were choices once: old orders may still have them, and saved settings drop them here. */
+const PAYS = ["cash", "transfer"];
 function cleanSettings(s: any) {
   let pickup = s?.pickup !== false, delivery = s?.delivery !== false;
   if (!pickup && !delivery) pickup = true;
-  let pay = PAYS.filter((k) => (Array.isArray(s?.pay) ? s.pay.includes(k) : k === "cash" || k === "card"));
+  let pay = PAYS.filter((k) => (Array.isArray(s?.pay) ? s.pay.includes(k) : k === "cash"));
   if (!pay.length) pay = ["cash"];
   const lat = Number(s?.loc?.lat), lng = Number(s?.loc?.lng);
   const loc = s?.loc && Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && (lat || lng)
