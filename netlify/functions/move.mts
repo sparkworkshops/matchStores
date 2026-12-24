@@ -1,7 +1,7 @@
 import { getStore, listStores } from "@netlify/blobs";
 import type { Config } from "@netlify/functions";
 import { randomUUID, timingSafeEqual, createHash } from "node:crypto";
-import { bucketName, clean, onSupabase, supabase, table } from "../lib/storage.mts";
+import { clean, onSupabase, supabase, table } from "../lib/storage.mts";
 
 /* Copies everything from Netlify Blobs to Supabase. Blobs is only read, never changed.
 
@@ -49,12 +49,11 @@ export default async (req: Request) => {
 type Blob_ = { key: string; etag: string };
 type Out = { copied: number; same: number; kept: string[] };
 
-async function copyRows(name: string, blobs: Blob_[], out: Out) {
-  const bucket = bucketName(name);
+async function copyRows(bucket: string, blobs: Blob_[], out: Out) {
   const { data: had, error } = await table().select("key,blob_etag").eq("bucket", bucket).in("key", blobs.map((b) => b.key));
   if (error) throw error;
   const old = new Map(had.map((r: any) => [r.key as string, r.blob_etag as string | null]));
-  const s = getStore({ name, consistency: "strong" });
+  const s = getStore({ name: bucket, consistency: "strong" });
   await Promise.all(blobs.map(async (b) => {
     const was = old.get(b.key);
     if (was === b.etag) { out.same++; return; }

@@ -4,9 +4,7 @@ import { randomUUID } from "node:crypto";
 
 /* Where the stores' data is kept. DATA_STORE=supabase uses the Supabase project in SUPABASE_URL (with
    SUPABASE_SECRET_KEY); anything else uses Netlify Blobs, as before. Both answer the same calls.
-   The tables are made by supabase/migrations.
-   DATA_SPACE: a second site using the same Supabase project sets its own name here (like "matchstores"), so the two
-   sites' stores never mix. The first site leaves it unset. */
+   The tables are made by supabase/migrations. */
 export type Cond = { onlyIfNew?: boolean; onlyIfMatch?: string };
 export type Data = {
   get(key: string, o?: { type: "json" }): Promise<any>;
@@ -35,7 +33,6 @@ export function supabase() {
   return client;
 }
 export const table = () => supabase().from(TABLE);
-export const bucketName = (name: string) => (process.env.DATA_SPACE ? `${process.env.DATA_SPACE}:${name}` : name);
 
 /* jsonb can't hold the NUL character, so a customer's stray one is dropped instead of failing the order */
 export const clean = (v: unknown) => JSON.parse(JSON.stringify(v, (_, x) => (typeof x === "string" ? x.replaceAll("\0", "") : x)));
@@ -106,7 +103,7 @@ function blobStore(name: string): Data {
   };
 }
 
-export const dataStore = (name: string): Data => (onSupabase() ? supabaseStore(bucketName(name)) : blobStore(name));
+export const dataStore = (name: string): Data => (onSupabase() ? supabaseStore(name) : blobStore(name));
 
 /* ---------- photos ---------- */
 export async function saveImage(key: string, body: ArrayBuffer, type: string) {
