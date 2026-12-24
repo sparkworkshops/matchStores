@@ -208,9 +208,14 @@ async function getSettings() {
 /* ---------- stamp cards ---------- */
 const CARD = 8;
 /* one key per customer: Saudi numbers like 05x… and 9665x… are the same person */
+/* Arabic-Indic digits (٠١٢…) typed on an Arabic keyboard are the same digits */
+const latinDigits = (s: string) =>
+  String(s || "").replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x660)).replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x6f0));
+/* one key per Saudi mobile however it was typed: 05…, 5…, 9665…, +9665…, 009665…, 96605… */
 const phoneKey = (p: string) => {
-  let d = String(p || "").replace(/\D/g, "");
+  let d = latinDigits(p).replace(/\D/g, "");
   if (d.startsWith("00")) d = d.slice(2);
+  if (d.startsWith("9660")) d = "966" + d.slice(4);
   if (d.length === 10 && d.startsWith("05")) d = "966" + d.slice(1);
   else if (d.length === 9 && d.startsWith("5")) d = "966" + d;
   return d.slice(0, 20);
@@ -496,7 +501,7 @@ async function createOrder(b: any, origin: string) {
   }
 
   const [menu, set] = await Promise.all([getMenu(), getSettings()]);
-  const name = str(b.name, 60), phone = str(b.phone, 30).replace(/[^\d+\s-]/g, "");
+  const name = str(b.name, 60), phone = latinDigits(str(b.phone, 30)).replace(/[^\d+\s-]/g, "");
   const mode = b.mode === "delivery" ? "delivery" : "pickup";
   const addr = mode === "delivery" ? str(b.addr, 400) : "";
   const notes = str(b.notes, 500);

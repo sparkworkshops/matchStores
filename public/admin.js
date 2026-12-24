@@ -144,7 +144,9 @@ function ackOut(id){const o=(A.orders||[]).find(x=>x.id===id);if(!o)return;const
  api('orders/'+id,{method:'POST',body:{outsideAck:true},keepalive:true}).then(()=>{A.mutAt=Date.now()}).catch(e=>{o.outsideAck=was;outsideCheck();if(A.page==='orders')renderOrders();if(e.code!=='auth')toast(errMsg(e),true)})}
 function badge(){const n=(A.orders||[]).filter(o=>o.status==='new').length;$$('[data-bd]').forEach(b=>b.textContent=n||'');document.title=((A.orders||[]).some(isOut)?'🚗 ':'')+(n?`(${n}) `:'')+'إدارة '+M.bName(1)}
 /* WhatsApp wants the number with its country code; Saudi numbers like 05x… become 9665x… */
-const waNum=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('05'))d='966'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='966'+d;return d.length>=10?d:''};
+/* phone numbers: Arabic digits count as digits; 05…, 5…, 9665…, 96605… and 009665… are one number */
+const latinD=s=>String(s||'').replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0);
+const waNum=p=>{let d=latinD(p).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('9660'))d='966'+d.slice(4);if(d.length===10&&d.startsWith('05'))d='966'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='966'+d;return d.length>=10?d:''};
 const waURL=(o,k)=>{const n=waNum(o.phone);return n?`https://wa.me/${n}?text=${encodeURIComponent(M.waText(k,o))}`:''};
 const tf=new Intl.DateTimeFormat('ar-u-nu-latn',{hour:'numeric',minute:'2-digit'}),df=new Intl.DateTimeFormat('ar-u-nu-latn',{weekday:'long',day:'numeric',month:'long'});
 function when(iso){const d=new Date(iso),now=new Date(),y=new Date();y.setDate(now.getDate()-1);const same=(a,b)=>a.toDateString()===b.toDateString();return (same(d,now)?'اليوم':same(d,y)?'أمس':df.format(d))+' · '+tf.format(d)}
@@ -152,7 +154,7 @@ const an=x=>x?(x.ar||x.name):'';
 /* card and Apple Pay are only here for old orders */
 const PAYL={cash:'كاش',card:'بطاقة / مدى',transfer:'تحويل بنكي',applepay:'Apple Pay'};
 /* the same customer key the server uses for stamp cards */
-const pkey=p=>{let d=String(p||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('05'))d='966'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='966'+d;return d.slice(0,20)};
+const pkey=p=>{let d=latinD(p).replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.startsWith('9660'))d='966'+d.slice(4);if(d.length===10&&d.startsWith('05'))d='966'+d.slice(1);else if(d.length===9&&d.startsWith('5'))d='966'+d;return d.slice(0,20)};
 function orderCard(o){const done=o.status==='done',dl=o.mode==='delivery',wo=waURL(o,'waOrder'),wr=waURL(o,dl?'waWay':'waReady'),out=isOut(o),fee=+o.fee||0,disc=+o.discount||0;
  /* pickup: "ready" sends "your order is ready"; delivery: "out for delivery" sends "your order is on the way" */
  const doneL=dl?'طلع للتوصيل':'تم التجهيز';
@@ -252,7 +254,7 @@ function openDrink(id,opts={}){const src=A.menu.drinks.find(d=>d.id===id),isNew=
  const draw=()=>{sh.innerHTML=`<div class="sbox" role="dialog" aria-modal="true" aria-labelledby="sh"><div class="shd"><h2 id="sh">${guided?'أول مشروب لك ♡':isNew?'مشروب جديد':'تعديل: '+esc(d.ar||d.name)}</h2>${guided?'':'<button class="btn" data-s="tour" aria-label="اشرح لي هذي الصفحة">'+ICO.help+'<span class="hide-s">شرح</span></button>'}<button class="btn" data-s="close" aria-label="إغلاق">✕</button></div>
 <div class="sbd">
 <section class="sec dprev" id="dprev"><h3>كيف يشوفه العميل</h3><p class="hint">يتغيّر على طول وأنت تعدّل تحت</p><div class="pvrow"><figure><div class="pvcard"><img id="pv-img" alt=""><div class="pvinfo"><b id="pv-name"></b><span id="pv-desc"></span><span class="price" id="pv-price"></span></div></div><figcaption>في المنيو</figcaption></figure><figure><div class="pvcup" id="pv-cup"></div><figcaption>لما يختاره ويحضّره</figcaption></figure></div></section>
-<section class="sec" id="sec-photo"><h3><i>1</i>الصورة</h3><p class="hint">تظهر للعملاء في المنيو وفي السلة.</p><div class="phrow"><img id="dimg" src="${d.img||M.drinkArt(d,0)}" alt="صورة المشروب"><div class="pc"><label class="btn">${ICO.cam}<span>${d.img?'تغيير الصورة':'اختر صورة'}</span><input type="file" accept="image/*" id="dfile" class="hide"></label>${d.img?'<button class="lnk mut" data-s="noimg">شيل الصورة واستخدم الرسمة</button>':'<span class="hint" style="margin:0">بدون صورة، يظهر كوب مرسوم بلون المشروب</span>'}<span class="hint" id="dup" style="margin:0"></span></div></div></section>
+<section class="sec" id="sec-photo"><h3><i>1</i>الصورة</h3><p class="hint">تظهر للعملاء في المنيو وفي السلة.</p><div class="phrow"><img id="dimg" src="${d.img||M.drinkArt(d,0)}" alt="صورة المشروب"><div class="pc"><label class="btn">${ICO.cam}<span>${d.img?'تغيير الصورة':'اختر صورة'}</span><input type="file" accept="image/png,image/webp,image/heic,image/heif,image/jpeg,image/*" id="dfile" class="hide"></label>${d.img?'<button class="lnk mut" data-s="noimg">شيل الصورة واستخدم الرسمة</button>':'<span class="hint" style="margin:0">بدون صورة، يظهر كوب مرسوم بلون المشروب</span>'}<span class="hint" id="dup" style="margin:0"></span></div></div></section>
 <section class="sec" id="sec-name"><h3><i>2</i>الاسم والسعر</h3><div class="g2" style="margin-top:8px">
  <label class="fld">الاسم بالعربي<input data-f="ar" value="${esc(d.ar)}" dir="rtl" maxlength="60" placeholder="مثال: ماتشا لاتيه"></label>
  <label class="fld">الاسم بالإنجليزي<input data-f="name" value="${esc(d.name)}" dir="ltr" maxlength="60" placeholder="e.g. Matcha Latte"></label>
@@ -297,8 +299,18 @@ function openDrink(id,opts={}){const src=A.menu.drinks.find(d=>d.id===id),isNew=
 const readImg=file=>new Promise((res,rej)=>{const fr=new FileReader();fr.onerror=()=>rej({code:'img'});fr.onload=()=>{const im=new Image();im.onerror=()=>rej({code:'img'});im.onload=()=>res(im);im.src=fr.result};fr.readAsDataURL(file)});
 /* a photo with a see-through background (a PNG cut-out) keeps it, and is fitted whole instead of cropped */
 function hasAlpha(im){try{const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(im,0,0,48,48);const d=x.getImageData(0,0,48,48).data;for(let k=3;k<d.length;k+=4)if(d[k]<245)return true}catch(e){}return false}
-async function shrink(file,square){const im=await readImg(file),alpha=hasAlpha(im);const W=square?480:600,H=square?480:720,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
- if(alpha){const s=Math.min(W/im.width,H/im.height)*.94,w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej({code:'img'}),'image/png'))}
+/* An iPhone cut-out ("lift subject") is often handed to the browser as a JPEG with the see-through part turned black.
+   When the whole border of a photo is pure black, that black, from the edges inwards, is made see-through again. */
+function unBlack(im){const W=Math.min(900,im.width),H=Math.round(im.height*W/im.width);if(W<8||H<8)return null;const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.drawImage(im,0,0,W,H);
+ let d;try{d=x.getImageData(0,0,W,H)}catch(e){return null}const p=d.data,dark=i=>p[i]+p[i+1]+p[i+2]<=42;
+ let edge=0,n=0;for(let X=0;X<W;X++)for(const Y of [0,H-1]){n++;if(dark((Y*W+X)*4))edge++}for(let Y=0;Y<H;Y++)for(const X of [0,W-1]){n++;if(dark((Y*W+X)*4))edge++}
+ if(edge/n<.92)return null;
+ const seen=new Uint8Array(W*H),st=[];const push=k=>{if(!seen[k]&&dark(k*4)){seen[k]=1;st.push(k)}};
+ for(let X=0;X<W;X++){push(X);push((H-1)*W+X)}for(let Y=0;Y<H;Y++){push(Y*W);push(Y*W+W-1)}
+ while(st.length){const k=st.pop(),X=k%W;p[k*4+3]=0;if(X>0)push(k-1);if(X<W-1)push(k+1);if(k>=W)push(k-W);if(k<W*(H-1))push(k+W)}
+ x.putImageData(d,0,0);return c}
+async function shrink(file,square){let im=await readImg(file),alpha=hasAlpha(im);if(!alpha){const c=unBlack(im);if(c){im=c;alpha=true}}const W=square?480:600,H=square?480:720,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ if(alpha){const iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.min(W/iw,H/ih)*.94,w=iw*s,h=ih*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej({code:'img'}),'image/png'))}
  x.fillStyle='#fff';x.fillRect(0,0,W,H);const s=Math.max(W/im.width,H/im.height),w=im.width*s,h=im.height*s;x.drawImage(im,(W-w)/2,(H-h)/2,w,h);
  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej({code:'img'}),'image/jpeg',.85))}
 /* logos keep their whole shape and any see-through background */
@@ -315,7 +327,7 @@ function listPane(kind){const W=A.work||(A.work=clone(A.menu)),rows=W[kind];
  $('#dpane').innerHTML=`${kind==='extras'&&!rowsX.length?'<p class="hint">ما عندك إكسترا. العميل يروح للدفع على طول. اضغط الزر تحت وأضف أول وحدة ♡</p>':''}<div class="rows">${rowsX.map((x,i)=>`<div class="irow"><span class="pv" id="pv-${i}">${pv(x,i)}</span><div><div class="g2">
  ${f(i,'ar','الاسم بالعربي','text','dir="rtl" maxlength="60"')}${f(i,'name','الاسم بالإنجليزي','text','dir="ltr" maxlength="60"')}
  ${kind==='addons'||kind==='extras'?f(i,'price','السعر (ر.س)','number','min="0" step="0.5" inputmode="decimal" dir="ltr"'):f(i,'add','زيادة على السعر (ر.س)','number','min="0" step="0.5" inputmode="decimal" dir="ltr"')}
- ${kind==='extras'?`<label class="fld">الرسمة<select data-w="extras:${i}:ico">${Object.entries(ICOL).map(([v,l])=>`<option value="${v}" ${x.ico===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="fld">صورة (اختياري)<input type="file" accept="image/*" data-xi="${i}"><span class="hint" id="xup-${i}">${x.img?'<button type="button" class="lnk mut" data-d="xnoimg" data-v="'+i+'">شيل الصورة وارجع للرسمة</button>':'بدون صورة تطلع الرسمة'}</span></label>`:''}
+ ${kind==='extras'?`<label class="fld">الرسمة<select data-w="extras:${i}:ico">${Object.entries(ICOL).map(([v,l])=>`<option value="${v}" ${x.ico===v?'selected':''}>${l}</option>`).join('')}</select></label><label class="fld">صورة (اختياري)<input type="file" accept="image/png,image/webp,image/heic,image/heif,image/jpeg,image/*" data-xi="${i}"><span class="hint" id="xup-${i}">${x.img?'<button type="button" class="lnk mut" data-d="xnoimg" data-v="'+i+'">شيل الصورة وارجع للرسمة</button>':'بدون صورة تطلع الرسمة'}</span></label>`:''}
  ${kind!=='sizes'&&kind!=='extras'?`<label class="fld">اللون<span class="colr"><input type="color" data-w="${kind}:${i}:color" value="${x.color||'#ffffff'}"></span></label>`:''}
  ${kind==='addons'?`<label class="fld">الشكل في الكوب<select data-w="${kind}:${i}:kind">${KIND.map(([v,l])=>`<option value="${v}" ${x.kind===v?'selected':''}>${l}</option>`).join('')}</select></label>`:''}
  </div></div>${kind!=='sizes'?`<button class="lnk red del" data-d="rm" data-v="${i}">حذف</button>`:''}</div>`).join('')}</div>
@@ -455,7 +467,7 @@ function brandPreview(b){const ar=b.ar.trim()||b.name.trim()||M.DEF_NAME[1],en=b
 function brandForm(b,{name=true,logo=true}={}){
  return `${name?`<label class="fld">اسم المحل بالعربي<input data-b="ar" value="${esc(b.ar)}" dir="rtl" maxlength="40" placeholder="مثال: ماتشا موتشي"></label>
 <label class="fld">اسم المحل بالإنجليزي<input data-b="name" value="${esc(b.name)}" dir="ltr" maxlength="40" placeholder="e.g. Matcha Mochi"></label>`:''}
-${logo?`<div class="blrow"><span class="blimg">${M.logoHTML(b.logo)}</span><div class="pc"><label class="btn ${name?'':'p'}">${ICO.cam}<span>${b.logo?'غيّر الشعار':'اختر صورة الشعار'}</span><input type="file" accept="image/*" data-b="file" class="hide"></label>${b.logo?'<button type="button" class="lnk mut" data-b="nologo">شيل الشعار وارجع للشعار الأصلي</button>':'<span class="hint" style="margin:0">بدون شعار، يطلع الشعار الأصلي ♡</span>'}<span class="hint" data-b="up" style="margin:0"></span></div></div>`:''}
+${logo?`<div class="blrow"><span class="blimg">${M.logoHTML(b.logo)}</span><div class="pc"><label class="btn ${name?'':'p'}">${ICO.cam}<span>${b.logo?'غيّر الشعار':'اختر صورة الشعار'}</span><input type="file" accept="image/png,image/webp,image/heic,image/heif,image/jpeg,image/*" data-b="file" class="hide"></label>${b.logo?'<button type="button" class="lnk mut" data-b="nologo">شيل الشعار وارجع للشعار الأصلي</button>':'<span class="hint" style="margin:0">بدون شعار، يطلع الشعار الأصلي ♡</span>'}<span class="hint" data-b="up" style="margin:0"></span></div></div>`:''}
 <p class="lerr" data-b="err" role="alert"></p>
 <h3 class="bsub">كذا يشوفه العميل:</h3><div data-b="prev">${brandPreview(b)}</div>`}
 /* listens once on a box that stays; redraw() paints the form again after a logo change */
@@ -478,8 +490,8 @@ async function saveBrand(b,ok){try{const j=await api('brand',{method:'PUT',body:
 const DEF_TH={c1:'#FF8FB1',c2:'#8CC152',bg:''};
 const thOf=T=>Object.assign({},DEF_TH,T||{});
 function thPrev(T){const C=thOf(T);return M.RCT(C,`<div class="thpv" style="background:#fff6f9"><div class="thl" style="background:#ff8fb1"></div><div class="thin"><div class="thcat">${M.catSVG('happy',A.sw?.cat||A.set?.cat)}</div><div class="thtx"><b style="color:#8cc152;text-shadow:2px 2px 0 #fff,3px 4px 0 #ff8fb1">${esc(M.bName(1))}</b><span class="thrw"><span class="thch" style="background:#dff1c8;border-color:#8cc152;color:#4a8420">مفضّل ♡</span><span class="thch" style="background:#ffd3e0;border-color:#ff8fb1;color:#d92f68">جديد</span></span><span class="thbt" style="background:#ff4f86">ابدأ طلبي ♡</span></div></div><div class="thl" style="background:#8cc152"></div></div>`)}
-function themeHTML(T){const C=thOf(T);return `<div class="pal" role="group" aria-label="ألوان جاهزة">${M.PALS.map(([a,b],i)=>`<button type="button" data-th="pal" data-v="${i}" class="${a===C.c1&&b===C.c2?'on':''}" aria-label="ألوان ${i+1}"><i style="background:${a}"></i><i style="background:${b}"></i></button>`).join('')}</div>
-<div class="thcols"><label class="fld">اللون الأساسي<input type="color" data-th="c1" value="${C.c1.toLowerCase()}"></label><label class="fld">اللون الثاني<input type="color" data-th="c2" value="${C.c2.toLowerCase()}"></label><label class="fld">الخلفية<input type="color" data-th="bg" value="${(C.bg||'#FFF6F9').toLowerCase()}"></label></div>
+function themeHTML(T){const C=thOf(T);return `<div class="pal" role="group" aria-label="ألوان جاهزة">${M.PALS.map(([a,b],i)=>`<button type="button" data-th="pal" data-v="${i}" class="${a===C.c1&&b===C.c2?'on':''}" aria-label="ألوان ${i+1}"><i style="background:${b}"></i><i style="background:${a}"></i></button>`).join('')}</div>
+<div class="thcols"><label class="fld">اللون الأساسي<small>العناوين والخلفيات</small><input type="color" data-th="c2" value="${C.c2.toLowerCase()}"></label><label class="fld">اللون الثاني<small>الأزرار</small><input type="color" data-th="c1" value="${C.c1.toLowerCase()}"></label><label class="fld">الخلفية<input type="color" data-th="bg" value="${(C.bg||'#FFF6F9').toLowerCase()}"></label></div>
 <label class="tgl"><input type="checkbox" data-th="bgOn" ${C.bg?'checked':''}><span>غيّر لون الخلفية بعد</span></label>
 <h4 class="bsub">كذا يطلع للعميل:</h4><div id="thpv">${thPrev(C)}</div>`}
 /* the open colour editor: {get, set} */
@@ -712,7 +724,7 @@ function renderStamps(){const p=page();
 <div id="slist">${A.cards?'':'<div class="tload">جاري التحميل… ♡</div>'}</div>`;
  if(A.cards)drawCards();
  loadCards().catch(e=>{if(A.page==='stamps'&&!A.cards)$('#slist').innerHTML=`<div class="empty">${esc(errMsg(e))}</div>`})}
-const cardMatch=(c,q)=>{if(!q)return true;const d=q.replace(/\D/g,'');if(!d)return (c.name||'').includes(q.trim());return c.key.includes(d)||c.key.includes(pkey(d))||String(c.phone).replace(/\D/g,'').includes(d)||('0'+c.key.slice(3)).includes(d)};
+const cardMatch=(c,q)=>{if(!q)return true;const d=latinD(q).replace(/\D/g,'');if(!d)return (c.name||'').includes(q.trim());return c.key.includes(d)||c.key.includes(pkey(d))||String(c.phone).replace(/\D/g,'').includes(d)||('0'+c.key.slice(3)).includes(d)};
 function cardHTML(c){const full=c.stamps>=FULL;
  return `<article class="lcard ${full?'full':''}" data-k="${esc(c.key)}"><div class="lh"><span><b class="lph" dir="ltr">${esc(c.phone)}</b><span class="lnm">${esc(c.name||'')}</span></span>${full?'<span class="lfull">🎁 له مشروب مجاني</span>':''}</div>
 <div class="scard lst" aria-hidden="true">${stampDots(c.stamps)}</div>

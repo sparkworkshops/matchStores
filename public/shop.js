@@ -127,6 +127,7 @@ const ICON0=document.querySelector('link[rel=icon]')?.href||'';
 function applyLang(){const h=document.documentElement;h.lang=LANG;h.dir=LANG==='ar'?'rtl':'ltr';if(!LIB)document.title=tp('brand')}
 function setBrand(b){BRAND={name:String(b?.name||''),ar:String(b?.ar||''),logo:String(b?.logo||'')};const l=document.querySelector('link[rel=icon]');if(l)l.href=BRAND.logo||ICON0;if(!LIB)applyLang()}
 if(!LIB)applyLang();
+if(!LIB&&!EDIT){const m=document.querySelector('meta[name=viewport]');if(m&&innerWidth<600)m.content=`width=${Math.round(innerWidth/.85)}`}
 
 /* ================= how the store takes orders (set by the owner in the admin) ================= */
 const PAYS=['cash','transfer'];
@@ -190,7 +191,9 @@ const S={step:'land',o:newOrder(null),cf:0,cart:EDIT?[]:lsGet('mm-cart',[]),edit
  pay:{mode:savedPay.mode==='delivery'?'delivery':'pickup',method:PAYS.includes(savedPay.method)?savedPay.method:'cash',name:savedPay.name||'',phone:savedPay.phone||'',addr:savedPay.addr||'',notes:'',lat:+savedPay.lat||0,lng:+savedPay.lng||0},
  paid:false,last:null,sending:false,caught:lsGet('mm-caught',0),paw:lsGet('mm-paw',false),stamps:lsGet('mm-stamps',0),
  /* the discount code the customer applied (kept with the cart), whether the code box is open, and the store has any codes at all */
- coupon:EDIT?null:lsGet('mm-coupon',null),cpOpen:false,cpBusy:false,hasCp:false,ex:EDIT?{}:lsGet('mm-ex',{})||{}};
+ coupon:EDIT?null:lsGet('mm-coupon',null),cpOpen:false,cpBusy:false,hasCp:false,ex:{}};
+/* extras belong to the cart they were added to: a new cart starts at 0 */
+if(!EDIT&&S.cart.length){const e=lsGet('mm-ex',{});if(e&&typeof e==='object')S.ex=e}else if(!EDIT)lsDel('mm-ex');
 const qty=id=>S.o.ad[id]||0;
 const chosen=(o=S.o)=>Object.entries(o.ad||{}).map(([k,q])=>[A(k),q]).filter(([a,q])=>a&&q>0);
 function total(o=S.o){const d=D(o.drink);if(!d)return 0;let t=+d.price+ +(SZ(o.size)?.add||0)+ +(MK(o.milk)?.add||0);for(const[a,q]of chosen(o))t+=a.price*q;return t}
@@ -646,9 +649,11 @@ function revGeo(){clearTimeout(geoT);geoT=setTimeout(()=>{const P=S.pay,link=`ht
  const put=s=>{P.addr=((s?s.slice(0,300)+'\n':'')+link);const a=$('[data-pf=addr]');if(a)a.value=P.addr;keepPay();const m=$('#mapnote');if(m)m.textContent=tp('mapNote')};if(n)n.textContent=tp('mapLoading');
  fetch(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${P.lat}&lon=${P.lng}&accept-language=${LANG}`).then(r=>r.json()).then(j=>{const a=j.address||{};put([a.road,a.house_number,a.neighbourhood||a.suburb||a.quarter,a.city||a.town||a.village].filter(Boolean).join(LANG==='ar'?'، ':', ')||j.display_name||'')}).catch(()=>put(''))},600)}
 /* Mochi reaches out with his paw and smacks the thing he repaints */
-function swat(cat,tgt,side,hit){const cr=cat.getBoundingClientRect(),tr=tgt.getBoundingClientRect(),C=catOf();
- const sx=cr.left+cr.width*(side==='l'?.7:.3),sy=cr.top+cr.height*.6,tx=side==='l'?tr.left+Math.min(24,tr.width/3):tr.right-Math.min(24,tr.width/3),ty=tr.top+tr.height/2;
- const dx=tx-sx,dy=ty-sy,dist=Math.hypot(dx,dy)+12,ang=Math.atan2(dy,dx)*180/Math.PI;
+function swat(cat,tgt,side,hit){const cr=cat.getBoundingClientRect(),tr=tgt.getBoundingClientRect(),C=catOf(),dir=side==='l'?1:-1;
+ /* the paw starts at his front shoulder and lands on the nearest part of the thing, a little inside its edge */
+ const cl=(v,a,b)=>Math.max(a,Math.min(b,v)),sx=cr.left+cr.width*(side==='l'?.78:.22),sy=cr.top+cr.height*.62;
+ let tx=cl(sx+dir*46,tr.left+10,tr.right-10);if((tx-sx)*dir<24)tx=cl(sx+dir*24,tr.left+4,tr.right-4);const ty=cl(sy-14,tr.top+8,tr.bottom-8);
+ const dx=tx-sx,dy=ty-sy,dist=Math.max(30,Math.hypot(dx,dy)+10),ang=Math.atan2(dy,dx)*180/Math.PI;
  if(RM){hit();return}
  const a=document.createElement('span');a.className='arm';a.style.left=sx+'px';a.style.top=(sy-12)+'px';a.style.transform=`rotate(${ang}deg)`;a.style.setProperty('--fur',RC(C.fur));
  a.innerHTML=RC(`<i></i><svg viewBox="-21 -21 42 42" aria-hidden="true"><circle r="16" fill="${C.fur}" stroke="${L}" stroke-width="3.5"/>${pawPath(1,2,.6,C.ear)}</svg>`);document.body.appendChild(a);
@@ -665,7 +670,8 @@ function mischief(){if(document.hidden||MI.busy||holdActive||$('.poof')){sched()
  const el=document.createElement('button');let side='b',walk=null;
  if(tgt){/* he walks over to the thing, stands right beside it, and pats it with his paw */
   const r=tgt.getBoundingClientRect(),W=96,cx=r.left+r.width/2;side=cx<innerWidth/2?'l':'r';
-  const x=Math.max(2,Math.min(innerWidth-W-2,side==='l'?r.left-W+30:r.right-30)),y=Math.max(60,Math.min(innerHeight-110,r.top+r.height/2-56));
+  /* close to the side it is nearer to; a thing as wide as the page gets him standing on its end */
+  const x=Math.max(2,Math.min(innerWidth-W-2,side==='l'?r.left-W+34:r.right-34)),y=Math.max(60,Math.min(innerHeight-110,r.top+r.height/2-60));
   const from=side==='l'?-W-30-x:innerWidth+30-x;walk={x,y,from};el.style.left=x+'px';el.style.top=y+'px'}
  else el.style.left=(app.left+20+Math.random()*Math.max(10,app.width-160))+'px';
  el.className='peek '+(walk?'w':side);el.setAttribute('aria-label',tp('catTap'));
@@ -711,7 +717,7 @@ const ACT={
  more:()=>{S.edit=null;S.paid=false;S.step='drink';render(true)},
  qplus:a=>{const c=S.cart[+a];if(c){c.qty=Math.min(20,c.qty+1);saveCart();render()}},
  qminus:a=>{const c=S.cart[+a];if(c&&c.qty>1){c.qty--;saveCart();render()}},
- remove:a=>{S.cart.splice(+a,1);saveCart();render()},
+ remove:a=>{S.cart.splice(+a,1);if(!S.cart.length){S.ex={};saveEx()}saveCart();render()},
  edititem:a=>{const c=S.cart[+a];if(!c)return;S.edit=+a;S.o=clone(c);S.step='machine';render(true)},
  topay:()=>{if(!S.cart.length)return;S.step=XS().length?'extras':'pay';S.paid=false;render(true)},
  topay2:()=>{if(!S.cart.length){S.step='cart';render(true);return}S.step='pay';S.paid=false;render(true)},
@@ -729,7 +735,7 @@ const ACT={
   if(r&&r.ok&&j.coupon){S.coupon=j.coupon;saveCp();keepRender();const b=$('.cpon');if(b){const q=b.getBoundingClientRect();burst(q.left+30,q.top+20,8,'h')}return}
   if(!go.isConnected)return;go.disabled=false;go.textContent=tp('cpApply');er.textContent=r&&j.error==='coupon'?cpMsg(j.why,j.min):tp('eServer');inp.focus()},
  method:a=>{S.pay.method=a;keepPay();render()},
- again:()=>{S.paid=false;S.o=newOrder(null);S.step='drink';render(true)},
+ again:()=>{S.ex={};saveEx();S.paid=false;S.o=newOrder(null);S.step='drink';render(true)},
  /* the pickup order from earlier, opened from the bar on the home page */
  myorder:()=>{const L=recentPickup();if(!L)return;S.last=L;S.ready=L.ready||readyWin();S.paid=true;S.edit=null;S.step='pay';render(true);refreshTrack(L)},
  /* "I'm outside": tells the store once, then rests for a short while so it can't be spammed */
@@ -792,7 +798,8 @@ if(EDIT){document.documentElement.classList.add('edit');
 document.addEventListener('click',e=>{
  const pt=e.target.closest('.painted');if(pt&&!e.target.closest('[data-act]')){pt.classList.remove('painted');return}
  const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=ACT[b.dataset.act];if(f){e.preventDefault();f(b.dataset.a,b)}});
-document.addEventListener('input',e=>{const tg=e.target;if(tg.dataset.pf&&tg.dataset.pf in S.pay){S.pay[tg.dataset.pf]=tg.value;if(tg.dataset.pf!=='notes')keepPay()}});
+const latinDigits=s=>String(s).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-0x660).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-0x6F0);
+document.addEventListener('input',e=>{const tg=e.target;if(tg.dataset.pf==='phone'&&/[٠-٩۰-۹]/.test(tg.value)){const p=tg.selectionStart;tg.value=latinDigits(tg.value);try{tg.setSelectionRange(p,p)}catch(x){}}if(tg.dataset.pf&&tg.dataset.pf in S.pay){S.pay[tg.dataset.pf]=tg.value;if(tg.dataset.pf!=='notes')keepPay()}});
 document.addEventListener('submit',e=>e.preventDefault());
 document.addEventListener('keydown',e=>{if(e.target.id==='cpin'&&e.key==='Enter'){e.preventDefault();ACT.cpapply();return}if(S.step==='drink'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName||'')){if(e.key==='ArrowLeft')cfSet(Math.round(S.cf)-1);if(e.key==='ArrowRight')cfSet(Math.round(S.cf)+1)}});
 addEventListener('resize',()=>layoutCF());
